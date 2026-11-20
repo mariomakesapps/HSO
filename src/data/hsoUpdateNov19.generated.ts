@@ -7,6 +7,8 @@ import type { Opportunity } from "@/data/opportunities";
 export const NOV19_FIXES: Record<string, Partial<Opportunity>> = {
   // https://www.inspiritai.com/liveonline | "Winter 2026: November 30, 2026 ... Applications are processed on a rolling basis. Limited seats."
   "inspire": { deadline: "2026-11-30" },
+  // Marketing word removed ("World-renowned"), wording only.
+  "interlochen": { blurb: "Summer arts camp for serious teen artists. January 15, 2027 is the priority deadline for programs that need an audition or portfolio; after that, applications are taken as space allows, and programs without auditions enroll on a rolling basis." },
   // Second person -> third person, wording only.
   "isef": { blurb: "International science fair where students in grades 9-12 present an independent research project. Students cannot apply directly: they qualify by winning at one of nearly 400 Society-affiliated fairs. Entrants must be under 20 and may enter only one project." },
   "nyt-essay": { blurb: "Students write a 450-word editorial on an issue they care about." },
