@@ -7,6 +7,7 @@ import { NOV07_FIXES } from "@/data/hsoUpdateNov07.generated";
 import { NOV15_FIXES } from "@/data/hsoUpdateNov15.generated";
 import { NOV19_FIXES } from "@/data/hsoUpdateNov19.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
+import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
 import { hsoAdditionsSep2026, hsoDeadlineReviewSep2026 } from "@/data/hsoUpdateSep2026";
 import { makeListingDates } from "@/data/listingDatesModel";
 
@@ -29,7 +30,7 @@ const UPDATES: [string, Iterable<string>][] = [
   ["2026-11-07", Object.keys(NOV07_FIXES)],
   ["2026-11-08", NOV08_ADDITIONS.map((o) => o.id)],
   ["2026-11-15", Object.keys(NOV15_FIXES)],
-  ["2026-11-19", Object.keys(NOV19_FIXES)],
+  ["2026-11-19", [...Object.keys(NOV19_FIXES), ...NOV19_ADDITIONS.map((o) => o.id)]],
 ];
 
 /** Listing id -> date of the latest dated update that touched it. */

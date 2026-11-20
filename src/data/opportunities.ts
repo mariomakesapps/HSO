@@ -19,6 +19,7 @@ import { NOV07_FIXES, NOV07_REMOVED } from "@/data/hsoUpdateNov07.generated";
 import { NOV15_FIXES, NOV15_REMOVED } from "@/data/hsoUpdateNov15.generated";
 import { NOV19_FIXES, NOV19_REMOVED } from "@/data/hsoUpdateNov19.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
+import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
 import {
   normalizeOpportunityUrl,
   removedOpportunityUrls,
@@ -361,6 +362,7 @@ export const opportunities: Opportunity[] = [
   ...OCT2026_ADDITIONS.map((o) => ({ ...o })),
   ...OCT17_ADDITIONS.map((o) => ({ ...o })),
   ...NOV08_ADDITIONS.map((o) => ({ ...o })),
+  ...NOV19_ADDITIONS.map((o) => ({ ...o })),
 ];
 
 for (const opportunity of opportunities) {
