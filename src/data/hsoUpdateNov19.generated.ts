@@ -127,8 +127,6 @@ export const NOV19_FIXES: Record<string, Partial<Opportunity>> = {
   "emory-university-emory-university-scholar-programs": { blurb: "Partial to full merit scholarship programs, including the Woodruff Scholars, for first-year Emory applicants. Applicants answer yes to the Scholars question and submit their application by November 15 (November 1 for Early Decision I); finalists visit campus at no cost.", deadline: null },
   // https://precollege.nd.edu/leadership-seminars/ | verified 2026-11-19: "competitive, 10-day program on Notre Dame's campus" "Approximately 150 students are admitted to Leadership Seminars each year" "academically talented students who show impressive leadership within their communities" "Session I: June 19 - June 30, 2027" "Session II: July 10 - July 21, 2027" "Tuition, housing, and meals for students admitted to Leadership Seminars will be paid for by the University
   "university-of-notre-dame-leadership-seminars": { opensAt: null },
-  // https://summer.harvard.edu/high-school-programs/secondary-school-program/ | verified 2026-11-19: "Are at least 16 years old by June 13, 2027, and will not turn 19 years old before July 31, 2027." "one 4-week course"; 7-week "allows for one or two courses"; "200+ Courses to Choose From"; "taught by Harvard faculty or distinguished visiting faculty"; "Residential, Online, or Commuting"; "$4,180–$15,980 + $75 application fee"; "Application Opens: Tuesday, December 1, 2026"; Late application dead
-  "harvard-university-harvard-summer-school-high-school-programs": { deadline: "2027-03-31" },
   // https://www.pcs.udel.edu/govschool/ | verified 2026-11-19: "academically and artistically talented Delaware high school students between their sophomore and junior year" "one-week summer residential program" "July 11-16, 2027" students "live in residence halls on the University of Delaware's Newark campus" "the academic program, consisting of discussions, lectures, debates and films revolving around a specific theme" "the visual and performing arts progra
   "university-of-delaware-governors-school-for-excellence": { grades: [11] },
   // https://ledascholars.org/our-program/leda-scholars-program/recruitment-admissions/ | verified 2026-11-19: "Be a Junior attending a public high school in the U.S., graduating in 2028" "Students attending private high schools with low or no tuition may also be eligible." "Have a cumulative unweighted GPA of 3.5 or above" "Have a total annual household income of $90,000 or below (assets will also be considered)" "Be a U.S. Citizen or Permanent Resident" "completely free" five-week residential program at 
@@ -167,9 +165,73 @@ export const NOV19_FIXES: Record<string, Partial<Opportunity>> = {
   "ut-md-anderson-cancer-center-oncore-high-school-youth-summer-pro": { grades: [10,11,12] },
   // https://usagermanyscholarship.org/ | verified 2026-11-19: motivated high school students who want to experience a culture and learn a language ... Learn about German culture first-hand by living with a host family and attending a German high school ... Attend language lessons upon arrival in Germany ... Meet with U.S. and German government representatives ... No previous language experience is required ... Be a U.S. Citizen ... 2027-28 CBYX High School A
   "cbyx-congress-bundestag-youth-exchange": { deadline: null, blurb: "An exchange scholarship from the U.S. Department of State and the German Bundestag for motivated high school students who want to experience German culture and learn the language. Students live with a host family, attend a German high school, take language lessons on arrival and meet with U.S. and German government representatives. No previous German is required, applicants must be U.S. citizens, and the 2027-28 application is open." },
+  // https://buffettscholarships.org/applicants | verified 2026-11-20: The application deadline is March 1, 2027 before 5 pm CST/4 pm MST.
+  "susan-thompson-buffett-foundation-susan-thompson-buffett-foundat": { deadline: "2027-03-01" },
+  // https://stem.northeastern.edu/summer/ysp/ | verified 2026-11-20: Applications Open: December 14, 2026; Applications Close: March 1, 2027 (at 5 pm)
+  "northeastern-university-young-scholars-program-ysp": { deadline: "2027-03-01", opensAt: "2026-12-14" },
+  // https://globalyouth.wharton.upenn.edu/programs/leadership-in-the-business-world/ | verified 2026-11-20: Final deadline: March 19, 2027
+  "wharton-school-leadership-in-the-business-world-lbw": { deadline: "2027-03-19" },
+  // https://soa.siu.edu/challenge/index.php | verified 2026-11-20: The last day to register for the event is Friday, April 23, 2027.
+  "southern-illinois-university-school-of-accountancy-annual-accoun": { deadline: "2027-04-23" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/north-carolina/ | The North Carolina Youth Institute is hosted by North Carolina State University.
+  "the-world-food-prize-foundation-north-carolina-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/north-carolina/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/purdue/ | The Purdue Youth Institute is a transformative experience where high school students engage with local leaders (candidate /indiana/ returns 404)
+  "the-world-food-prize-foundation-purdue-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/purdue/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/alabama/ | The Alabama Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-alabama-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/alabama/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/arkansas/ | The Arkansas Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-arkansas-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/arkansas/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/colorado/ | The Colorado GROW Youth Institute is hosted by the International Agriculture team.
+  "world-food-prize-foundation-colorado-grow-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/colorado/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/florida/ | The Florida Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-florida-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/florida/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/georgia/ | The Georgia Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-georgia-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/georgia/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/illinois/ | The Illinois Youth Institute is hosted by the University of Illinois Chicago.
+  "world-food-prize-foundation-illinois-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/illinois/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/iowa/ | The Iowa Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-iowa-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/iowa/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/kansas/ | The Kansas Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-kansas-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/kansas/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/maryland/ | The Maryland Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-maryland-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/maryland/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/michigan/ | The Michigan Youth Institute is hosted by Michigan State University.
+  "world-food-prize-foundation-michigan-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/michigan/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/minnesota/ | The Minnesota Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-minnesota-youth-institutes": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/minnesota/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/mississippi/ | The Mississippi Youth Institute is hosted by Mississippi State University (MSU)
+  "world-food-prize-foundation-mississippi-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/mississippi/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/missouri/ | The Missouri Youth Institute is hosted by the University of Missouri
+  "world-food-prize-foundation-missouri-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/missouri/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/nebraska/ | The Nebraska Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-nebraska-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/nebraska/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/new-jersey/ | The New Jersey Youth Institute is hosted by Rutgers University, the state university.
+  "world-food-prize-foundation-new-jersey-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/new-jersey/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/new-york/ | The New York Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-new-york-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/new-york/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/ohio/ | The Ohio Youth Institute is hosted by The Ohio State University.
+  "world-food-prize-foundation-ohio-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/ohio/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/pennsylvania/ | The Pennsylvania Youth Institute is hosted by The Pennsylvania State University (Penn State).
+  "world-food-prize-foundation-pennsylvania-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/pennsylvania/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/texas/ | The Texas Youth Institute is a transformative experience where high school students engage with local leaders
+  "world-food-prize-foundation-texas-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/texas/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.worldfoodprize.org/youth-programs/youth-institutes/wisconsin/ | The Wisconsin Youth Institute is hosted by the University of Wisconsin-Madison.
+  "world-food-prize-foundation-wisconsin-youth-institute": { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/wisconsin/" },
+  // Old link moved or 404s; checked 2026-11-20: https://scholarshipamerica.org/scholarship/equitableexcellence/ | Equitable Foundation has established the Equitable Excellence Scholarship® Program to assist public high school seniors
+  "csv-sch-equitable-excellence-scholarship": { url: "https://scholarshipamerica.org/scholarship/equitableexcellence/" },
+  // Old link moved or 404s; checked 2026-11-20: https://hillmanacademy.upmc.com/apply-now/ | The UPMC Hillman Cancer Center Academy welcomes applications from all high school students who meet the age requirement.
+  "upmc-hillman-cancer-center-upmc-hillman-cancer-center-academy": { url: "https://hillmanacademy.upmc.com/apply-now/" },
+  // Old link moved or 404s; checked 2026-11-20: https://aspirnaut.org/high-school-internships/ | Aspirnaut™ Summer Research Internships are hands-on and mentored laboratory experiences for high school students
+  "state-michigan-aspirnaut": { url: "https://aspirnaut.org/high-school-internships/" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.nysyag.org/new-york.html | NY YMCA Youth and Government: Model Legislature in Albany; A program of the Y, run in New York, Connecticut and Rhode Island by the Alliance of New York State Y
+  "ymca-new-york-ymca-youth-and-government": { url: "https://www.nysyag.org/new-york.html" },
+  // Old link moved or 404s; checked 2026-11-20: https://www.nysyag.org/rhode-island.html | RI YMCA Youth and Government: State House Day, Grades 9 to 12; A program of the Y, run in New York, Connecticut and Rhode Island by the Alliance of New York Sta
+  "ymca-rhode-island-ymca-youth-and-government": { url: "https://www.nysyag.org/rhode-island.html" },
 };
 
 export const NOV19_REMOVED: Record<string, string> = {
   // Checked 2026-11-19: neither the listed page nor clevelandfed.org's career-readiness pages mention Fed Futures, and a site search found no current program page.
   "federal-reserve-bank-of-cleveland-fed-future-professionals-progr": "/categories/internships",
+  // Checked 2026-11-20: https://www.worldfoodprize.org/index.cfm?nodeID=87731&audienceID=1 returns 404 and worldfoodprize.org has no current page for this state's Youth Institute.
+  "world-food-prize-foundation-south-dakota-youth-institute": "/categories/competitions",
 };
