@@ -17,6 +17,7 @@ import { OCT29_FIXES, OCT29_REMOVED } from "@/data/hsoUpdateOct29.generated";
 import { NOV03_FIXES, NOV03_REMOVED } from "@/data/hsoUpdateNov03.generated";
 import { NOV07_FIXES, NOV07_REMOVED } from "@/data/hsoUpdateNov07.generated";
 import { NOV15_FIXES, NOV15_REMOVED } from "@/data/hsoUpdateNov15.generated";
+import { NOV19_FIXES, NOV19_REMOVED } from "@/data/hsoUpdateNov19.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
 import {
   normalizeOpportunityUrl,
@@ -424,6 +425,8 @@ for (const opportunity of opportunities) {
   if (nov7) Object.assign(opportunity, nov7);
   const nov15 = NOV15_FIXES[opportunity.id];
   if (nov15) Object.assign(opportunity, nov15);
+  const nov19 = NOV19_FIXES[opportunity.id];
+  if (nov19) Object.assign(opportunity, nov19);
 }
 
 // Normalise city-only locations ("Cambridge, USA" -> "Cambridge, Massachusetts, USA")
@@ -451,7 +454,8 @@ export const allOpportunities: Opportunity[] = opportunities.filter((o) =>
   !(o.id in OCT29_REMOVED) &&
   !(o.id in NOV03_REMOVED) &&
   !(o.id in NOV07_REMOVED) &&
-  !(o.id in NOV15_REMOVED)
+  !(o.id in NOV15_REMOVED) &&
+  !(o.id in NOV19_REMOVED)
 );
 
 
