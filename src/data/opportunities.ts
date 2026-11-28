@@ -463,6 +463,7 @@ export const allOpportunities: Opportunity[] = opportunities.filter((o) =>
   !(o.id in NOV03_REMOVED) &&
   !(o.id in NOV07_REMOVED) &&
   !(o.id in NOV15_REMOVED) &&
+  !(o.id in NOV19_REMOVED) &&
   !(o.id in NOV26_REMOVED)
 );
 
