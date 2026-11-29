@@ -17,7 +17,8 @@ Built by Mario Meraja and Tahmidul Goffar for the 2026 Congressional App Challen
 - **Accounts** with saved opportunities, likes, bookmarks, and comments
 - **Guides** like top medical internships and top research competitions
 - **Submit form** so anyone can suggest a new opportunity
-- **Volunteer page** for students who want to help run HSO
+- **HSO Internships page** for students who want to help run HSO
+- **Donate & sponsor page** that takes donations through HCB (Hack Club) and lists sponsors
 
 ## Tech stack
 
@@ -68,7 +69,7 @@ npm run lint       # lint
 ```
 src/pages/        page components (home, categories, deadlines, collections, guides...)
 src/components/   shared UI
-src/data/         opportunity data and data cleanup
+src/data/         opportunity data and data cleanup (production builds ship the finished catalogue as precompiled JSON)
 src/integrations/ Supabase client
 supabase/         database migrations and edge functions
 scripts/          link checking and SEO scripts

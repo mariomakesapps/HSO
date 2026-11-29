@@ -259,6 +259,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/florida-state-university-young-scholars-program-ysp",
+      "destination": "/opportunities/florida-state-university-office-for-stem-teaching-activities-you",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/foot-locker-scholar-athletes",
       "destination": "/categories/fellowships",
       "statusCode": 301
@@ -674,6 +679,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/university-of-kentucky-markey-cancer-center-healthcare-experienc",
+      "destination": "/opportunities/university-of-kentucky-markey-cancer-center-summer-health-experi",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/university-of-michigan-rogel-cancer-center-healthcare-experience",
       "destination": "/categories/summer-programs",
       "statusCode": 301
@@ -711,6 +721,11 @@
     {
       "source": "/opportunities/world-affairs-council-of-jacksonville-high-school-internships-at",
       "destination": "/categories/internships",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/world-food-prize-foundation-south-dakota-youth-institute",
+      "destination": "/categories/competitions",
       "statusCode": 301
     },
     {

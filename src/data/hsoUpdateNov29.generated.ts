@@ -12,6 +12,9 @@ export const NOV29_FIXES: Record<string, Partial<Opportunity>> = {
 };
 
 export const NOV29_REMOVED: Record<string, string> = {
+  // Same program added twice by two parallel updates; the Nov 19 copy redirects to the earlier-published listing.
+  "florida-state-university-young-scholars-program-ysp": "/opportunities/florida-state-university-office-for-stem-teaching-activities-you",
+  "university-of-kentucky-markey-cancer-center-healthcare-experienc": "/opportunities/university-of-kentucky-markey-cancer-center-summer-health-experi",
   // National Student Leadership Conference: a paid, for-profit leadership conference sold largely through 'nomination' marketing. Removed in the final review as not meeting HSO's bar for institution-run opportunities.
   "nslc": "/categories/summer-programs",
   // Envision (National Youth Leadership Forum): paid for-profit programs sold through educator 'nominations'. Removed in the final review.
