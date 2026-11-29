@@ -74,6 +74,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/bioresearch-academy-bioresearch-academy",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/boston-debate-league-bdl-debate-camp",
       "destination": "/categories/summer-programs",
       "statusCode": 301
@@ -234,6 +239,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/envision",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/exploratorium-high-school-explainer-program",
       "destination": "/categories/internships",
       "statusCode": 301
@@ -246,6 +256,11 @@
     {
       "source": "/opportunities/feinstein-institutes-for-medical-research-summer-student-interns",
       "destination": "/categories/internships",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/florida-state-university-young-scholars-program-ysp",
+      "destination": "/opportunities/florida-state-university-office-for-stem-teaching-activities-you",
       "statusCode": 301
     },
     {
@@ -389,6 +404,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/nslc",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/nyc-dycd-out-of-school-time-c-e-s-42-claremont-school",
       "destination": "/nyc-programs-for-high-school-students",
       "statusCode": 301
@@ -524,6 +544,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/sarc-high-school-academic-research-competition-sarc",
+      "destination": "/categories/competitions",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/save-the-bay-environmental-education-fall-internship",
       "destination": "/categories/internships",
       "statusCode": 301
@@ -654,6 +679,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/university-of-kentucky-markey-cancer-center-healthcare-experienc",
+      "destination": "/opportunities/university-of-kentucky-markey-cancer-center-summer-health-experi",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/university-of-michigan-rogel-cancer-center-healthcare-experience",
       "destination": "/categories/summer-programs",
       "statusCode": 301
@@ -691,6 +721,11 @@
     {
       "source": "/opportunities/world-affairs-council-of-jacksonville-high-school-internships-at",
       "destination": "/categories/internships",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/world-food-prize-foundation-south-dakota-youth-institute",
+      "destination": "/categories/competitions",
       "statusCode": 301
     },
     {
