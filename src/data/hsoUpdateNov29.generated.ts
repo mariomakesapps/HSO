@@ -13,6 +13,13 @@ export const NOV29_FIXES: Record<string, Partial<Opportunity>> = {
 };
 
 export const NOV29_REMOVED: Record<string, string> = {
+  // Removed in the 2026-11-29 listing cleanup (commit "Clean up Listings and remove Weak Links").
+  // The spring early-registration copy already redirected to the main Columbia listing, so both now go to the hub.
+  "columbia-precollege-ay-weekend": "/categories/summer-programs",
+  "columbia-precollege-ay-weekend-early": "/categories/summer-programs",
+  // Fall and spring rounds of the same Delaware Academy of Medicine internship; the summer round stays.
+  "delamed-dpha-fall": "/opportunities/delamed-dpha-summer",
+  "delamed-dpha-spring": "/opportunities/delamed-dpha-summer",
   // Same program added twice by two parallel updates; the Nov 19 copy redirects to the earlier-published listing.
   "florida-state-university-young-scholars-program-ysp": "/opportunities/florida-state-university-office-for-stem-teaching-activities-you",
   "university-of-kentucky-markey-cancer-center-healthcare-experienc": "/opportunities/university-of-kentucky-markey-cancer-center-summer-health-experi",

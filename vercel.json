@@ -104,8 +104,13 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/columbia-precollege-ay-weekend",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/columbia-precollege-ay-weekend-early",
-      "destination": "/opportunities/columbia-precollege-ay-weekend",
+      "destination": "/categories/summer-programs",
       "statusCode": 301
     },
     {
@@ -211,6 +216,16 @@
     {
       "source": "/opportunities/davis-projects",
       "destination": "/categories/fellowships",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/delamed-dpha-fall",
+      "destination": "/opportunities/delamed-dpha-summer",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/delamed-dpha-spring",
+      "destination": "/opportunities/delamed-dpha-summer",
       "statusCode": 301
     },
     {

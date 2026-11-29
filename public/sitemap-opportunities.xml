@@ -247,9 +247,6 @@
   <url><loc>https://highschoolopportunity.org/opportunities/mcny-reach</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/brooklyn-museum-map</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/isb-baliga-hs-internship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://highschoolopportunity.org/opportunities/columbia-precollege-ay-weekend</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://highschoolopportunity.org/opportunities/delamed-dpha-fall</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://highschoolopportunity.org/opportunities/delamed-dpha-spring</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/delamed-dpha-summer</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ku-cancer-ace</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/utk-haslam-aim-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -267,6 +264,71 @@
   <url><loc>https://highschoolopportunity.org/opportunities/mad-artslife</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/barnard-athena-summer-innovation</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/bac-summer-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/courageous-persuaders-video-contest</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/new-england-young-writers-conference</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-citizen-engagement-contest</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/hoover-thomas-sowell-essay-contest</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/us-botanic-garden-summer-internship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ohio-state-young-writers-workshop</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boston-leadership-institute</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/carnegie-launch-your-future</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/oregon-zoo-apprenticeship-program</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/houston-zoo-zoo-crew-explorers</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/duck-brand-stuck-at-prom</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/northrop-grumman-hip-mentoring</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/genentech-futurelab-scholarship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/brooklynk-summer-internship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-bay-area-youth-science</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-cure-research-internship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-summer-researchers-global-health</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/polyphony-lit-submissions</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/one-teen-story-contest</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/narrative-high-school-writing-contest</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/iris-student-film-festival</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cimss-weather-camp</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/penn-state-weather-camp</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/noaa-southwest-fisheries-hs-internship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/alplm-future-presidents-of-america</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/obama-youth-jobs-corps</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/urban-alliance-high-school-internship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/queens-teens-institute-art-social-justice</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/jewish-museum-teen-intern-program</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/philadelphia-museum-of-art-teen-sketch</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/inner-city-arts-work-of-art</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/osu-cascades-summer-academy</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/aggie-stem-summer-camps</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boise-state-stem-gems</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/binghamton-summer-microelectronics-camp</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/umbc-summer-enrichment-academy</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/online-physics-olympiad</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/stevens-physics-olympiad</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/us-cyber-games</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nasef-scholastic-esports</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cedars-sinai-inspire-high-school</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nmc-ahec-teen-health-summer-program</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/queens-library-world-of-work-for-teens</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/dc-public-library-teen-council</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/austin-public-library-teen-fellowship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/brooklyn-public-library-librarians-of-tomorrow</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ica-boston-teen-programs</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-boston-steam-team</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boch-center-city-spotlights-teen-council</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nypl-teen-civics-ambassadors</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/reel-works-teen-filmmaking</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/chicago-public-library-teen-best-reads</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/chicago-public-library-teen-gamers-guild</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/free-library-philadelphia-teen-leadership-assistant</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/seattle-fresh-perspectives-arts-residency</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/camh-teen-council</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-st-petersburg-teen-arts-council</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-st-petersburg-teen-poetry-fellowship</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mca-denver-failure-lab</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/msu-denver-cva-art-action-lab</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/hmns-frensley-outstanding-student-award</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mia-teen-perspectives</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/pulitzer-arts-teen-arts-council</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/pulitzer-arts-lead-with-art</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cabrillo-marine-aquarium-young-scientists</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-alaska-ansep-acceleration</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-arizona-keys</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-arkansas-governors-school</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
