@@ -752,6 +752,11 @@
       "source": "/opportunities/zero-robotics",
       "destination": "/categories/competitions",
       "statusCode": 301
+    },
+    {
+      "source": "/opportunities/nyc-dycd-:rest*",
+      "destination": "/nyc-programs-for-high-school-students",
+      "statusCode": 301
     }
   ]
 }

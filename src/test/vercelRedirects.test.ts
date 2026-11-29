@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { REMOVED_OPPORTUNITY_REDIRECTS } from "@/data/removedOpportunities";
+import { REMOVED_OPPORTUNITY_REDIRECTS, RETIRED_ID_PREFIXES } from "@/data/removedOpportunities";
 
 /**
  * Vercel ignores the generated _redirects file and reads redirects from
@@ -19,6 +19,11 @@ describe("vercel.json", () => {
     const expected = Object.entries(REMOVED_OPPORTUNITY_REDIRECTS)
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([id, target]) => ({ source: `/opportunities/${id}`, destination: target, statusCode: 301 }));
-    expect(config.redirects).toEqual(expected);
+    const prefixRules = Object.entries(RETIRED_ID_PREFIXES).map(([prefix, target]) => ({
+      source: `/opportunities/${prefix}:rest*`,
+      destination: target,
+      statusCode: 301,
+    }));
+    expect(config.redirects).toEqual([...expected, ...prefixRules]);
   });
 });

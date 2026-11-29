@@ -50,9 +50,9 @@ async function loadRouteData(root) {
         export { DEADLINES_META, deadlineBuckets } from "@/lib/deadlines";
         export { allOpportunities } from "@/data/opportunities";
         export { CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
-        export { REMOVED_OPPORTUNITY_REDIRECTS } from "@/data/removedOpportunities";
+        export { REMOVED_OPPORTUNITY_REDIRECTS, RETIRED_ID_PREFIXES } from "@/data/removedOpportunities";
         export { nycMeta } from "@/lib/pageMeta";
-        export { NYC_META, nycAfterSchoolByBorough, nycFeatured } from "@/lib/nyc";
+        export { NYC_META, nycFeatured } from "@/lib/nyc";
         export { detailFor } from "@/data/opportunityDetails";
         export { relatedOpportunities } from "@/lib/related";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers } from "@/lib/pageMeta";
@@ -562,32 +562,17 @@ function renderPage(template, head, body) {
 }
 
 /**
- * The New York hub, crawlable.
- *
- * The 578 city after-school listings are noindexed individually, so this page is
- * the only place Google can see them. Linking every one of them here keeps them
- * discoverable and passes the internal links on to something that can rank,
- * which is the whole point of noindex,follow rather than removing them.
+ * The New York hub, crawlable: links every New York program in the catalogue so
+ * each one is a click away from an indexable hub page.
  */
 function nycBody(data) {
   const featured = data.nycFeatured();
-  const boroughs = data.nycAfterSchoolByBorough();
-  const afterSchool = boroughs.reduce((n, g) => n + g.items.length, 0);
   const meta = data.NYC_META;
 
   return shell(`        <h1>${escapeHtml(meta.h1)}</h1>
         <p>${escapeHtml(meta.intro)}</p>
-        <h2>Programs with their own application (${featured.length})</h2>
-        ${linkList(
-          featured.slice(0, 120).map((o) => ({ href: `/opportunities/${o.id}`, label: o.title })),
-        )}
-        <h2>Free city after-school programs (${afterSchool})</h2>
-        ${boroughs
-          .map(
-            (g) => `<h3>${escapeHtml(g.borough)} (${g.items.length})</h3>
-        ${linkList(g.items.map((o) => ({ href: `/opportunities/${o.id}`, label: o.title })))}`,
-          )
-          .join("\n        ")}
+        <h2>Programs in New York City (${featured.length})</h2>
+        ${linkList(featured.map((o) => ({ href: `/opportunities/${o.id}`, label: o.title })))}
         <h2>How to use this page</h2>
         ${meta.guide.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ")}
         <h2>Frequently asked questions</h2>
@@ -654,6 +639,9 @@ async function writeRedirects(distDir, data) {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([id, target]) => `/opportunities/${id}  ${target}  301`),
     "",
+    "# Retired bulk imports, by id prefix.",
+    ...Object.entries(data.RETIRED_ID_PREFIXES ?? {}).map(([prefix, target]) => `/opportunities/${prefix}*  ${target}  301`),
+    "",
     "# Any other unknown programme URL is not a page we have: answer 404, not 200.",
     "/opportunities/*  /404.html  404",
     "",
@@ -672,10 +660,17 @@ async function writeRedirects(distDir, data) {
  * vercel.json (commit the change); a test fails if the two drift apart. Other
  * keys in vercel.json are left as they are.
  */
-export function vercelRedirects(map) {
-  return Object.entries(map)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([id, target]) => ({ source: `/opportunities/${id}`, destination: target, statusCode: 301 }));
+export function vercelRedirects(map, prefixes = {}) {
+  return [
+    ...Object.entries(map)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([id, target]) => ({ source: `/opportunities/${id}`, destination: target, statusCode: 301 })),
+    ...Object.entries(prefixes).map(([prefix, target]) => ({
+      source: `/opportunities/${prefix}:rest*`,
+      destination: target,
+      statusCode: 301,
+    })),
+  ];
 }
 
 async function syncVercelRedirects(root, data) {
@@ -686,7 +681,7 @@ async function syncVercelRedirects(root, data) {
   } catch {
     return; // no vercel.json: not deployed on Vercel
   }
-  const next = { ...config, redirects: vercelRedirects(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {}) };
+  const next = { ...config, redirects: vercelRedirects(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {}, data.RETIRED_ID_PREFIXES ?? {}) };
   const text = JSON.stringify(next, null, 2) + "\n";
   const current = await fs.readFile(file, "utf8");
   if (text !== current) await fs.writeFile(file, text, "utf8");

@@ -1,6 +1,6 @@
 import { allOpportunities, type Opportunity } from "@/data/opportunities";
 import { CATEGORY_META, CATEGORY_SLUGS, type CategorySlug } from "@/lib/categories";
-import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycAfterSchoolByBorough, nycFeatured } from "@/lib/nyc";
+import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/nyc";
 import { detailFor } from "@/data/opportunityDetails";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
 import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
@@ -355,13 +355,11 @@ function remoteMetaBase(): PageMeta {
 /** Every URL the prerenderer and sitemap generator should emit. */
 /**
  * The New York hub. Like /remote and /deadlines this is a cross-cutting view
- * rather than a Category, and it is the indexable home for the 578 city
- * after-school rows that are noindexed individually.
+ * rather than a Category: every New York program in one place.
  */
 function nycMetaBase(): PageMeta {
   const url = `${SITE_URL}${NYC_PATH}`;
   const featured = nycFeatured();
-  const afterSchool = nycAfterSchoolByBorough().reduce((n, g) => n + g.items.length, 0);
 
   return {
     title: NYC_META.title,
@@ -376,7 +374,7 @@ function nycMetaBase(): PageMeta {
         url,
         mainEntity: {
           "@type": "ItemList",
-          numberOfItems: featured.length + afterSchool,
+          numberOfItems: featured.length,
           itemListElement: featured.slice(0, 20).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,

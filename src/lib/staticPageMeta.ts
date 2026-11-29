@@ -80,7 +80,7 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "High School Opportunity (HSO) - Internships, Programs & Scholarships",
     description:
-      "Find 2,400+ internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.",
+      "Find 2,300+ internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.",
     path: "/",
     jsonLd: [
       {

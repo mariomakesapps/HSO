@@ -8,7 +8,7 @@ import { getDeadlineStatus, STATUS_STYLES } from "@/lib/deadline";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { Button } from "@/components/ui/button";
 import { slugForCategory, CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
-import { REMOVED_OPPORTUNITY_REDIRECTS } from "@/data/removedOpportunities";
+import { removedRedirectFor } from "@/data/removedOpportunities";
 import { detailFor } from "@/data/opportunityDetails";
 import { relatedOpportunities } from "@/lib/related";
 import { opportunityFaqs, opportunityMeta } from "@/lib/pageMeta";
@@ -63,7 +63,7 @@ const OpportunityDetail = () => {
     // so a crawler never reaches this branch. It is still reachable by client-side
     // navigation from a stale bookmark or an in-app link, and the same destination
     // applies, so send the visitor on rather than showing them a dead end.
-    const moved = id ? REMOVED_OPPORTUNITY_REDIRECTS[id] : undefined;
+    const moved = id ? removedRedirectFor(id) : undefined;
     if (moved) return <Navigate to={moved} replace />;
 
     return (

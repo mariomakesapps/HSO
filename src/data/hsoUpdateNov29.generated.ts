@@ -1,6 +1,7 @@
 /* Final review of 2026-11-29. Removes four paid for-profit programs whose organizers
    are not institutions and that market through "nominations" or paid competitions, and
-   fixes two blurbs whose wording would go stale. Each change has its reason above it. */
+   fixes two blurbs whose wording would go stale, and retires the New York City after-school
+   directory import. Each change has its reason above it. */
 
 import type { Opportunity } from "@/data/opportunities";
 
@@ -23,4 +24,14 @@ export const NOV29_REMOVED: Record<string, string> = {
   "bioresearch-academy-bioresearch-academy": "/categories/summer-programs",
   // SARC (researchcomp.org): a paid 'research competition' from an organizer with no named institution behind it. Removed in the final review.
   "sarc-high-school-academic-research-competition-sarc": "/categories/competitions",
+};
+
+/**
+ * Whole bulk imports retired in the final review, by id prefix, and where their URLs
+ * now go. The New York City DYCD after-school directory import (1,200+ ids over its
+ * history): ages 6 and up, one boilerplate sentence each and a link to a city data
+ * table rather than a program page. The real New York programs (other ids) stay.
+ */
+export const NOV29_RETIRED_PREFIXES: Record<string, string> = {
+  "nyc-dycd-": "/nyc-programs-for-high-school-students",
 };

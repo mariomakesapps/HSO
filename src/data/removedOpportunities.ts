@@ -7,7 +7,7 @@ import { NOV07_REMOVED } from "@/data/hsoUpdateNov07.generated";
 import { NOV15_REMOVED } from "@/data/hsoUpdateNov15.generated";
 import { NOV19_REMOVED } from "@/data/hsoUpdateNov19.generated";
 import { NOV26_REMOVED } from "@/data/hsoUpdateNov26.generated";
-import { NOV29_REMOVED } from "@/data/hsoUpdateNov29.generated";
+import { NOV29_REMOVED, NOV29_RETIRED_PREFIXES } from "@/data/hsoUpdateNov29.generated";
 /**
  * Opportunities that are no longer listed, and where their URL should now go.
  *
@@ -114,3 +114,17 @@ export const REMOVED_OPPORTUNITY_REDIRECTS: Record<string, string> = {
 export const REMOVED_OPPORTUNITY_IDS: ReadonlySet<string> = new Set(
   Object.keys(REMOVED_OPPORTUNITY_REDIRECTS),
 );
+
+/**
+ * Retired bulk imports, matched by id prefix rather than listed one by one, and the
+ * page each one's URLs now go to. Written into _redirects and vercel.json as one
+ * wildcard rule each.
+ */
+export const RETIRED_ID_PREFIXES: Readonly<Record<string, string>> = { ...NOV29_RETIRED_PREFIXES };
+
+/** Where a listing URL that is no longer live should go, if anywhere. */
+export function removedRedirectFor(id: string): string | undefined {
+  if (id in REMOVED_OPPORTUNITY_REDIRECTS) return REMOVED_OPPORTUNITY_REDIRECTS[id];
+  const prefix = Object.keys(RETIRED_ID_PREFIXES).find((pre) => id.startsWith(pre));
+  return prefix ? RETIRED_ID_PREFIXES[prefix] : undefined;
+}
