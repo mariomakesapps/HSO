@@ -74,6 +74,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/bioresearch-academy-bioresearch-academy",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/boston-debate-league-bdl-debate-camp",
       "destination": "/categories/summer-programs",
       "statusCode": 301
@@ -234,6 +239,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/envision",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/exploratorium-high-school-explainer-program",
       "destination": "/categories/internships",
       "statusCode": 301
@@ -389,6 +399,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/nslc",
+      "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/nyc-dycd-out-of-school-time-c-e-s-42-claremont-school",
       "destination": "/nyc-programs-for-high-school-students",
       "statusCode": 301
@@ -521,6 +536,11 @@
     {
       "source": "/opportunities/saint-louis-university-stars-slu",
       "destination": "/categories/summer-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/opportunities/sarc-high-school-academic-research-competition-sarc",
+      "destination": "/categories/competitions",
       "statusCode": 301
     },
     {
