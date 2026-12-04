@@ -1,5 +1,6 @@
 import type { Opportunity } from "@/data/opportunities";
 import type { CategoryFAQ } from "@/lib/categories";
+import { latestLastModified } from "@/data/listingDates";
 
 /**
  * Facts about a list of listings, and sentences built only from them, for hub
@@ -18,6 +19,8 @@ export interface HubStats {
   dated: number;
   /** Months with the most deadlines, most first ("March", "January"). */
   topMonths: string[];
+  /** Newest change to any listing in the list (YYYY-MM-DD), if any is dated. */
+  updated?: string;
 }
 
 const MONTH_NAMES = [
@@ -46,8 +49,11 @@ export function hubStats(list: Opportunity[]): HubStats {
     grade12: list.filter((o) => o.grades?.includes(12)).length,
     dated: list.filter((o) => o.deadline).length,
     topMonths,
+    updated: latestLastModified(list.map((o) => o.id)),
   };
 }
+
+const longUpdated = (iso: string) => `${MONTH_NAMES[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}`;
 
 const joinList = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
@@ -69,6 +75,7 @@ export function glanceParagraphs(label: string, s: HubStats): string[] {
     `HSO lists ${s.total} ${label}. Of those, ${joinList(money)}.${s.online ? ` ${s.online} run fully online.` : ""}`,
     deadlineSentence(label, s),
     `${s.grade9} accept 9th graders and ${s.grade12} are open to seniors. Every listing links to the official page, where the final word on eligibility and dates always is.`,
+    ...(s.updated ? [`Last updated ${longUpdated(s.updated)}.`] : []),
   ];
 }
 

@@ -22,10 +22,13 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 - [Research competitions for high school students](https://highschoolopportunity.org/categories/competitions/research)
 - [Business and entrepreneurship competitions for high school students](https://highschoolopportunity.org/categories/competitions/business-entrepreneurship)
 - [Writing and essay competitions for high school students](https://highschoolopportunity.org/categories/competitions/writing-essay)
+- [Investing and finance competitions for high school students](https://highschoolopportunity.org/categories/competitions/investing-finance)
+- [Research internships for high school students](https://highschoolopportunity.org/categories/internships/research)
 - [Medical internships for high school students](https://highschoolopportunity.org/categories/internships/medical)
 - [Business summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/business)
 - [Free summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/free)
 - [NYC summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/nyc)
+- [Scholarships for high school seniors](https://highschoolopportunity.org/categories/scholarships/seniors)
 - [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (404 programs with a posted date).
 - [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
 - [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)

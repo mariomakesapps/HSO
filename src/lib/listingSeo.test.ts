@@ -34,6 +34,12 @@ describe("listing SEO templates", () => {
   it("never shows a deadline that has passed", () => {
     const t = listingTitle({ title: "Duke Math Meet", org: "Duke University Mathematics Union", deadline: "2026-10-25", opensAt: null }, { today });
     expect(t).toBe("Duke Math Meet: Eligibility & Cost | HSO");
+    // With its facts known, an undated listing's title says what a searcher wants to know.
+    const f = listingTitle(
+      { title: "Duke Math Meet", org: "Duke University Mathematics Union", deadline: "2026-10-25", opensAt: null, cost: "Free", grades: [9, 10, 11, 12], category: "Competition" },
+      { today },
+    );
+    expect(f).toBe("Duke Math Meet: Free Entry, Grades 9-12 | HSO");
   });
 
   it("drops a stale reviewed name in favour of the current title", () => {

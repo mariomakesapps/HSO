@@ -13,6 +13,9 @@ export const NOV29_FIXES: Record<string, Partial<Opportunity>> = {
 };
 
 export const NOV29_REMOVED: Record<string, string> = {
+  // The old national Future City listing now has a live replacement for its high school track:
+  // send its URL there rather than to the competitions hub (was set in the October review).
+  "future-city": "/opportunities/national-engineers-week-future-city-competition-discovere-future",
   // Removed in the 2026-11-29 listing cleanup (commit "Clean up Listings and remove Weak Links").
   // The spring early-registration copy already redirected to the main Columbia listing, so both now go to the hub.
   "columbia-precollege-ay-weekend": "/categories/summer-programs",

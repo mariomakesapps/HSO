@@ -501,7 +501,9 @@ export function subHubMeta(hub: SubHub): PageMeta {
   return {
     title: long.length <= 70 ? long : `${hub.name} | HSO`,
     description: clampDescription(
-      `${stats.total} ${hub.label} for high school students, ${stats.free} free. Deadlines, eligibility and official links, checked by HSO.`,
+      `${stats.total} ${hub.label}${/high school/i.test(hub.label) ? "" : " for high school students"}${
+        hub.parent === "scholarships" ? "" : `, ${stats.free} free`
+      }. Deadlines, eligibility and official links, checked by HSO.`,
     ),
     path,
     jsonLd: [

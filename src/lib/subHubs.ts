@@ -111,6 +111,35 @@ export const SUB_HUBS: SubHub[] = [
     match: (o) => o.category === "Competition" && has(o, ["Writing"]),
   },
   {
+    parent: "competitions",
+    slug: "investing-finance",
+    label: "investing and finance competitions",
+    name: "Finance & Investing Competitions for High Schoolers",
+    h1: "Investing and finance competitions for high school students",
+    intro: [
+      "Investing and finance competitions ask students to pick stocks, build a portfolio, pitch an investment, or answer questions on economics and personal finance. Some run online over several weeks; others end with a live pitch to judges.",
+      "Most are team events entered through a school or club, and many are free. Read each listing for the format: a stock-pitch contest rewards research and a polished presentation, while an economics challenge rewards studying the subject itself.",
+    ],
+    match: (o) =>
+      o.category === "Competition" &&
+      (has(o, ["Finance", "Economics"]) || /\b(invest\w*|stock|stocks|portfolio|econom\w*|personal finance|financial literacy)\b/.test(text(o))),
+    guide: { href: "/guides/top-business-summer-programs", label: "Best business summer programs, compared" },
+  },
+  {
+    parent: "internships",
+    slug: "research",
+    label: "research internships",
+    name: "Research Internships for High School Students",
+    h1: "Research internships for high school students",
+    intro: [
+      "Research internships place high school students in a university, hospital or government lab for a summer or a school year, usually working on a project under a scientist or graduate student. Many pay a stipend, and some are free programs that end with a poster or presentation.",
+      "Most are local to the lab that runs them, so check the location and age rules first. Applications commonly ask for a transcript, a teacher recommendation and a short essay about why the research interests you.",
+    ],
+    match: (o) =>
+      o.category === "Internship" && (has(o, ["Research"]) || /\b(research|laboratory|lab)\b/.test(text(o))),
+    guide: { href: "/guides/top-medical-internships", label: "Best medical internships, compared" },
+  },
+  {
     parent: "internships",
     slug: "medical",
     label: "medical internships",
@@ -160,6 +189,18 @@ export const SUB_HUBS: SubHub[] = [
       "Check residency and age rules first. For after-school and city-run youth programs, see the NYC hub, which groups them by borough.",
     ],
     match: (o) => o.category === "Summer Program" && /New York, New York|Brooklyn|Bronx|Queens|Staten Island|Manhattan/.test(o.location),
+  },
+  {
+    parent: "scholarships",
+    slug: "seniors",
+    label: "scholarships for high school seniors",
+    name: "Scholarships for High School Seniors",
+    h1: "Scholarships for high school seniors",
+    intro: [
+      "Most scholarships open to high school students are for seniors applying to college: national merit and leadership awards, need-based programs, awards tied to a field of study, and state scholarships for students who stay in their home state.",
+      "Deadlines cluster from the fall of senior year to early spring. Some awards require a school nomination, so ask your counselor early in the fall which ones your school takes part in.",
+    ],
+    match: (o) => o.category === "Scholarship" && (o.grades ?? []).includes(12),
   },
 ];
 

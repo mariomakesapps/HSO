@@ -75,8 +75,25 @@ export function programName(opp: Pick<Opportunity, "title">, reviewedTitle?: str
   return name && (name === opp.title || name.startsWith(`${opp.title} `)) ? name : opp.title;
 }
 
+/**
+ * A title fact for listings with no posted date: what a searcher most wants to
+ * know before clicking ("Free, Grades 9-12"), instead of a generic phrase that
+ * was the same on every undated listing.
+ */
+function titleFacts(opp: Partial<Pick<Opportunity, "cost" | "grades" | "category">>): string {
+  const g = (opp.grades ?? []).filter((n) => n >= 9 && n <= 12).sort((a, b) => a - b);
+  const grades = !g.length ? "" : g.length === 1 ? `Grade ${g[0]}` : `Grades ${g[0]}-${g[g.length - 1]}`;
+  const cost =
+    opp.category === "Competition"
+      ? opp.cost === "Paid" ? "" : "Free Entry"
+      : opp.category === "Scholarship"
+        ? ""
+        : opp.cost === "Free" ? "Free" : opp.cost === "Stipend" ? "Stipend" : "";
+  return [cost, grades].filter(Boolean).join(", ") || "Eligibility & Cost";
+}
+
 export function listingTitle(
-  opp: Pick<Opportunity, "title" | "org" | "deadline" | "opensAt">,
+  opp: Pick<Opportunity, "title" | "org" | "deadline" | "opensAt"> & Partial<Pick<Opportunity, "cost" | "grades" | "category">>,
   options: { reviewedTitle?: string; today: string; forceOrg?: boolean },
 ): string {
   const name = programName(opp, options.reviewedTitle);
@@ -90,7 +107,7 @@ export function listingTitle(
   const year = next ? (opp.deadline && opp.deadline >= options.today ? opp.deadline : next.iso).slice(0, 4) : undefined;
   const datePart = next
     ? `${next.kind === "opens" ? "Opens" : "Deadline"} ${shortDate(next.iso)}`
-    : "Eligibility & Cost";
+    : titleFacts(opp);
   const head = `${name}${showOrg ? ` (${short})` : ""}`;
   const withYear = year && !head.includes(year) ? `${head} ${year}` : head;
   // Google shows about 60 characters. Drop the year first, then the date part;
