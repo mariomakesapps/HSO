@@ -105,43 +105,78 @@ export function listingTitle(
   return `${fits} | HSO`;
 }
 
-function costPhrase(cost: Opportunity["cost"]): string {
-  if (cost === "Free") return "Free";
-  if (cost === "Stipend") return "Paid stipend";
-  return "Tuition or fee";
+
+
+
+const KIND: Record<Opportunity["category"], string> = {
+  "Summer Program": "summer program",
+  Internship: "internship",
+  Research: "research program",
+  Competition: "competition",
+  Scholarship: "scholarship",
+  Fellowship: "program",
+  Volunteer: "program",
+};
+
+/** "Free summer program", "Paid online internship", "Free-to-enter competition", "Scholarship". */
+function leadPhrase(cost: Opportunity["cost"], category: Opportunity["category"], online: boolean): string {
+  const kind = `${online && category !== "Scholarship" ? "online " : ""}${KIND[category] ?? "program"}`;
+  if (category === "Scholarship") return "Scholarship";
+  if (category === "Competition") return cost === "Paid" ? `${kind[0].toUpperCase()}${kind.slice(1)} with an entry fee` : `Free-to-enter ${kind}`;
+  if (cost === "Free") return `Free ${kind}`;
+  if (cost === "Stipend") return `Paid ${kind}`;
+  return `${kind[0].toUpperCase()}${kind.slice(1)} with tuition or a fee`;
 }
 
-function gradesPhrase(grades: number[] | undefined): string {
+function audiencePhrase(grades: number[] | undefined): string {
   const g = (grades ?? []).filter((n) => n >= 9 && n <= 12).sort((a, b) => a - b);
-  if (!g.length) return "High school";
-  return g.length === 1 ? `Grade ${g[0]}` : `Grades ${g[0]}-${g[g.length - 1]}`;
+  if (!g.length) return "for high school students";
+  return g.length === 1 ? `for grade ${g[0]}` : `for grades ${g[0]}-${g[g.length - 1]}`;
 }
 
-function placePhrase(opp: Pick<Opportunity, "location" | "format">): string {
-  if (opp.format === "Online") return "Online";
-  const place = opp.location.replace(/,?\s*USA$/, "").trim() || "Nationwide";
-  return opp.format === "Hybrid" ? `${place} or online` : place;
+function wherePhrase(opp: Pick<Opportunity, "location" | "format">): string {
+  if (opp.format === "Online") return "";
+  const place = opp.location.replace(/,?\s*USA$/, "").trim();
+  if (!place || /^(nationwide|multiple)$/i.test(place)) return opp.format === "Hybrid" ? "nationwide and online" : "nationwide";
+  return opp.format === "Hybrid" ? `in ${place} or online` : `in ${place}`;
 }
 
-/** Facts first, under 155 characters: cost, grades, place, date, then what you do. */
+/** The first whole sentence of a blurb (not cut at an abbreviation like "U.S."). */
+function firstSentence(text: string): string | undefined {
+  // A period after a single capital ("U.S.", "D.C.") or a title ("Dr.", "St.") is not a sentence end.
+  return text.trim().match(/^.*?(?<!\b[A-Z])(?<!\b(?:St|Dr|Mr|Ms|Mrs|Jr|Inc|Co|vs|etc|No))[.!?](?=\s+[A-Z"(]|\s*$)/)?.[0];
+}
+
+/**
+ * The search snippet: whole sentences only, never cut off, at most 155 characters.
+ *
+ * It starts with a plain sentence built from the listing's own fields (what it is,
+ * cost, grades, place, next date), then adds the first sentence of the description
+ * or the organiser's name when they fit whole. Search engines and AI answers quote
+ * this text, so it must be complete and true on its own.
+ */
 export function listingDescription(
-  opp: Pick<Opportunity, "blurb" | "cost" | "grades" | "location" | "format" | "deadline" | "opensAt">,
+  opp: Pick<Opportunity, "blurb" | "cost" | "grades" | "location" | "format" | "deadline" | "opensAt" | "category"> &
+    Partial<Pick<Opportunity, "org">>,
   today: string,
-  /** Text to put before the blurb, used when several listings share one blurb. */
+  /** Text to put first, used when several listings would otherwise share a snippet. */
   lead?: string,
 ): string {
+  const LIMIT = 155;
   const next = nextListingDate(opp, today);
   const when = next
-    ? `${next.kind === "opens" ? "Opens" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}`
-    : "Dates on the official site";
-  const facts = `${costPhrase(opp.cost)}. ${gradesPhrase(opp.grades)}. ${placePhrase(opp)}. ${when}.`;
-  const room = 154 - facts.length - 1;
-  if (room < 30) return facts.slice(0, 155);
-  const blurb = `${lead ? `${lead}. ` : ""}${(opp.blurb ?? "").trim()}`;
-  if (blurb.length <= room) return `${facts} ${blurb}`;
-  // A sentence ends after a lowercase word, not an abbreviation like "U.S." or "D.C.".
-  const firstSentence = blurb.match(/^.*?[a-z0-9)"'][.!?](?=\s+[A-Z"(]|\s*$)/)?.[0];
-  if (firstSentence && firstSentence.length <= room) return `${facts} ${firstSentence}`;
-  const cut = blurb.slice(0, room - 1).replace(/\s+\S*$/, "");
-  return `${facts} ${cut}…`;
+    ? ` ${next.kind === "opens" ? "Applications open" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}.`
+    : "";
+  const head = lead ? `${lead}: ` : "";
+  const what = leadPhrase(opp.cost, opp.category, opp.format === "Online");
+  const place = wherePhrase(opp);
+  const withPlace = `${head}${what} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.${when}`;
+  const noPlace = `${head}${what} ${audiencePhrase(opp.grades)}.${when}`;
+  const facts = withPlace.length <= LIMIT ? withPlace : noPlace.length <= LIMIT ? noPlace : `${what} ${audiencePhrase(opp.grades)}.`;
+
+  const sentence = firstSentence(opp.blurb ?? "");
+  if (sentence && `${facts} ${sentence}`.length <= LIMIT) return `${facts} ${sentence}`;
+  const org = opp.org?.trim();
+  if (org && !facts.includes(org) && `${facts} Run by ${org}.`.length <= LIMIT) return `${facts} Run by ${org}.`;
+  return facts;
 }

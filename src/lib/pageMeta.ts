@@ -7,7 +7,6 @@ import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/h
 import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
 import { listingDescription, listingTitle, todayIso } from "@/lib/listingSeo";
-import { listingFaqs } from "@/lib/listingFacts";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
 import { curatedCollections, type CuratedCollection } from "@/data/curatedCollections";
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
@@ -94,6 +93,7 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
   const detail = detailFor(opp.id);
   const today = todayIso();
   const lastChecked = listingLastModified(opp.id);
+  const faqs = opportunityFaqs(opp);
 
   return {
     // The newest reviewed title supplies the programme name; the org, year and the
@@ -118,21 +118,20 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
         name: opp.title,
         description: opp.blurb,
         url,
-        provider: { "@type": "Organization", name: opp.org },
+        provider: { "@type": "Organization", name: opp.org, ...(opp.url?.startsWith("http") ? { url: opp.url } : {}) },
+        ...(opp.url?.startsWith("http") ? { sameAs: opp.url } : {}),
         educationalProgramMode: opp.format,
         occupationalCategory: opp.category,
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+          audienceType: `High school students, grades ${[...opp.grades].sort((a, b) => a - b).join(", ")}`,
+        },
+        ...(opp.format !== "Online" && opp.location ? { location: { "@type": "Place", name: opp.location } } : {}),
+        isAccessibleForFree: opp.cost !== "Paid",
+        inLanguage: "en-US",
+        ...(opp.opensAt ? { applicationStartDate: opp.opensAt } : {}),
         ...(opp.deadline ? { applicationDeadline: opp.deadline } : {}),
-        ...(lastChecked ? { dateModified: lastChecked } : {}),
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: opp.title,
-        description: opp.blurb,
-        about: opp.category,
-        author: { "@type": "Organization", name: "HSO — High School Opportunity" },
-        publisher: { "@type": "Organization", name: "HSO — High School Opportunity" },
-        mainEntityOfPage: url,
         ...(lastChecked ? { dateModified: lastChecked } : {}),
       },
       {
@@ -149,29 +148,34 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
           { "@type": "ListItem", position: 3, name: opp.title, item: url },
         ],
       },
-      // FAQ schema only for questions that are on the page (opportunityFaqs is
-      // what the listing page renders). Google treats FAQPage markup for questions
-      // a visitor cannot see as a violation.
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: opportunityFaqs(opp).map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
+      // FAQ schema only for questions that are on the page, and only for listings
+      // with their own verified FAQ: the generic questions answered from a listing's
+      // fields were the same on every page, so they are no longer shown or marked up.
+      ...(faqs.length
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }
 
 /**
- * The FAQ a listing page shows: its verified long-form FAQ where it has one,
- * otherwise questions answered from its own fields (listingFacts.ts).
+ * The FAQ a listing page shows: its verified long-form FAQ where it has one, and
+ * none otherwise. The generic questions built from a listing's own fields repeated
+ * the key facts word for word on every page, which search engines read as
+ * boilerplate; the key facts box already answers them.
  */
 export function opportunityFaqs(opp: Opportunity) {
-  const curated = detailFor(opp.id)?.faqs;
-  return curated?.length ? curated : listingFaqs(opp, todayIso());
+  return detailFor(opp.id)?.faqs ?? [];
 }
 
 /**

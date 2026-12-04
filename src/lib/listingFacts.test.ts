@@ -26,10 +26,14 @@ describe("listing key facts and FAQ", () => {
     );
   });
 
-  it("FAQPage JSON-LD matches the FAQ the page shows, for every listing", () => {
+  it("marks up an FAQ only where the page shows one, and then exactly that FAQ", () => {
     for (const opp of allOpportunities) {
-      const ld = opportunityMeta(opp).jsonLd?.find((j) => j["@type"] === "FAQPage") as { mainEntity: { name: string }[] };
-      expect(ld.mainEntity.map((q) => q.name)).toEqual(opportunityFaqs(opp).map((f) => f.q));
+      const ld = opportunityMeta(opp).jsonLd?.find((j) => j["@type"] === "FAQPage") as
+        | { mainEntity: { name: string }[] }
+        | undefined;
+      const shown = opportunityFaqs(opp).map((f) => f.q);
+      if (!shown.length) expect(ld).toBeUndefined();
+      else expect(ld?.mainEntity.map((q) => q.name)).toEqual(shown);
     }
   });
 });

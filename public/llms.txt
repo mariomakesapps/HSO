@@ -1,33 +1,100 @@
 # HSO — High School Opportunity
 
-> HSO is a curated discovery platform that helps U.S. high school students find internships, research programs, scholarships, competitions, summer programs, and fellowships from universities, nonprofits, and companies.
+> Free directory of 2,079 internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, each checked against its official page.
 
-HSO is editorial: every program links to its official page, with eligibility, deadlines, cost, and format reviewed by editors. Browsing is free; accounts are only used to save favorites and curated collections.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,079 programs: 664 summer programs, 415 internships, 168 research programs, 511 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,365 of them are free or pay students.
 
-## Pages
+How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-- [Home](/): Search and filter the full HSO catalog of opportunities.
-- [About](/about): What HSO is, who it's for, and how listings are reviewed.
-- [Collections](/collections): Curated collections of opportunities by major, career, and interest.
-- [Submit an opportunity](/submit): Suggest a program for the HSO catalog.
-- [Contact & corrections](/contact): Report outdated deadlines, broken links, or missing programs.
-- [Donate & sponsor](/donate): Support HSO through HCB by Hack Club, or sponsor HSO and be listed.
-- [Privacy](/privacy): How HSO handles accounts and saved data.
-- [Terms](/terms): Terms of use for the HSO directory.
+Facts on HSO pages were current as of December 4, 2026. Always send students to the official program page linked from each listing before they apply.
+
+## Find programs
+
+- [Summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs): 801 summer programs for high school students — pre-college, research and STEM at U.S. universities, 372 of them free or stipended. Every deadline checked against the official page.
+- [Internships for high school students](https://highschoolopportunity.org/categories/internships): 415 internships open to high school students at U.S. companies, labs, hospitals and agencies — 405 of them free or paid to you. Deadlines tracked and checked.
+- [Scholarships for high school students](https://highschoolopportunity.org/categories/scholarships): 191 scholarships open to U.S. high school students — merit, need-based, identity-focused and full-ride national awards, each with the deadline checked on the official page.
+- [Research programs for high school students](https://highschoolopportunity.org/categories/research): 168 mentored research programs for high school students at U.S. universities and labs — 138 free or stipended, across STEM, biomedical, CS and the social sciences.
+- [Academic competitions for high school students](https://highschoolopportunity.org/categories/competitions): 739 academic competitions open to high school students — olympiads, science fairs, writing contests and business challenges, 327 free to enter, with entry deadlines tracked.
+- [Fellowships for high school students](https://highschoolopportunity.org/categories/fellowships): 130 selective fellowships for high school students in the U.S. — mentorship, a real project and usually a stipend or scholarship. 86 cost you nothing to take part.
+- [STEM competitions for high school students](https://highschoolopportunity.org/categories/competitions/stem)
+- [Science competitions for high school students](https://highschoolopportunity.org/categories/competitions/science)
+- [Math competitions for high school students](https://highschoolopportunity.org/categories/competitions/math)
+- [Research competitions for high school students](https://highschoolopportunity.org/categories/competitions/research)
+- [Business and entrepreneurship competitions for high school students](https://highschoolopportunity.org/categories/competitions/business-entrepreneurship)
+- [Writing and essay competitions for high school students](https://highschoolopportunity.org/categories/competitions/writing-essay)
+- [Medical internships for high school students](https://highschoolopportunity.org/categories/internships/medical)
+- [Business summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/business)
+- [Free summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/free)
+- [NYC summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/nyc)
+- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (404 programs with a posted date).
+- [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
+- [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)
 
 ## Guides
 
-- [Best medical internships](/guides/top-medical-internships): Medical internships and hospital research for high schoolers.
-- [Best research competitions](/guides/top-research-competitions): Research competitions for high school students.
-- [Best business summer programs](/guides/top-business-summer-programs): Business and entrepreneurship summer programs.
-- [High school law internships](/guides/high-school-law-internships): Law internships and legal shadowing for teens.
+- [Best medical internships](https://highschoolopportunity.org/guides/top-medical-internships)
+- [Best research competitions](https://highschoolopportunity.org/guides/top-research-competitions)
+- [Best business summer programs](https://highschoolopportunity.org/guides/top-business-summer-programs)
+- [High school law internships](https://highschoolopportunity.org/guides/high-school-law-internships)
 
-## Categories
+## Curated collections
 
-- [Summer programs](/categories/summer-programs): Summer programs for high school students.
-- [Internships](/categories/internships): High school internships across industries.
-- [Scholarships](/categories/scholarships): Scholarships open to high school students.
-- [Research](/categories/research): High school research programs.
-- [Competitions](/categories/competitions): Academic and STEM competitions for teens.
-- [Fellowships](/categories/fellowships): Fellowships for high schoolers.
-- [Remote & nationwide](/remote): Online and nationwide programs open to students in any U.S. state.
+- [Computer Science Builder Track](https://highschoolopportunity.org/collections/cs-builder-track): Coding, AI, and robotics programs for students building serious tech projects before senior year.
+- [Math Competition Ladder](https://highschoolopportunity.org/collections/math-olympiad-ladder): A focused route through math contests, proof practice, and selective math summer programs.
+- [Women in STEM](https://highschoolopportunity.org/collections/women-in-stem): Programs and competitions built for high school girls and gender-expansive students pursuing STEM.
+- [Cybersecurity & CTF Builders](https://highschoolopportunity.org/collections/cybersecurity-builders): Capture-the-flag competitions, cyber camps, and security training for students who want to break and defend systems.
+- [Future Doctors: Medicine & Biology](https://highschoolopportunity.org/collections/future-doctors): Hospital internships, biomedical research, and biology programs for students considering medicine, neuroscience, or public health.
+- [Business, Finance, and Founder Prep](https://highschoolopportunity.org/collections/business-founder-prep): Competitions, leadership programs, and finance internships for future founders and analysts.
+- [Law, Policy, and Civic Leadership](https://highschoolopportunity.org/collections/law-policy-civic): Government, debate, policy, and civic action opportunities for students who want impact.
+- [Writing, Journalism & Media](https://highschoolopportunity.org/collections/writing-journalism-media): Essay contests, journalism programs, and media internships for students who want to write and report.
+- [Arts, Design & Portfolio Builders](https://highschoolopportunity.org/collections/arts-design-portfolio): Studio programs, conservatories, and portfolio-building summer intensives for visual, design, and performing arts students.
+- [Humanities Scholar Starter Pack](https://highschoolopportunity.org/collections/humanities-scholar): Seminars, essay contests, and humanities programs for deep readers and writers.
+- [Engineering & Robotics](https://highschoolopportunity.org/collections/engineering-robotics): Robotics teams, aerospace programs, and hands-on engineering summers for students who love to build.
+- [Environmental Action & Climate](https://highschoolopportunity.org/collections/climate-action): Conservation, climate research, and environmental leadership programs for students who want to act on climate.
+- [NYC Student Opportunities](https://highschoolopportunity.org/collections/nyc-student): A New York-focused list of paid internships, museum programs, STEM, and leadership opportunities for NYC high schoolers.
+- [Scholarships & Competitions](https://highschoolopportunity.org/collections/scholarships-competitions): National scholarships, recognition awards, and major academic competitions worth real money or college credit.
+- [Selective Pre-College Shortlist](https://highschoolopportunity.org/collections/selective-shortlist): A balanced shortlist of recognizable programs, scholarships, and research options to compare.
+- [Free Summer Programs](https://highschoolopportunity.org/collections/free-summer-programs): Fully-funded and stipend-paying summer programs — no tuition required.
+- [Ivy-Level Summer Programs](https://highschoolopportunity.org/collections/ivy-level-summer): Pre-college summer programs hosted at Ivy League and top-tier universities.
+- [Research Starter Pack](https://highschoolopportunity.org/collections/research-starter-pack): A first-time researcher's shortlist — mentored research programs, lab internships, and writing-a-paper programs.
+- [First-Gen College Access](https://highschoolopportunity.org/collections/first-gen-college-access): Programs and scholarships built for first-generation and low-income students preparing for college.
+
+## Deadlines coming up
+
+- [Appalachian STEM Academy at Oak Ridge](https://highschoolopportunity.org/opportunities/ornl) (ORAU / Oak Ridge): summer program; grades 9-12; free; Oak Ridge, Tennessee; deadline December 4, 2026
+- [High School Research Immersion Program](https://highschoolopportunity.org/opportunities/st-jude-children-s-research-hospital-high-school-research-immers) (St. Jude Children's Research Hospital): internship; grade 12; paid / stipend; Memphis, Tennessee; deadline December 4, 2026
+- [The Garden Apprentice Program (GAP)](https://highschoolopportunity.org/opportunities/brooklyn-botanic-garden-the-garden-apprentice-program-gap) (Brooklyn Botanic Garden): internship; grades 9-11; paid / stipend; Brooklyn, New York; deadline December 4, 2026
+- [Science Program for the Advancement of Research Knowledge (SPARK)](https://highschoolopportunity.org/opportunities/mayo-clinic-college-of-medicine-and-science-science-program-for) (Mayo Clinic College of Medicine and Science): research; grades 10-11; free; Jacksonville, Florida; deadline December 4, 2026
+- [Alabama Science Olympiad](https://highschoolopportunity.org/opportunities/science-olympiad-alabama-science-olympiad) (Science Olympiad): competition; grades 9-12; entry fee; Alabama; deadline December 4, 2026
+- [Poetry Out Loud Michigan](https://highschoolopportunity.org/opportunities/michigan-humanities-poetry-out-loud-michigan) (Michigan Humanities): competition; grades 9-12; free to enter; Michigan; deadline December 4, 2026
+- [Poetry Out Loud New Mexico](https://highschoolopportunity.org/opportunities/new-mexico-arts-poetry-out-loud-new-mexico) (New Mexico Arts): competition; grades 9-12; free to enter; New Mexico; deadline December 4, 2026
+- [American Rocketry Challenge](https://highschoolopportunity.org/opportunities/aerospace-industries-association-and-national-association-of-roc) (Aerospace Industries Association and National Association of Rocketry): competition; grades 9-12; entry fee; nationwide; deadline December 6, 2026
+- [Village Virtual Impact Lab Fellowship](https://highschoolopportunity.org/opportunities/village-virtual-impact-lab-fellowship) (Global Nomads Group): fellowship; grades 11-12; tuition or fee; online; deadline December 7, 2026
+- [Dream with Us Design Challenge](https://highschoolopportunity.org/opportunities/nasa-aeronautics-dream-with-us-design-challenge) (NASA Aeronautics): competition; grades 9-12; free to enter; online; deadline December 8, 2026
+- [InvestWrite Essay Competition](https://highschoolopportunity.org/opportunities/sifma-foundation-investwrite-essay-competition) (SIFMA Foundation): competition; grades 9-12; free to enter; online; deadline December 9, 2026
+- [LEDA Scholars Program](https://highschoolopportunity.org/opportunities/leda-scholars-program) (Leadership Enterprise for a Diverse America (LEDA)): summer program; grade 11; free; Multiple; deadline December 9, 2026
+- [Research Science Institute](https://highschoolopportunity.org/opportunities/rsi) (MIT / CEE): summer program; grade 11; free; Cambridge, Massachusetts and Stanford, California; deadline December 11, 2026
+- [Center for Excellence in Education Programs](https://highschoolopportunity.org/opportunities/cee-ssp) (CEE): summer program; grade 12; free; nationwide; deadline December 11, 2026
+- [High School Internship Program](https://highschoolopportunity.org/opportunities/manhattan-district-attorney-s-office-high-school-internship-prog) (Manhattan District Attorney’s Office): internship; grades 11-12; paid / stipend; New York, New York; deadline December 11, 2026
+- [Air Force ROTC High School Scholarship](https://highschoolopportunity.org/opportunities/u-s-air-force-rotc-air-force-rotc-high-school-scholarship) (U.S. Air Force ROTC): scholarship; grade 12; award; nationwide; deadline December 11, 2026
+- [Poetry Out Loud Colorado](https://highschoolopportunity.org/opportunities/colorado-creative-industries-poetry-out-loud-colorado) (Colorado Creative Industries): competition; grades 9-12; free to enter; Colorado; deadline December 11, 2026
+- [Poetry Out Loud Florida](https://highschoolopportunity.org/opportunities/florida-division-of-arts-and-culture-poetry-out-loud-florida) (Florida Division of Arts and Culture): competition; grades 9-12; free to enter; Florida; deadline December 11, 2026
+- [Poetry Out Loud West Virginia](https://highschoolopportunity.org/opportunities/west-virginia-state-arts-office-poetry-out-loud-west-virginia) (West Virginia State Arts Office): competition; grades 9-12; free to enter; West Virginia; deadline December 11, 2026
+- [New Hampshire Charitable Foundation Student Aid](https://highschoolopportunity.org/opportunities/new-hampshire-charitable-foundation-new-hampshire-charitable-fou) (New Hampshire Charitable Foundation): scholarship; grade 12; award; online; deadline December 11, 2026
+- [Pioneer Research Program](https://highschoolopportunity.org/opportunities/pioneer) (Pioneer Academics): research; grades 9-12; tuition or fee; online; deadline December 13, 2026
+- [Science Ambassador Scholarship](https://highschoolopportunity.org/opportunities/science-ambassador) (Cards Against Humanity): scholarship; grade 12; award; online; deadline December 14, 2026
+- [Burger King Scholarship](https://highschoolopportunity.org/opportunities/csv-sch-burger-king-scholarship) (Burger King Scholarship): scholarship; grades 11-12; award; online; deadline December 15, 2026
+- [High School Investment Competition](https://highschoolopportunity.org/opportunities/ithaca-college-school-of-business-high-school-investment-competi) (Ithaca College School of Business): competition; grades 9-12; free to enter; online; deadline December 15, 2026
+- [Poetry Out Loud Ohio](https://highschoolopportunity.org/opportunities/ohio-arts-council-poetry-out-loud-ohio) (Ohio Arts Council): competition; grades 9-12; free to enter; Ohio; deadline December 15, 2026
+
+## About HSO
+
+- [About](https://highschoolopportunity.org/about): who runs HSO and how listings are reviewed.
+- [Submit a program](https://highschoolopportunity.org/submit): suggest a program for the directory.
+- [Contact and corrections](https://highschoolopportunity.org/contact): report an outdated deadline or a broken link.
+- [Donate and sponsor](https://highschoolopportunity.org/donate)
+
+## Optional
+
+- [Full catalogue](https://highschoolopportunity.org/llms-full.txt): every listed program in one Markdown file, with grades, cost, place, dates and a short description.
+- [Sitemap](https://highschoolopportunity.org/sitemap.xml)

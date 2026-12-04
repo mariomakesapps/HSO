@@ -58,7 +58,6 @@ async function loadRouteData(root) {
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
-        export { opportunityFaqs } from "@/lib/pageMeta";
         export { keyFacts, monthYear } from "@/lib/listingFacts";
         export { todayIso } from "@/lib/listingSeo";
         export { listingLastModified } from "@/data/listingDates";
@@ -303,15 +302,6 @@ function opportunityBody(opp, data) {
           const checked = data.listingLastModified(opp.id);
           return checked ? `<p>Info checked ${escapeHtml(data.monthYear(checked))}.</p>` : "";
         })()}${detail}
-        ${
-          d?.faqs?.length
-            ? ""
-            : `<h2>Questions about ${escapeHtml(opp.title)}</h2>
-        ${data
-          .opportunityFaqs(opp)
-          .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
-          .join("\n        ")}`
-        }
         <p><a href="${escapeHtml(opp.url)}">Official program page</a></p>
         ${slug ? `<p><a href="/categories/${slug}">More ${escapeHtml(data.CATEGORY_META[slug].h1.toLowerCase())}</a></p>` : ""}
         <h2>Related opportunities</h2>
@@ -620,6 +610,19 @@ function notFoundBody(data) {
 }
 
 /**
+ * llms.txt and llms-full.txt for AI assistants and AI search (scripts/llms.mjs).
+ * Written to public/ as well so the checked-in copies stay current, like the sitemaps.
+ */
+async function writeLlmsFiles(root, distDir, data) {
+  const { buildLlms } = await import("./llms.mjs");
+  const { llms, full } = buildLlms(data);
+  for (const dir of [path.join(root, "public"), distDir]) {
+    await fs.writeFile(path.join(dir, "llms.txt"), llms, "utf8");
+    await fs.writeFile(path.join(dir, "llms-full.txt"), full, "utf8");
+  }
+}
+
+/**
  * Rewrite the deployed _redirects so removed programmes 301 at the edge and any
  * other unknown /opportunities/ path returns a real 404 instead of the SPA shell.
  *
@@ -822,6 +825,7 @@ export async function prerender({ root, distDir }) {
 
   const redirects = await writeRedirects(distDir, data);
   await syncVercelRedirects(root, data);
+  await writeLlmsFiles(root, distDir, data);
 
   return { written, noindexed, indexable: written - noindexed, redirects };
 }

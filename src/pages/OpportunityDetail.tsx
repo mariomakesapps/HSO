@@ -11,7 +11,7 @@ import { slugForCategory, CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories
 import { removedRedirectFor } from "@/data/removedOpportunities";
 import { detailFor } from "@/data/opportunityDetails";
 import { relatedOpportunities } from "@/lib/related";
-import { opportunityFaqs, opportunityMeta } from "@/lib/pageMeta";
+import { opportunityMeta } from "@/lib/pageMeta";
 import { keyFacts, monthYear } from "@/lib/listingFacts";
 import { todayIso } from "@/lib/listingSeo";
 import { listingLastModified } from "@/data/listingDates";
@@ -101,7 +101,6 @@ const OpportunityDetail = () => {
   const related = relatedOpportunities(opp, 6);
   const today = todayIso();
   const checked = listingLastModified(opp.id);
-  const faqs = opportunityFaqs(opp);
   const crumbSlug = slugForCategory(opp.category);
 
   const toggleInterval = async (n: number) => {
@@ -291,18 +290,6 @@ const OpportunityDetail = () => {
               </a>
               .
             </p>
-          </section>
-        )}
-
-        {!detail?.faqs?.length && (
-          <section className="mt-12 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold text-ink">Questions about {opp.title}</h2>
-            {faqs.map((f, i) => (
-              <div key={i} className="mt-5">
-                <h3 className="font-semibold text-ink">{f.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-              </div>
-            ))}
           </section>
         )}
 
