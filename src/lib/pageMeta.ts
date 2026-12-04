@@ -2,6 +2,7 @@ import { allOpportunities, type Opportunity } from "@/data/opportunities";
 import { CATEGORY_META, CATEGORY_SLUGS, type CategorySlug } from "@/lib/categories";
 import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/nyc";
 import { GUIDES, guideYear, type Guide } from "@/lib/guides";
+import { stateHubs, stateListings, type StateHub } from "@/lib/states";
 import { detailFor } from "@/data/opportunityDetails";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
 import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
@@ -550,6 +551,7 @@ export function allRoutes(): PageMeta[] {
       lastmod: m.path === "/" ? catalogueLatest : STATIC_LASTMOD[m.path],
     })),
     ...GUIDES.map((g) => ({ ...guideMeta(g), lastmod: latestLastModified(idsOf(guideMembers(g))) })),
+    ...stateHubs().map((h) => ({ ...stateMeta(h), lastmod: latestLastModified(idsOf(stateMembers(h))) })),
     { ...remoteMeta(), lastmod: latestLastModified(idsOf(remoteOpportunities())) },
     { ...deadlinesMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => o.deadline || o.opensAt))) },
     { ...nycMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => /New York, New York/.test(o.location)))) },
@@ -661,6 +663,54 @@ export function guideMeta(g: Guide): PageMeta {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: g.label, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** A state page's listings: indexable programs that take place in the state, most established first. */
+export function stateMembers(h: StateHub): Opportunity[] {
+  return stateListings(h.name)
+    .filter((o) => isOpportunityIndexable(o))
+    .sort((a, b) => (b.prestige ?? 0) - (a.prestige ?? 0) || a.title.localeCompare(b.title));
+}
+
+export function stateMeta(h: StateHub): PageMeta {
+  const members = stateMembers(h);
+  const stats = hubStats(members);
+  const url = `${SITE_URL}${h.path}`;
+  const cycle = academicCycle(todayIso());
+  const long = `${h.name} Programs for High School Students (${cycle}) | HSO`;
+  return {
+    title: long.length <= 70 ? long : `${h.name} Programs for High School Students | HSO`,
+    description: clampDescription(
+      `${stats.total} internships, summer programs, competitions and scholarships for high school students in ${h.name}, ${stats.free + stats.stipend} free or paying a stipend. Deadlines checked.`,
+    ),
+    path: h.path,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `Programs for high school students in ${h.name}`,
+        url,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: members.length,
+          itemListElement: members.slice(0, 20).map((o, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${SITE_URL}${opportunityPath(o.id)}`,
+            name: o.title,
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: h.name, item: url },
         ],
       },
     ],

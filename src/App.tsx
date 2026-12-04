@@ -47,6 +47,7 @@ const SharedCollection = lazy(() => import("./pages/SharedCollection.tsx"));
 const Profile = lazy(() => import("./pages/Profile.tsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
+const StateHub = lazy(() => import("./pages/StateHub.tsx"));
 
 function PageFallback() {
   return (
@@ -166,6 +167,7 @@ const App = () => (
               <Route path="/profile" element={<Profile />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/guides/:slug" element={<Guide />} />
+              <Route path="/states/:state" element={<StateHub />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
           </Route>

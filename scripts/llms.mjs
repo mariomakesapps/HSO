@@ -100,6 +100,7 @@ export function buildLlms(data) {
     `- [Deadlines closing soon](${url("/deadlines")}): every program with an upcoming dated deadline, soonest first (${dated.length} programs with a posted date).`,
     `- [Remote and nationwide programs](${url("/remote")}): online programs and programs open to students in any state.`,
     `- [Programs in New York City](${url("/nyc-programs-for-high-school-students")})`,
+    ...(data.stateHubs ? data.stateHubs().map((h) => `- [Programs in ${h.name}](${url(h.path)})`) : []),
   ];
   const guides = data.GUIDE_LINKS.map((g) => `- [${g.label}](${url(g.href)})`);
   const collections = data.curatedCollections.map((c) => `- [${clean(c.title)}](${url(`/collections/${c.id}`)}): ${clean(c.description)}`);

@@ -32,6 +32,18 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 - [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (404 programs with a posted date).
 - [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
 - [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)
+- [Programs in California](https://highschoolopportunity.org/states/california)
+- [Programs in Massachusetts](https://highschoolopportunity.org/states/massachusetts)
+- [Programs in Illinois](https://highschoolopportunity.org/states/illinois)
+- [Programs in Texas](https://highschoolopportunity.org/states/texas)
+- [Programs in Pennsylvania](https://highschoolopportunity.org/states/pennsylvania)
+- [Programs in North Carolina](https://highschoolopportunity.org/states/north-carolina)
+- [Programs in Florida](https://highschoolopportunity.org/states/florida)
+- [Programs in Georgia](https://highschoolopportunity.org/states/georgia)
+- [Programs in Tennessee](https://highschoolopportunity.org/states/tennessee)
+- [Programs in Ohio](https://highschoolopportunity.org/states/ohio)
+- [Programs in Maryland](https://highschoolopportunity.org/states/maryland)
+- [Programs in New Jersey](https://highschoolopportunity.org/states/new-jersey)
 
 ## Guides
 

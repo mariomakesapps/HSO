@@ -28,6 +28,7 @@ function classify(routePath) {
   if (routePath === "/") return "home";
   if (routePath === "/deadlines") return "category";
   if (routePath.startsWith("/categories/")) return "category";
+  if (routePath.startsWith("/states/") || routePath === "/nyc-programs-for-high-school-students" || routePath === "/remote") return "category";
   if (routePath.startsWith("/guides/")) return "guide";
   if (routePath.startsWith("/opportunities/")) return "opportunity";
   return "page";

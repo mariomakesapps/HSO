@@ -65,6 +65,8 @@ async function loadRouteData(root) {
         export { HUB_LINKS, GUIDE_LINKS } from "@/lib/siteLinks";
         export { homeMeta } from "@/lib/staticPageMeta";
         export { GUIDES, guideYear } from "@/lib/guides";
+        export { stateHubs } from "@/lib/states";
+        export { stateMembers, stateMeta } from "@/lib/pageMeta";
         export { guideMembers, guideMeta, guidePool, guidesFor } from "@/lib/pageMeta";
         export { guideRow, longDate } from "@/lib/listingFacts";
         export { latestLastModified } from "@/data/listingDates";
@@ -482,6 +484,8 @@ function homeBody(meta, data) {
           { href: "/remote", label: "Remote and nationwide programs" },
           { href: "/nyc-programs-for-high-school-students", label: "Programs in New York City" },
         ])}
+        <h2>Programs by state</h2>
+        ${linkList(data.stateHubs().map((h) => ({ href: h.path, label: `Programs in ${h.name}` })))}
         <h2>Guides</h2>
         ${linkList(data.GUIDE_LINKS.map((g) => ({ href: g.href, label: g.label })))}
         <h2>Curated collections</h2>
@@ -492,6 +496,27 @@ function homeBody(meta, data) {
           { href: "/submit", label: "Submit an opportunity" },
           { href: "/contact", label: "Contact & corrections" },
           { href: "/donate", label: "Donate to or sponsor HSO" },
+        ])}`);
+}
+
+/** A state page (src/lib/states.ts): every indexable program that takes place in the state. */
+function stateBody(h, data) {
+  const members = data.stateMembers(h);
+  const label = `programs in ${h.name}`;
+  const stats = data.hubStats(members);
+  return shell(`        <nav aria-label="Breadcrumb"><a href="/">Home</a> / ${escapeHtml(h.name)}</nav>
+        <h1>Programs for high school students in ${escapeHtml(h.name)}</h1>
+        <p>Internships, summer programs, research, competitions and scholarships that take place in ${escapeHtml(h.name)}, from universities, hospitals, museums, state agencies and other organizations. Online and nationwide programs open to ${escapeHtml(h.name)} students are on the <a href="/remote">remote and nationwide page</a>.</p>
+        <h2>At a glance</h2>
+        ${data.glanceParagraphs(label, stats).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ")}
+        <h2>Programs in ${escapeHtml(h.name)} (${members.length})</h2>
+        ${linkList(members.map((o) => ({ href: `/opportunities/${o.id}`, label: `${o.title} — ${o.org}` })))}
+        <h2>Frequently asked questions</h2>
+        ${data.hubFaqs(label, stats).map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join("\n        ")}
+        <h2>Other states</h2>
+        ${linkList([
+          ...data.stateHubs().filter((x) => x.slug !== h.slug).map((x) => ({ href: x.path, label: x.name })),
+          { href: "/nyc-programs-for-high-school-students", label: "New York City" },
         ])}`);
 }
 
@@ -828,6 +853,9 @@ export async function prerender({ root, distDir }) {
     } else {
       pages.push({ meta, body: staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
+  }
+  for (const h of data.stateHubs()) {
+    pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub" });
   }
   for (const g of data.GUIDES) {
     pages.push({ meta: data.guideMeta(g), body: guideBody(g, data), page: "Guide" });
