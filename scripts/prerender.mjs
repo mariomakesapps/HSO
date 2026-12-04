@@ -64,6 +64,10 @@ async function loadRouteData(root) {
         export { curatedSections, curatedCollections } from "@/data/curatedCollections";
         export { HUB_LINKS, GUIDE_LINKS } from "@/lib/siteLinks";
         export { homeMeta } from "@/lib/staticPageMeta";
+        export { GUIDES, guideYear } from "@/lib/guides";
+        export { guideMembers, guideMeta, guidePool, guidesFor } from "@/lib/pageMeta";
+        export { guideRow, longDate } from "@/lib/listingFacts";
+        export { latestLastModified } from "@/data/listingDates";
       `,
       resolveDir: root,
       loader: "ts",
@@ -80,60 +84,6 @@ async function loadRouteData(root) {
   return importBundle(result);
 }
 
-/**
- * The guide pages keep their content (comparison tables, write-ups, FAQs) in the
- * React components, so render those components to HTML here rather than copying
- * the text into this script. Uses React's browser server renderer, which needs no
- * Node streams, and returns the JSON-LD the page sets through Helmet so the
- * prerendered head carries the same Article markup the app adds.
- */
-const GUIDE_COMPONENTS = {
-  "/guides/top-medical-internships": "GuideTopMedicalInternships",
-  "/guides/top-research-competitions": "GuideTopResearchCompetitions",
-  "/guides/top-business-summer-programs": "GuideTopBusinessPrograms",
-  "/guides/high-school-law-internships": "GuideHighSchoolLawInternships",
-};
-
-async function loadGuideRenderer(root) {
-  const imports = Object.values(GUIDE_COMPONENTS)
-    .map((name) => `import ${name} from "@/pages/${name}";`)
-    .join("\n");
-  const table = Object.entries(GUIDE_COMPONENTS)
-    .map(([route, name]) => `${JSON.stringify(route)}: ${name}`)
-    .join(", ");
-  const result = await build({
-    stdin: {
-      contents: `
-        import { createElement } from "react";
-        import { renderToStaticMarkup } from "react-dom/server.browser";
-        import { MemoryRouter } from "react-router-dom";
-        import { HelmetProvider } from "react-helmet-async";
-        ${imports}
-        const GUIDES = { ${table} };
-        export function renderGuide(route) {
-          const context = {};
-          const html = renderToStaticMarkup(
-            createElement(HelmetProvider, { context },
-              createElement(MemoryRouter, { initialEntries: [route] }, createElement(GUIDES[route]))),
-          );
-          return { html, scripts: context.helmet ? context.helmet.script.toString() : "" };
-        }
-      `,
-      resolveDir: root,
-      loader: "tsx",
-    },
-    bundle: true,
-    format: "esm",
-    platform: "node",
-    target: "node18",
-    jsx: "automatic",
-    write: false,
-    logLevel: "error",
-    define: { "process.env.NODE_ENV": '"production"' },
-    alias: { "@": path.join(root, "src") },
-  });
-  return importBundle(result);
-}
 
 const ESCAPE_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESCAPE_MAP[c]);
@@ -304,6 +254,12 @@ function opportunityBody(opp, data) {
           return checked ? `<p>Info checked ${escapeHtml(data.monthYear(checked))}.</p>` : "";
         })()}${detail}
         <p><a href="${escapeHtml(opp.url)}">Official program page</a></p>
+        ${(() => {
+          const featured = data.guidesFor(opp);
+          return featured.length
+            ? `<p>Featured in: ${featured.map((g) => `<a href="${g.path}">${escapeHtml(g.label)}</a>`).join(", ")}</p>`
+            : "";
+        })()}
         ${slug ? `<p><a href="/categories/${slug}">More ${escapeHtml(data.CATEGORY_META[slug].h1.toLowerCase())}</a></p>` : ""}
         <h2>Related opportunities</h2>
         ${linkList(related)}`);
@@ -539,6 +495,42 @@ function homeBody(meta, data) {
         ])}`);
 }
 
+/** A data-driven guide (src/lib/guides.ts): comparison table and ranked list, all from checked listings. */
+function guideBody(g, data) {
+  const today = data.todayIso();
+  const members = data.guideMembers(g);
+  const pool = data.guidePool(g);
+  const updated = data.latestLastModified(members.map((o) => o.id));
+  const rows = members.map((o, i) => {
+    const r = data.guideRow(o, today);
+    return `<tr><td>${i + 1}</td><td><a href="/opportunities/${o.id}">${escapeHtml(o.title)}</a><br>${escapeHtml(o.org)}</td><td>${escapeHtml(r.grades)}</td><td>${escapeHtml(r.cost)}</td><td>${escapeHtml(r.where)}</td><td>${escapeHtml(r.next)}</td></tr>`;
+  });
+  const items = members.map((o, i) => {
+    const r = data.guideRow(o, today);
+    return `<li><h3>${i + 1}. <a href="/opportunities/${o.id}">${escapeHtml(o.title)}</a></h3>
+          <p>${escapeHtml(o.org)}</p>
+          <p>${escapeHtml(o.blurb)}</p>
+          <p>Grades ${escapeHtml(r.grades)} · ${escapeHtml(r.cost)} · ${escapeHtml(r.where)} · ${escapeHtml(r.next)}</p>
+          <p><a href="/opportunities/${o.id}">Full listing</a> · <a href="${escapeHtml(o.url)}">Official page</a></p></li>`;
+  });
+  return shell(`        <nav aria-label="Breadcrumb"><a href="/">Home</a> / ${escapeHtml(g.label)}</nav>
+        <h1>${escapeHtml(g.h1)} (${data.guideYear(today)})</h1>
+        ${updated ? `<p>Updated ${escapeHtml(data.longDate(updated))}</p>` : ""}
+        ${g.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ")}
+        <h2>Compare at a glance</h2>
+        <table><thead><tr><th>#</th><th>Program</th><th>Grades</th><th>Cost</th><th>Where</th><th>Next date</th></tr></thead>
+        <tbody>${rows.join("")}</tbody></table>
+        <h2>The programs</h2>
+        <ol>${items.join("\n        ")}</ol>
+        <h2>How to choose</h2>
+        <ul>${g.howToChoose.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+        <h2>How this list is made</h2>
+        <p>The ${members.length} programs above are picked from the ${pool.length} ${escapeHtml(g.noun)} HSO lists. They are ranked by how established the program is (HSO's editorial rating), then by whether it is free or pays students, then by whether its next date is posted. Every fact comes from the program's official page; check that page before you apply.</p>
+        <p><a href="${g.more.href}">${escapeHtml(g.more.label)} (${pool.length})</a></p>
+        <h2>More guides</h2>
+        ${linkList(data.GUIDES.filter((x) => x.slug !== g.slug).map((x) => ({ href: x.path, label: x.label })))}`);
+}
+
 function staticBody(meta, data) {
   return shell(`        <h1>${escapeHtml(meta.title.replace(/\s*\|\s*HSO.*$/, ""))}</h1>
         <p>${escapeHtml(meta.description ?? "")}</p>
@@ -770,10 +762,6 @@ const STATIC_PAGE_SOURCES = {
   "/volunteer": "Volunteer",
   "/donate": "Donate",
   "/collections": "Collections",
-  "/guides/top-medical-internships": "GuideTopMedicalInternships",
-  "/guides/top-research-competitions": "GuideTopResearchCompetitions",
-  "/guides/top-business-summer-programs": "GuideTopBusinessPrograms",
-  "/guides/high-school-law-internships": "GuideHighSchoolLawInternships",
 };
 
 /**
@@ -831,12 +819,8 @@ export async function prerender({ root, distDir }) {
   const pages = [];
   const preloadsFor = await loadPreloader(distDir);
 
-  const guides = await loadGuideRenderer(root);
   for (const [routePath, meta] of Object.entries(data.STATIC_PAGE_META)) {
-    if (GUIDE_COMPONENTS[routePath]) {
-      const { html, scripts } = guides.renderGuide(routePath);
-      pages.push({ meta, body: shell(html), extraHead: scripts, page: STATIC_PAGE_SOURCES[routePath] });
-    } else if (routePath === "/collections") {
+    if (routePath === "/collections") {
       pages.push({ meta, body: collectionsIndexBody(meta, data), page: "Collections" });
     } else if (routePath === "/") {
       const home = data.homeMeta(data.allOpportunities.length);
@@ -844,6 +828,9 @@ export async function prerender({ root, distDir }) {
     } else {
       pages.push({ meta, body: staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
+  }
+  for (const g of data.GUIDES) {
+    pages.push({ meta: data.guideMeta(g), body: guideBody(g, data), page: "Guide" });
   }
   for (const hub of data.SUB_HUBS) {
     pages.push({ meta: data.subHubMeta(hub), body: subHubBody(hub, data), page: "SubHub" });

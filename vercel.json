@@ -401,11 +401,6 @@
       "statusCode": 301
     },
     {
-      "source": "/opportunities/montana-technological-university-summer-environmental-engineerin",
-      "destination": "/categories/summer-programs",
-      "statusCode": 301
-    },
-    {
       "source": "/opportunities/museum-of-fine-arts-boston-internships",
       "destination": "/categories/internships",
       "statusCode": 301
@@ -566,11 +561,6 @@
       "statusCode": 301
     },
     {
-      "source": "/opportunities/saint-louis-university-stars-slu",
-      "destination": "/categories/summer-programs",
-      "statusCode": 301
-    },
-    {
       "source": "/opportunities/sarc-high-school-academic-research-competition-sarc",
       "destination": "/categories/competitions",
       "statusCode": 301
@@ -581,27 +571,12 @@
       "statusCode": 301
     },
     {
-      "source": "/opportunities/science-olympiad-minnesota-science-olympiad",
-      "destination": "/categories/competitions",
-      "statusCode": 301
-    },
-    {
-      "source": "/opportunities/science-olympiad-new-hampshire-science-olympiad",
-      "destination": "/categories/competitions",
-      "statusCode": 301
-    },
-    {
       "source": "/opportunities/sfmoma-internship-program",
       "destination": "/categories/internships",
       "statusCode": 301
     },
     {
       "source": "/opportunities/sheet-metal-and-air-conditioning-contractors-national-associatio",
-      "destination": "/categories/summer-programs",
-      "statusCode": 301
-    },
-    {
-      "source": "/opportunities/shriners-childrens-philadelphia-medical-research-summer-immersio",
       "destination": "/categories/summer-programs",
       "statusCode": 301
     },
@@ -677,7 +652,7 @@
     },
     {
       "source": "/opportunities/the-ohio-state-university-college-of-medicine-explorations-in-ne",
-      "destination": "/categories/research",
+      "destination": "/opportunities/the-ohio-state-university-college-of-medicine-department-of-neur",
       "statusCode": 301
     },
     {

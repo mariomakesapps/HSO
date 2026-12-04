@@ -1,3 +1,4 @@
+import { GUIDES } from "@/lib/guides";
 /**
  * Hub and guide links shown on every page (site footer, prerendered HTML and the
  * not-found page). One list so the app and the prerendered HTML always link to
@@ -15,12 +16,7 @@ export const HUB_LINKS: SiteLink[] = [
   { href: "/collections", label: "Collections" },
 ];
 
-export const GUIDE_LINKS: SiteLink[] = [
-  { href: "/guides/top-medical-internships", label: "Best medical internships" },
-  { href: "/guides/top-research-competitions", label: "Best research competitions" },
-  { href: "/guides/top-business-summer-programs", label: "Best business summer programs" },
-  { href: "/guides/high-school-law-internships", label: "High school law internships" },
-];
+export const GUIDE_LINKS: SiteLink[] = GUIDES.map((g) => ({ href: g.path, label: g.label }));
 
 /**
  * HSO's official social profiles: the "Follow us" buttons in the site footer and

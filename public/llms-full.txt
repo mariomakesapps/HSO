@@ -2,7 +2,7 @@
 
 > Every program listed on https://highschoolopportunity.org, grouped by type. Each entry gives the HSO page, the official program page, who it is for, cost, place and the next posted dates, then a short description taken from the official page.
 
-HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,079 programs: 664 summer programs, 415 internships, 168 research programs, 511 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,365 of them are free or pay students.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,084 programs: 667 summer programs, 415 internships, 168 research programs, 513 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,368 of them are free or pay students.
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
@@ -10,7 +10,7 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 
 Entry format: **Program** — organizer. Facts: type; grades; cost; place; dates. HSO page and official page links, then the description.
 
-## Summer programs (664)
+## Summer programs (667)
 
 ### AI Scholars — Carnegie Mellon University Pre-College Programs
 
@@ -2651,6 +2651,13 @@ HSO page: https://highschoolopportunity.org/opportunities/santa-clara-university
 
 A free five-day residential engineering program at Santa Clara University for high school sophomores and juniors with little prior exposure to engineering. Students take introductory workshops taught by engineering faculty and undergraduates, and accepted students receive no-cost campus housing and three daily meals. Sessions run in July, and applications are encouraged from first-generation, women, non-binary, low-income and underrepresented students.
 
+### Summer Environmental Engineering Camp — Montana Technological University
+
+Facts: summer program; grades 10-12; free; Butte, Montana; next dates not posted yet.
+HSO page: https://highschoolopportunity.org/opportunities/montana-technological-university-summer-environmental-engineerin | Official page: https://www.mtech.edu/news/2026/08/montana-tech-wraps-up-inaugural-summer-environmental-engineering-camp.html
+
+Montana Technological University's Summer Environmental Engineering Camp is a free, week-long residential camp in Butte for students entering their sophomore through senior years. It covers housing, meals and all program materials, and campers explore environmental engineering through field work and labs. The first camp ran in July 2026, and the department plans to run it again in summer 2027.
+
 ### Summer Experience in Science and Engineering for Youth (SESEY) — Oregon State University College of Engineering
 
 Facts: summer program; grades 10-12; tuition or fee; Corvallis, Oregon; next dates not posted yet.
@@ -3904,6 +3911,13 @@ HSO page: https://highschoolopportunity.org/opportunities/mathcamp-mathcamp | Of
 
 An intensive summer program in advanced mathematics run by Mathcamp for middle and high school students ages 13 to 18 from around the world. Admission rests mainly on the Qualifying Quiz, an untimed set of 5 to 10 proof-style problems that applicants work on over about two months. Applicants should have finished Precalculus or the equivalent, and top competition scores are not required. Most admitted students solve at least half the problems.
 
+### Medical Research Summer Immersion Program — Shriners Children's Philadelphia
+
+Facts: summer program; grade 12; free; Philadelphia, Pennsylvania; next dates not posted yet.
+HSO page: https://highschoolopportunity.org/opportunities/shriners-childrens-philadelphia-medical-research-summer-immersio | Official page: https://www.shrinerschildrens.org/en/news-and-media/events/2026/06/summer-research-program-2026
+
+Shriners Children's Philadelphia runs a week-long Medical Research Summer Immersion Program for current high school juniors and seniors and college students, for a week of hands-on medical research at the hospital. The program runs every summer; the 2026 session ran June 22 to 26 for up to 20 participants, and applications were due in early March.
+
 ### Mining & Explosives Camp — The South Dakota School of Mines & Technology
 
 Facts: summer program; grades 11-12; free; Rapid City, South Dakota; next dates not posted yet.
@@ -4253,6 +4267,13 @@ Facts: summer program; grades 9-12; tuition or fee; East Lansing, Michigan; next
 HSO page: https://highschoolopportunity.org/opportunities/michigan-state-university-spartan-youth-programs | Official page: https://spartanyouth.msu.edu/
 
 Michigan State University's central directory of youth programs, listing summer and other learning options for students through high school that can be searched by program. High school listings include the residential High School Engineering Institute for grades 9 to 12, the Math, Science, Technology, and Leadership program, the residential Physics of Atomic Nuclei program in late July, a Teacher Education Academy, dual enrollment, Model United Nations and sports camps.
+
+### STARS@SLU — Saint Louis University
+
+Facts: summer program; grades 11-12; free; St. Louis, Missouri; next dates not posted yet.
+HSO page: https://highschoolopportunity.org/opportunities/saint-louis-university-stars-slu | Official page: https://stars-slu.github.io/homepage/
+
+STARS@SLU is a free two-week summer program at Saint Louis University that introduces high school juniors and seniors in the St. Louis area to statistics and data science. Every participant receives scholarship support, breakfast and lunch are provided each day, and transportation support is available. The program site has posted its 2027 flyer.
 
 ### STEM Gems Summer Camp — Boise State University College of Engineering
 
@@ -8745,7 +8766,7 @@ HSO page: https://highschoolopportunity.org/opportunities/uc-irvine-cancer-resea
 
 A free six-week summer research program at the UC Irvine Cancer Research Institute for Orange County high school students, described as serving rising seniors. Each fellow works in a different UCI lab under a mentor for about 30 hours a week, typically Monday through Friday, and attends seminars and professional development workshops. The program ends with a poster symposium, and about 20 students are accepted each year.
 
-## Competitions (511)
+## Competitions (513)
 
 ### AIME — Mathematical Association of America
 
@@ -10042,6 +10063,13 @@ HSO page: https://highschoolopportunity.org/opportunities/ncf-envirothon-minneso
 
 Minnesota's round of the NCF-Envirothon, a field-based environmental competition for teams of five high school students. Teams are tested on soils and land use, aquatic ecology, forestry, wildlife and a current environmental issue, and the state winner goes to the North American final.
 
+### Minnesota Science Olympiad — Science Olympiad
+
+Facts: competition; grades 9-12; entry fee; Minnesota; next dates not posted yet.
+HSO page: https://highschoolopportunity.org/opportunities/science-olympiad-minnesota-science-olympiad | Official page: https://cwerner14.wixsite.com/minnesotaso
+
+Minnesota Science Olympiad is the state chapter of Science Olympiad, with more than 50 schools taking part in K-12 science competition. High school teams compete in Division C at the state tournament; Mounds View High School won Division C in 2026. Teams register through their school.
+
 ### Minnesota Youth Institutes — World Food Prize Foundation
 
 Facts: competition; grades 9-12; free to enter; Minnesota; next dates not posted yet.
@@ -10321,6 +10349,13 @@ Facts: competition; grades 9-12; entry fee; Nevada; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/science-olympiad-nevada-science-olympiad | Official page: https://www.nevadaso.org/
 
 State chapter of Science Olympiad for Nevada. High school teams compete as Division C across two dozen events in the sciences and engineering at regional and state tournaments, with the state winner going to the national tournament. Teams register through a school with an adult coach.
+
+### New Hampshire Science Olympiad — Science Olympiad
+
+Facts: competition; grades 9-12; entry fee; New Hampshire; next dates not posted yet.
+HSO page: https://highschoolopportunity.org/opportunities/science-olympiad-new-hampshire-science-olympiad | Official page: https://sites.google.com/site/nhscienceolympiad/
+
+New Hampshire Science Olympiad is the state chapter of Science Olympiad. High school teams compete in Division C events in the sciences and engineering at the state competition, which is on April 3, 2027 at Saint Anselm College. School registration for the 2027 state competition is open now.
 
 ### New Jersey Science Olympiad — Science Olympiad
 

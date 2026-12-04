@@ -1,6 +1,7 @@
 import { allOpportunities, type Opportunity } from "@/data/opportunities";
 import { CATEGORY_META, CATEGORY_SLUGS, type CategorySlug } from "@/lib/categories";
 import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/nyc";
+import { GUIDES, guideYear, type Guide } from "@/lib/guides";
 import { detailFor } from "@/data/opportunityDetails";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
 import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
@@ -433,10 +434,6 @@ const STATIC_LASTMOD: Record<string, string> = {
   "/volunteer": "2026-09-21",
   "/donate": "2026-11-15",
   "/collections": "2026-08-26",
-  "/guides/top-medical-internships": "2026-10-28",
-  "/guides/top-research-competitions": "2026-10-28",
-  "/guides/top-business-summer-programs": "2026-10-28",
-  "/guides/high-school-law-internships": "2026-10-28",
 };
 
 const idsOf = (list: Opportunity[]) => list.map((o) => o.id);
@@ -552,6 +549,7 @@ export function allRoutes(): PageMeta[] {
       ...m,
       lastmod: m.path === "/" ? catalogueLatest : STATIC_LASTMOD[m.path],
     })),
+    ...GUIDES.map((g) => ({ ...guideMeta(g), lastmod: latestLastModified(idsOf(guideMembers(g))) })),
     { ...remoteMeta(), lastmod: latestLastModified(idsOf(remoteOpportunities())) },
     { ...deadlinesMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => o.deadline || o.opensAt))) },
     { ...nycMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => /New York, New York/.test(o.location)))) },
@@ -573,3 +571,98 @@ export const categoryMeta = (slug: CategorySlug): PageMeta => withPageSeo(catego
 export const deadlinesMeta = (): PageMeta => withPageSeo(deadlinesMetaBase());
 export const remoteMeta = (): PageMeta => withPageSeo(remoteMetaBase());
 export const nycMeta = (): PageMeta => withPageSeo(nycMetaBase());
+
+/**
+ * A guide's ranked programs: indexable listings that match its rule, most
+ * established first (HSO's editorial tier), then the ones that are free or pay
+ * students, then the ones with an upcoming posted date, then by name. The same
+ * order everywhere: the guide page, its JSON-LD and the listings' back-links.
+ */
+const guideCache = new Map<string, Opportunity[]>();
+export function guideMembers(g: Guide): Opportunity[] {
+  const cached = guideCache.get(g.slug);
+  if (cached) return cached;
+  const today = todayIso();
+  const score = (o: Opportunity) =>
+    (o.prestige ?? 0) * 10 +
+    (o.cost === "Free" || o.cost === "Stipend" ? 3 : 0) +
+    ((o.deadline && o.deadline >= today) || (o.opensAt && o.opensAt >= today) ? 2 : 0) +
+    (o.link_precision === "exact_program_page" || o.link_quality === "exact_program" ? 1 : 0);
+  // One program per organiser and per name, so a guide is not ten state chapters
+  // of the same competition: the best-ranked one stands in for the rest.
+  const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const seenOrg = new Set<string>();
+  const seenTitle = new Set<string>();
+  const list: Opportunity[] = [];
+  for (const o of allOpportunities
+    .filter((x) => isOpportunityIndexable(x) && g.select(x))
+    .sort((a, b) => score(b) - score(a) || a.title.localeCompare(b.title))) {
+    if (seenOrg.has(key(o.org)) || seenTitle.has(key(o.title))) continue;
+    seenOrg.add(key(o.org));
+    seenTitle.add(key(o.title));
+    list.push(o);
+    if (list.length === g.limit) break;
+  }
+  guideCache.set(g.slug, list);
+  return list;
+}
+
+/** Every listing that matches a guide's rule (the guide shows the top `limit`). */
+export function guidePool(g: Guide): Opportunity[] {
+  return allOpportunities.filter((o) => isOpportunityIndexable(o) && g.select(o));
+}
+
+/** The guides a listing is featured in, for a "Featured in" link on its page. */
+export function guidesFor(opp: Opportunity): Guide[] {
+  return GUIDES.filter((g) => guideMembers(g).some((o) => o.id === opp.id));
+}
+
+export function guideMeta(g: Guide): PageMeta {
+  const members = guideMembers(g);
+  const pool = guidePool(g);
+  const url = `${SITE_URL}${g.path}`;
+  const updated = latestLastModified(idsOf(members));
+  const description = clampDescription(
+    `The ${members.length} most established ${g.noun} on HSO, compared by cost, grades, place and deadline. Every fact checked on the official page.`,
+    155,
+  );
+  const year = guideYear(todayIso());
+  return {
+    title: g.title.replace("{year}", String(year)),
+    description,
+    path: g.path,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: `${g.h1} (${year})`,
+        description,
+        mainEntityOfPage: url,
+        author: { "@type": "Organization", name: "HSO — High School Opportunity", url: `${SITE_URL}/` },
+        publisher: { "@type": "Organization", name: "HSO — High School Opportunity", url: `${SITE_URL}/` },
+        ...(updated ? { dateModified: updated } : {}),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: g.h1,
+        numberOfItems: members.length,
+        itemListOrder: "https://schema.org/ItemListOrderDescending",
+        itemListElement: members.map((o, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}${opportunityPath(o.id)}`,
+          name: o.title,
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: g.label, item: url },
+        ],
+      },
+    ],
+  };
+}

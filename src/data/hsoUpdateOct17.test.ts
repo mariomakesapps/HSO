@@ -885,31 +885,11 @@ const removed: [string, string][] = [
   ],
   [
     "the-ohio-state-university-college-of-medicine-explorations-in-ne",
-    "/categories/research"
-  ],
-  [
-    "shriners-childrens-philadelphia-medical-research-summer-immersio",
-    "/categories/summer-programs"
-  ],
-  [
-    "saint-louis-university-stars-slu",
-    "/categories/summer-programs"
+    "/opportunities/the-ohio-state-university-college-of-medicine-department-of-neur"
   ],
   [
     "world-affairs-council-of-jacksonville-high-school-internships-at",
     "/categories/internships"
-  ],
-  [
-    "montana-technological-university-summer-environmental-engineerin",
-    "/categories/summer-programs"
-  ],
-  [
-    "science-olympiad-minnesota-science-olympiad",
-    "/categories/competitions"
-  ],
-  [
-    "science-olympiad-new-hampshire-science-olympiad",
-    "/categories/competitions"
   ],
   [
     "breakthrough",
@@ -956,6 +936,12 @@ describe("October 17 reviewed catalogue rules", () => {
   it.each(removed)("%s is hidden and permanently redirected", (id, target) => {
     expect(allOpportunities.some(o => o.id === id)).toBe(false);
     expect(REMOVED_OPPORTUNITY_REDIRECTS[id]).toBe(target);
+  });
+  // Restored on 2026-12-04 after a re-check against their official pages showed they
+  // run every year for high school students (hsoUpdateDec04.generated.ts).
+  it.each(["shriners-childrens-philadelphia-medical-research-summer-immersio", "saint-louis-university-stars-slu", "montana-technological-university-summer-environmental-engineerin", "science-olympiad-minnesota-science-olympiad", "science-olympiad-new-hampshire-science-olympiad"])("%s was restored and is listed", (id) => {
+    expect(allOpportunities.some((o) => o.id === id)).toBe(true);
+    expect(REMOVED_OPPORTUNITY_REDIRECTS[id]).toBeUndefined();
   });
   it("preserves RSI's deadline because its update cell is blank", () => {
     expect(allOpportunities.find(o => o.id === "rsi")?.deadline).toBe("2026-12-11");

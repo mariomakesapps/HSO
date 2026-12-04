@@ -182,30 +182,6 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
       "Curated HSO collections of U.S. high school opportunities grouped by career path, field, and application season.",
     path: "/collections",
   },
-  "/guides/top-medical-internships": {
-    title: "Best Medical Internships for High School Students 2026 | HSO",
-    description:
-      "Compare top U.S. medical internships for high schoolers: JHIBS, Stanford SIMR, NIH HiSTEP, Rockefeller SSRP. Selectivity, stipends, deadlines.",
-    path: "/guides/top-medical-internships",
-  },
-  "/guides/top-research-competitions": {
-    title: "Best Research Competitions for High Schoolers 2026 | HSO",
-    description:
-      "Compare top U.S. research competitions for high schoolers: Regeneron STS, ISEF, JSHS, Davidson Fellows. Prizes, selectivity, deadlines.",
-    path: "/guides/top-research-competitions",
-  },
-  "/guides/top-business-summer-programs": {
-    title: "Best Business Summer Programs for High Schoolers 2026 | HSO",
-    description:
-      "Wharton Global Youth vs. Berkeley Haas B-BAY and NYU Stern: tuition, selectivity and grade levels for top U.S. business summer programs.",
-    path: "/guides/top-business-summer-programs",
-  },
-  "/guides/high-school-law-internships": {
-    title: "High School Law Internships: How to Find One | HSO",
-    description:
-      "Find high school law internships in the U.S.: DOJ and bar programs, pre-law academies, outreach scripts for local firms, and deadlines.",
-    path: "/guides/high-school-law-internships",
-  },
   // Account-only surfaces: useful to users, worthless to search, and they
   // would otherwise be crawled as near-duplicate shells.
   "/auth": {

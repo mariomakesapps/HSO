@@ -11,7 +11,7 @@ import { slugForCategory, CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories
 import { removedRedirectFor } from "@/data/removedOpportunities";
 import { detailFor } from "@/data/opportunityDetails";
 import { relatedOpportunities } from "@/lib/related";
-import { categoryCrumbName, opportunityMeta } from "@/lib/pageMeta";
+import { categoryCrumbName, guidesFor, opportunityMeta } from "@/lib/pageMeta";
 import { keyFacts, monthYear } from "@/lib/listingFacts";
 import { todayIso } from "@/lib/listingSeo";
 import { listingLastModified } from "@/data/listingDates";
@@ -99,6 +99,7 @@ const OpportunityDetail = () => {
 
   const detail = opp ? detailFor(opp.id) : undefined;
   const related = relatedOpportunities(opp, 6);
+  const featuredIn = guidesFor(opp);
   const today = todayIso();
   const checked = listingLastModified(opp.id);
   const crumbSlug = slugForCategory(opp.category);
@@ -290,6 +291,19 @@ const OpportunityDetail = () => {
               </a>
               .
             </p>
+          </section>
+        )}
+
+        {featuredIn.length > 0 && (
+          <section className="mt-12 max-w-3xl">
+            <h2 className="font-display text-2xl font-semibold text-ink">Featured in</h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {featuredIn.map((g) => (
+                <Link key={g.slug} to={g.path} className="rounded-full border border-border bg-background px-4 py-2 text-sm hover:border-coral hover:text-coral">
+                  {g.label}
+                </Link>
+              ))}
+            </div>
           </section>
         )}
 

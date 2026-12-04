@@ -41,6 +41,7 @@ export const SUB_HUBS: SubHub[] = [
       "Start with contests your school already registers for, then add one that matches a project or subject you are deep in. Many national competitions have a qualifying round first, so the early deadline is usually the one that matters.",
     ],
     match: (o) => o.category === "Competition" && has(o, STEM_FIELDS),
+    guide: { href: "/guides/best-stem-competitions", label: "Best STEM competitions, compared" },
   },
   {
     parent: "competitions",
@@ -177,6 +178,7 @@ export const SUB_HUBS: SubHub[] = [
       "Check what free covers: some include housing and meals, others are day programs where you pay for travel. Many free programs close in winter, months before the summer starts.",
     ],
     match: (o) => o.category === "Summer Program" && o.cost === "Free",
+    guide: { href: "/guides/best-free-summer-programs", label: "Best free summer programs, compared" },
   },
   {
     parent: "summer-programs",
@@ -189,6 +191,7 @@ export const SUB_HUBS: SubHub[] = [
       "Check residency and age rules first. For after-school and city-run youth programs, see the NYC hub, which groups them by borough.",
     ],
     match: (o) => o.category === "Summer Program" && /New York, New York|Brooklyn|Bronx|Queens|Staten Island|Manhattan/.test(o.location),
+    guide: { href: "/guides/best-nyc-programs", label: "Best NYC programs, compared" },
   },
   {
     parent: "scholarships",
@@ -201,6 +204,7 @@ export const SUB_HUBS: SubHub[] = [
       "Deadlines cluster from the fall of senior year to early spring. Some awards require a school nomination, so ask your counselor early in the fall which ones your school takes part in.",
     ],
     match: (o) => o.category === "Scholarship" && (o.grades ?? []).includes(12),
+    guide: { href: "/guides/best-scholarships-for-seniors", label: "Best scholarships for seniors, compared" },
   },
 ];
 
@@ -208,11 +212,22 @@ export const SUB_HUBS: SubHub[] = [
 export const CATEGORY_GUIDES: Partial<Record<CategorySlug, { href: string; label: string }[]>> = {
   internships: [
     { href: "/guides/top-medical-internships", label: "Best medical internships, compared" },
-    { href: "/guides/high-school-law-internships", label: "How to find a law internship" },
+    { href: "/guides/high-school-law-internships", label: "Law internships and programs, compared" },
+    { href: "/guides/best-nyc-programs", label: "Best NYC programs, compared" },
   ],
-  competitions: [{ href: "/guides/top-research-competitions", label: "Best research competitions, compared" }],
-  research: [{ href: "/guides/top-research-competitions", label: "Best research competitions, compared" }],
-  "summer-programs": [{ href: "/guides/top-business-summer-programs", label: "Best business summer programs, compared" }],
+  competitions: [
+    { href: "/guides/best-stem-competitions", label: "Best STEM competitions, compared" },
+    { href: "/guides/top-research-competitions", label: "Best research competitions, compared" },
+  ],
+  research: [
+    { href: "/guides/top-research-competitions", label: "Best research competitions, compared" },
+    { href: "/guides/top-medical-internships", label: "Best medical internships and research, compared" },
+  ],
+  "summer-programs": [
+    { href: "/guides/best-free-summer-programs", label: "Best free summer programs, compared" },
+    { href: "/guides/top-business-summer-programs", label: "Best business summer programs, compared" },
+  ],
+  scholarships: [{ href: "/guides/best-scholarships-for-seniors", label: "Best scholarships for seniors, compared" }],
 };
 
 /**
