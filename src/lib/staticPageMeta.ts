@@ -80,7 +80,7 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "High School Opportunity (HSO) - Internships, Programs & Scholarships",
     description:
-      "Find 2,300+ internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.",
+      "Find internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.",
     path: "/",
     jsonLd: [
       {
@@ -227,3 +227,18 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
     noindex: true,
   },
 };
+
+/**
+ * The homepage's metadata with the live catalogue size in the description
+ * ("Find 2,400+ internships…"), rounded down to the hundred like the counter on
+ * the page. Takes the count as an argument so this file stays free of catalogue
+ * imports.
+ */
+export function homeMeta(total: number): PageMeta {
+  const base = STATIC_PAGE_META["/"];
+  const rounded = `${(Math.floor(total / 100) * 100).toLocaleString("en-US")}+`;
+  return {
+    ...base,
+    description: `Find ${rounded} internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.`,
+  };
+}

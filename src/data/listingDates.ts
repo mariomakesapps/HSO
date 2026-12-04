@@ -12,6 +12,7 @@ import { NOV29_FIXES } from "@/data/hsoUpdateNov29.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
 import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
 import { hsoAdditionsSep2026, hsoDeadlineReviewSep2026 } from "@/data/hsoUpdateSep2026";
+import { LISTING_ADDED_DATES } from "@/data/listingAddedDates.generated";
 import { makeListingDates } from "@/data/listingDatesModel";
 
 /**
@@ -41,6 +42,7 @@ const UPDATES: [string, Iterable<string>][] = [
 
 /** Listing id -> date of the latest dated update that touched it. */
 export const LAST_CHANGED: Record<string, string> = Object.create(null);
+for (const [id, date] of Object.entries(LISTING_ADDED_DATES)) LAST_CHANGED[id] = date;
 for (const [date, ids] of UPDATES) {
   for (const id of ids) if ((LAST_CHANGED[id] ?? "") < date) LAST_CHANGED[id] = date;
 }

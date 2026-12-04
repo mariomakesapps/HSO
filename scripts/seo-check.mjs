@@ -61,6 +61,45 @@ for (const file of files) {
   if (canonical) canonicals.set(canonical, (canonicals.get(canonical) ?? 0) + 1);
 }
 
+// Sitemap integrity: every URL in every sitemap must be a real prerendered page
+// that is indexable, self-canonical and not a redirect source. A sitemap that
+// lists noindexed, redirected or missing pages tells search engines to waste
+// crawl time and lowers trust in the whole file.
+const SITE = "https://highschoolopportunity.org";
+const redirectSources = new Set(
+  (fs.existsSync(path.join(distDir, "_redirects")) ? fs.readFileSync(path.join(distDir, "_redirects"), "utf8") : "")
+    .split("\n")
+    .map((l) => l.trim().split(/\s+/))
+    .filter((parts) => parts.length >= 3 && /^30[1278]$/.test(parts[2]) && !parts[0].includes("*"))
+    .map((parts) => parts[0]),
+);
+let sitemapUrls = 0;
+let missingLastmod = 0;
+for (const name of fs.readdirSync(distDir).filter((f) => /^sitemap-.*\.xml$/.test(f))) {
+  const xml = fs.readFileSync(path.join(distDir, name), "utf8");
+  for (const block of xml.split("<url>").slice(1)) {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) continue;
+    sitemapUrls++;
+    if (!block.includes("<lastmod>") && name === "sitemap-opportunities.xml") missingLastmod++;
+    const route = loc.replace(SITE, "") || "/";
+    const file = route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route, "index.html");
+    if (redirectSources.has(route)) {
+      problems.push(`${name}: lists ${route}, which redirects`);
+      continue;
+    }
+    if (!fs.existsSync(file)) {
+      problems.push(`${name}: lists ${route}, which has no page (would 404)`);
+      continue;
+    }
+    const html = fs.readFileSync(file, "utf8");
+    if (/<meta [^>]*name="robots" content="[^"]*noindex/.test(html)) problems.push(`${name}: lists ${route}, which is noindex`);
+    const canonical = html.match(/<link [^>]*rel="canonical" href="([^"]*)"/)?.[1];
+    if (canonical && canonical !== loc) problems.push(`${name}: ${route} canonicalises to ${canonical}`);
+  }
+}
+if (missingLastmod) problems.push(`sitemap-opportunities.xml: ${missingLastmod} listing(s) without <lastmod> (add them to listingAddedDates.generated.ts)`);
+
 const dupCanonicals = [...canonicals.entries()].filter(([, n]) => n > 1);
 const dupTitles = [...titles.entries()].filter(([, n]) => n > 1);
 
@@ -71,6 +110,7 @@ for (const [href, n] of dupCanonicals) {
 console.log(`pages checked:        ${files.length}`);
 console.log(`unique titles:        ${titles.size}`);
 console.log(`unique canonicals:    ${canonicals.size}`);
+console.log(`sitemap URLs checked: ${sitemapUrls}`);
 if (dupTitles.length) {
   console.log(`\nduplicate titles (${dupTitles.length}) — listings sharing a name:`);
   for (const [t, n] of dupTitles.slice(0, 20)) console.log(`  ${n}x  ${t}`);
@@ -82,4 +122,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log("\nAll pages have a unique canonical, a title, a description and an h1.");
+console.log("\nAll pages have a unique canonical, a title, a description and an h1; every sitemap URL is a live, indexable, self-canonical page with a lastmod.");

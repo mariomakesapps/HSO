@@ -3,7 +3,19 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|_next/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/auth",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/collections/:id",
       "destination": "/index.html"
     }
   ],

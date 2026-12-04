@@ -138,11 +138,12 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          // Names match the visible breadcrumb ("Home / Summer programs for high school students / …").
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           {
             "@type": "ListItem",
             position: 2,
-            name: opp.category,
+            name: categoryNameForCategory(opp.category),
             item: categoryUrlForCategory(opp.category),
           },
           { "@type": "ListItem", position: 3, name: opp.title, item: url },
@@ -183,6 +184,16 @@ export function opportunityFaqs(opp: Opportunity) {
  * Google the category step carried no distinct destination. Point it at the
  * real category page so the crumb passes internal link equity.
  */
+/** The category's name as the visible breadcrumb shows it: "Summer programs". */
+export function categoryCrumbName(slug: CategorySlug): string {
+  return CATEGORY_META[slug].h1.replace(/ for high school students$/i, "").replace(/^./, (c) => c.toUpperCase());
+}
+
+function categoryNameForCategory(category: Opportunity["category"]): string {
+  const slug = CATEGORY_SLUGS.find((s) => CATEGORY_META[s].category === category);
+  return slug ? categoryCrumbName(slug) : category;
+}
+
 function categoryUrlForCategory(category: Opportunity["category"]): string {
   const slug = CATEGORY_SLUGS.find((s) => CATEGORY_META[s].category === category);
   return slug ? `${SITE_URL}/categories/${slug}` : `${SITE_URL}/`;
@@ -235,7 +246,7 @@ function categoryMetaBase(slug: CategorySlug): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: meta.h1, item: url },
         ],
       },
@@ -288,7 +299,7 @@ function deadlinesMetaBase(): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: DEADLINES_META.h1, item: url },
         ],
       },
@@ -338,7 +349,7 @@ function remoteMetaBase(): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: REMOTE_META.h1, item: url },
         ],
       },
@@ -391,7 +402,7 @@ function nycMetaBase(): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: NYC_META.h1, item: url },
         ],
       },
@@ -464,7 +475,7 @@ export function collectionMeta(c: CuratedCollection): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Collections", item: `${SITE_URL}/collections` },
           { "@type": "ListItem", position: 3, name: c.title, item: url },
         ],
@@ -514,7 +525,7 @@ export function subHubMeta(hub: SubHub): PageMeta {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "HSO", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: parent.h1, item: `${SITE_URL}/categories/${hub.parent}` },
           { "@type": "ListItem", position: 3, name: hub.h1, item: url },
         ],

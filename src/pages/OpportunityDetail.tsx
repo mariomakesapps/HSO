@@ -11,7 +11,7 @@ import { slugForCategory, CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories
 import { removedRedirectFor } from "@/data/removedOpportunities";
 import { detailFor } from "@/data/opportunityDetails";
 import { relatedOpportunities } from "@/lib/related";
-import { opportunityMeta } from "@/lib/pageMeta";
+import { categoryCrumbName, opportunityMeta } from "@/lib/pageMeta";
 import { keyFacts, monthYear } from "@/lib/listingFacts";
 import { todayIso } from "@/lib/listingSeo";
 import { listingLastModified } from "@/data/listingDates";
@@ -140,7 +140,7 @@ const OpportunityDetail = () => {
                       <li aria-hidden="true">/</li>
                       <li>
                         <Link to={`/categories/${crumbSlug}`} className="font-semibold hover:text-coral">
-                          {CATEGORY_META[crumbSlug].h1.replace(/ for high school students$/i, "").replace(/^./, (c) => c.toUpperCase())}
+                          {categoryCrumbName(crumbSlug)}
                         </Link>
                       </li>
                     </>

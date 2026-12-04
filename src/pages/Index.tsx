@@ -37,7 +37,7 @@ import { applyFilters, applySort, facetCounts, getCachedLocationState } from "@/
 import { getDeadlineStatus, STATUS_STYLES } from "@/lib/deadline";
 import { cn } from "@/lib/utils";
 import { SEO } from "@/components/SEO";
-import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
+import { homeMeta } from "@/lib/staticPageMeta";
 import { CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
 
 const MONTH_LABELS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -284,7 +284,7 @@ const Index = () => {
   return (
     <div className="relative min-h-screen overflow-x-hidden text-foreground">
       {/* Same title, description and JSON-LD as the prerendered homepage. */}
-      <SEO {...STATIC_PAGE_META["/"]} />
+      <SEO {...homeMeta(opportunities.length)} />
       <main className="relative z-10">
         <Hero
           isAuthed={isAuthed}

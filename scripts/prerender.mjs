@@ -55,7 +55,7 @@ async function loadRouteData(root) {
         export { NYC_META, nycFeatured } from "@/lib/nyc";
         export { detailFor } from "@/data/opportunityDetails";
         export { relatedOpportunities } from "@/lib/related";
-        export { collectionMeta, collectionMembers, subHubMeta, subHubMembers } from "@/lib/pageMeta";
+        export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
         export { keyFacts, monthYear } from "@/lib/listingFacts";
@@ -63,6 +63,7 @@ async function loadRouteData(root) {
         export { listingLastModified } from "@/data/listingDates";
         export { curatedSections, curatedCollections } from "@/data/curatedCollections";
         export { HUB_LINKS, GUIDE_LINKS } from "@/lib/siteLinks";
+        export { homeMeta } from "@/lib/staticPageMeta";
       `,
       resolveDir: root,
       loader: "ts",
@@ -285,7 +286,7 @@ function opportunityBody(opp, data) {
         <p>Details checked on ${escapeHtml(d.source.checked)} against <a href="${escapeHtml(d.source.url)}">the program's own page</a>.</p>`;
 
   const crumbs = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / ${
-    slug ? `<a href="/categories/${slug}">${escapeHtml(data.CATEGORY_META[slug].h1)}</a> / ` : ""
+    slug ? `<a href="/categories/${slug}">${escapeHtml(data.categoryCrumbName(slug))}</a> / ` : ""
   }${escapeHtml(opp.title)}</nav>`;
 
   return shell(`        ${crumbs}
@@ -483,6 +484,61 @@ function subHubBody(hub, data) {
         ])}`);
 }
 
+/**
+ * The homepage, crawlable. It is HSO's strongest page, so the static HTML passes
+ * that strength on with plain links: what HSO is, the next deadlines, notable
+ * programs, and every category, topic page, guide and collection. Only indexable
+ * listings are linked, so no link points at a page Google is told to skip.
+ */
+function homeBody(meta, data) {
+  const today = data.todayIso();
+  const live = data.allOpportunities.filter((o) => data.isOpportunityIndexable(o));
+  const free = data.allOpportunities.filter((o) => o.cost !== "Paid").length;
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const short = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}`;
+  const upcoming = live
+    .filter((o) => o.deadline && o.deadline >= today)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline) || (b.prestige ?? 0) - (a.prestige ?? 0))
+    .slice(0, 20);
+  const upcomingIds = new Set(upcoming.map((o) => o.id));
+  const notable = live
+    .filter((o) => (o.prestige ?? 0) >= 3 && !upcomingIds.has(o.id))
+    .sort((a, b) => {
+      const da = (a.deadline && a.deadline >= today ? a.deadline : "9999") ;
+      const db = (b.deadline && b.deadline >= today ? b.deadline : "9999");
+      return da.localeCompare(db) || a.title.localeCompare(b.title);
+    })
+    .slice(0, 30);
+  const count = (cat) => data.allOpportunities.filter((o) => o.category === cat).length;
+
+  return shell(`        <h1>Find internships, summer programs and scholarships.</h1>
+        <p>HSO (High School Opportunity) is a free, student-run directory of ${data.allOpportunities.length.toLocaleString("en-US")} internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, ${free.toLocaleString("en-US")} of them free or paid. Every listing links to the program's official page, and deadlines are only shown when that page posts them for the coming cycle.</p>
+        <h2>Deadlines coming up</h2>
+        ${linkList(upcoming.map((o) => ({ href: `/opportunities/${o.id}`, label: `${o.title} (${o.org}) — apply by ${short(o.deadline)}` })))}
+        <p><a href="/deadlines">See every upcoming deadline</a></p>
+        <h2>Notable programs</h2>
+        ${linkList(notable.map((o) => ({ href: `/opportunities/${o.id}`, label: `${o.title} — ${o.org}` })))}
+        <h2>Browse by type</h2>
+        ${linkList(data.CATEGORY_SLUGS.map((s) => ({ href: `/categories/${s}`, label: `${data.CATEGORY_META[s].h1} (${count(data.CATEGORY_META[s].category)})` })))}
+        <h2>Popular topics</h2>
+        ${linkList([
+          ...data.SUB_HUBS.map((h) => ({ href: data.subHubPath(h), label: h.h1 })),
+          { href: "/remote", label: "Remote and nationwide programs" },
+          { href: "/nyc-programs-for-high-school-students", label: "Programs in New York City" },
+        ])}
+        <h2>Guides</h2>
+        ${linkList(data.GUIDE_LINKS.map((g) => ({ href: g.href, label: g.label })))}
+        <h2>Curated collections</h2>
+        ${linkList(data.curatedCollections.map((c) => ({ href: `/collections/${c.id}`, label: c.title })))}
+        <h2>About HSO</h2>
+        ${linkList([
+          { href: "/about", label: "About HSO and how listings are checked" },
+          { href: "/submit", label: "Submit an opportunity" },
+          { href: "/contact", label: "Contact & corrections" },
+          { href: "/donate", label: "Donate to or sponsor HSO" },
+        ])}`);
+}
+
 function staticBody(meta, data) {
   return shell(`        <h1>${escapeHtml(meta.title.replace(/\s*\|\s*HSO.*$/, ""))}</h1>
         <p>${escapeHtml(meta.description ?? "")}</p>
@@ -624,13 +680,20 @@ async function writeLlmsFiles(root, distDir, data) {
 
 /**
  * Rewrite the deployed _redirects so removed programmes 301 at the edge and any
- * other unknown /opportunities/ path returns a real 404 instead of the SPA shell.
+ * unknown path returns a real 404 instead of the SPA shell. Static files are
+ * matched before these rules on Netlify, so every prerendered route still wins.
+ * There is no catch-all rewrite: only the app-only routes below boot the SPA.
  *
- * Static files are matched before these rules on Cloudflare Pages and Netlify, so
- * every prerendered route still wins. The final catch-all is left in place: routes
- * that are legitimately client-only (/collections/:id, /profile, /auth) have no
- * prerendered file and must still boot the app.
+ * Lovable's built-in hosting ignores this file (and vercel.json); these rules take
+ * effect once the site is served by Vercel, Netlify or Cloudflare Pages.
  */
+/**
+ * App routes that have no prerendered file: account pages and shared (user-made)
+ * collections. They are the only paths rewritten to the SPA shell; every other
+ * path without a file gets a real 404 instead of a 200 copy of the homepage.
+ */
+export const CLIENT_ONLY_ROUTES = ["/auth", "/profile", "/unsubscribe", "/collections/:id"];
+
 async function writeRedirects(distDir, data) {
   const entries = Object.entries(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {});
   const lines = [
@@ -648,8 +711,10 @@ async function writeRedirects(distDir, data) {
     "# Any other unknown programme URL is not a page we have: answer 404, not 200.",
     "/opportunities/*  /404.html  404",
     "",
-    "# Everything else still boots the SPA (client-only routes have no prerendered file).",
-    "/*    /index.html   200",
+    "# Routes that exist only in the app (no prerendered file) boot the SPA.",
+    ...CLIENT_ONLY_ROUTES.map((r) => `${r.replace(/:[a-z]+/gi, "*")}  /index.html  200`),
+    "",
+    "# Anything else with no file is not a page: the host serves 404.html with a 404.",
     "",
   ];
   await fs.writeFile(path.join(distDir, "_redirects"), lines.join("\n"), "utf8");
@@ -684,7 +749,8 @@ async function syncVercelRedirects(root, data) {
   } catch {
     return; // no vercel.json: not deployed on Vercel
   }
-  const next = { ...config, redirects: vercelRedirects(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {}, data.RETIRED_ID_PREFIXES ?? {}) };
+  const rewrites = CLIENT_ONLY_ROUTES.map((source) => ({ source, destination: "/index.html" }));
+  const next = { ...config, rewrites, redirects: vercelRedirects(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {}, data.RETIRED_ID_PREFIXES ?? {}) };
   const text = JSON.stringify(next, null, 2) + "\n";
   const current = await fs.readFile(file, "utf8");
   if (text !== current) await fs.writeFile(file, text, "utf8");
@@ -772,6 +838,9 @@ export async function prerender({ root, distDir }) {
       pages.push({ meta, body: shell(html), extraHead: scripts, page: STATIC_PAGE_SOURCES[routePath] });
     } else if (routePath === "/collections") {
       pages.push({ meta, body: collectionsIndexBody(meta, data), page: "Collections" });
+    } else if (routePath === "/") {
+      const home = data.homeMeta(data.allOpportunities.length);
+      pages.push({ meta: home, body: homeBody(home, data), page: "Index" });
     } else {
       pages.push({ meta, body: staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
