@@ -614,8 +614,14 @@ export type Database = {
       }
       volunteer_signups: {
         Row: {
+          about: string | null
+          age: number | null
+          city: string | null
+          contribution: string | null
+          country: string | null
           created_at: string
           email: string
+          experience: string | null
           full_name: string
           grade: number | null
           hours_per_week: string | null
@@ -623,13 +629,22 @@ export type Database = {
           interests: string[]
           motivation: string
           portfolio_url: string | null
+          referral_source: string | null
+          resume_path: string | null
           school: string | null
           status: string
+          time_zone: string | null
         }
         ComputedFields: never
         Insert: {
+          about?: string | null
+          age?: number | null
+          city?: string | null
+          contribution?: string | null
+          country?: string | null
           created_at?: string
           email: string
+          experience?: string | null
           full_name: string
           grade?: number | null
           hours_per_week?: string | null
@@ -637,12 +652,21 @@ export type Database = {
           interests?: string[]
           motivation: string
           portfolio_url?: string | null
+          referral_source?: string | null
+          resume_path?: string | null
           school?: string | null
           status?: string
+          time_zone?: string | null
         }
         Update: {
+          about?: string | null
+          age?: number | null
+          city?: string | null
+          contribution?: string | null
+          country?: string | null
           created_at?: string
           email?: string
+          experience?: string | null
           full_name?: string
           grade?: number | null
           hours_per_week?: string | null
@@ -650,8 +674,11 @@ export type Database = {
           interests?: string[]
           motivation?: string
           portfolio_url?: string | null
+          referral_source?: string | null
+          resume_path?: string | null
           school?: string | null
           status?: string
+          time_zone?: string | null
         }
         Relationships: []
       }
