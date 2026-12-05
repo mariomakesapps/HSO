@@ -551,6 +551,11 @@
       "statusCode": 301
     },
     {
+      "source": "/opportunities/purdue-university-mitch-daniels-school-of-business-bop-future-sc",
+      "destination": "/categories/summer-programs/business",
+      "statusCode": 301
+    },
+    {
       "source": "/opportunities/putnam-jr",
       "destination": "/categories/competitions",
       "statusCode": 301

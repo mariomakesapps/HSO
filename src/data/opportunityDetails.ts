@@ -12,6 +12,8 @@
  * previous cycle. If a page did not state something — a cost, a grade range, an
  * acceptance rate — it is simply absent rather than guessed at.
  */
+import { GENERATED_DETAILS } from "@/data/opportunityDetails.generated";
+
 export interface OpportunityDetail {
   /** Paragraphs of description. */
   body: string[];
@@ -154,6 +156,7 @@ export const OPPORTUNITY_DETAILS: Record<string, OpportunityDetail> = {
   },
 };
 
+/** A listing's long-form detail: the hand-written entry above, else the generated one. */
 export function detailFor(id: string): OpportunityDetail | undefined {
-  return OPPORTUNITY_DETAILS[id];
+  return OPPORTUNITY_DETAILS[id] ?? GENERATED_DETAILS[id];
 }

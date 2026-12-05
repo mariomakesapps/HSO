@@ -1,20 +1,20 @@
 # HSO — High School Opportunity
 
-> Free directory of 2,084 internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, each checked against its official page.
+> Free directory of 2,083 internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, each checked against its official page.
 
-HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,084 programs: 667 summer programs, 415 internships, 168 research programs, 513 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,368 of them are free or pay students.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,083 programs: 666 summer programs, 415 internships, 168 research programs, 513 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,365 of them are free or pay students.
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-Facts on HSO pages were current as of December 4, 2026. Always send students to the official program page linked from each listing before they apply.
+Facts on HSO pages were current as of December 5, 2026. Always send students to the official program page linked from each listing before they apply.
 
 ## Find programs
 
-- [Summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs): 804 summer programs for high school students — pre-college, research and STEM at U.S. universities, 375 of them free or stipended. Every deadline checked against the official page.
+- [Summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs): 803 summer programs for high school students — pre-college, research and STEM at U.S. universities, 373 of them free or stipended. Every deadline checked against the official page.
 - [Internships for high school students](https://highschoolopportunity.org/categories/internships): 415 internships open to high school students at U.S. companies, labs, hospitals and agencies — 405 of them free or paid to you. Deadlines tracked and checked.
 - [Scholarships for high school students](https://highschoolopportunity.org/categories/scholarships): 191 scholarships open to U.S. high school students — merit, need-based, identity-focused and full-ride national awards, each with the deadline checked on the official page.
 - [Research programs for high school students](https://highschoolopportunity.org/categories/research): 168 mentored research programs for high school students at U.S. universities and labs — 138 free or stipended, across STEM, biomedical, CS and the social sciences.
-- [Academic competitions for high school students](https://highschoolopportunity.org/categories/competitions): 741 academic competitions open to high school students — olympiads, science fairs, writing contests and business challenges, 327 free to enter, with entry deadlines tracked.
+- [Academic competitions for high school students](https://highschoolopportunity.org/categories/competitions): 741 academic competitions open to high school students — olympiads, science fairs, writing contests and business challenges, 326 free to enter, with entry deadlines tracked.
 - [Fellowships for high school students](https://highschoolopportunity.org/categories/fellowships): 130 selective fellowships for high school students in the U.S. — mentorship, a real project and usually a stipend or scholarship. 86 cost you nothing to take part.
 - [STEM competitions for high school students](https://highschoolopportunity.org/categories/competitions/stem)
 - [Science competitions for high school students](https://highschoolopportunity.org/categories/competitions/science)
@@ -29,7 +29,7 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 - [Free summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/free)
 - [NYC summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/nyc)
 - [Scholarships for high school seniors](https://highschoolopportunity.org/categories/scholarships/seniors)
-- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (404 programs with a posted date).
+- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (396 programs with a posted date).
 - [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
 - [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)
 - [Programs in California](https://highschoolopportunity.org/states/california)
@@ -80,13 +80,6 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 
 ## Deadlines coming up
 
-- [Appalachian STEM Academy at Oak Ridge](https://highschoolopportunity.org/opportunities/ornl) (ORAU / Oak Ridge): summer program; grades 9-12; free; Oak Ridge, Tennessee; deadline December 4, 2026
-- [High School Research Immersion Program](https://highschoolopportunity.org/opportunities/st-jude-children-s-research-hospital-high-school-research-immers) (St. Jude Children's Research Hospital): internship; grade 12; paid / stipend; Memphis, Tennessee; deadline December 4, 2026
-- [The Garden Apprentice Program (GAP)](https://highschoolopportunity.org/opportunities/brooklyn-botanic-garden-the-garden-apprentice-program-gap) (Brooklyn Botanic Garden): internship; grades 9-11; paid / stipend; Brooklyn, New York; deadline December 4, 2026
-- [Science Program for the Advancement of Research Knowledge (SPARK)](https://highschoolopportunity.org/opportunities/mayo-clinic-college-of-medicine-and-science-science-program-for) (Mayo Clinic College of Medicine and Science): research; grades 10-11; free; Jacksonville, Florida; deadline December 4, 2026
-- [Alabama Science Olympiad](https://highschoolopportunity.org/opportunities/science-olympiad-alabama-science-olympiad) (Science Olympiad): competition; grades 9-12; entry fee; Alabama; deadline December 4, 2026
-- [Poetry Out Loud Michigan](https://highschoolopportunity.org/opportunities/michigan-humanities-poetry-out-loud-michigan) (Michigan Humanities): competition; grades 9-12; free to enter; Michigan; deadline December 4, 2026
-- [Poetry Out Loud New Mexico](https://highschoolopportunity.org/opportunities/new-mexico-arts-poetry-out-loud-new-mexico) (New Mexico Arts): competition; grades 9-12; free to enter; New Mexico; deadline December 4, 2026
 - [American Rocketry Challenge](https://highschoolopportunity.org/opportunities/aerospace-industries-association-and-national-association-of-roc) (Aerospace Industries Association and National Association of Rocketry): competition; grades 9-12; entry fee; nationwide; deadline December 6, 2026
 - [Village Virtual Impact Lab Fellowship](https://highschoolopportunity.org/opportunities/village-virtual-impact-lab-fellowship) (Global Nomads Group): fellowship; grades 11-12; tuition or fee; online; deadline December 7, 2026
 - [Dream with Us Design Challenge](https://highschoolopportunity.org/opportunities/nasa-aeronautics-dream-with-us-design-challenge) (NASA Aeronautics): competition; grades 9-12; free to enter; online; deadline December 8, 2026
@@ -105,6 +98,13 @@ Facts on HSO pages were current as of December 4, 2026. Always send students to 
 - [Burger King Scholarship](https://highschoolopportunity.org/opportunities/csv-sch-burger-king-scholarship) (Burger King Scholarship): scholarship; grades 11-12; award; online; deadline December 15, 2026
 - [High School Investment Competition](https://highschoolopportunity.org/opportunities/ithaca-college-school-of-business-high-school-investment-competi) (Ithaca College School of Business): competition; grades 9-12; free to enter; online; deadline December 15, 2026
 - [Poetry Out Loud Ohio](https://highschoolopportunity.org/opportunities/ohio-arts-council-poetry-out-loud-ohio) (Ohio Arts Council): competition; grades 9-12; free to enter; Ohio; deadline December 15, 2026
+- [Poetry Out Loud Virginia](https://highschoolopportunity.org/opportunities/virginia-commission-for-the-arts-poetry-out-loud-virginia) (Virginia Commission for the Arts): competition; grades 9-12; free to enter; Virginia; deadline December 15, 2026
+- [Louise Louis/Emily F. Bourne Student Poetry Award](https://highschoolopportunity.org/opportunities/poetry-society-of-america-louise-louis-emily-f-bourne-student-po) (Poetry Society of America): competition; grades 9-12; entry fee; online; deadline December 15, 2026
+- [KEYS Research Internship](https://highschoolopportunity.org/opportunities/state-arizona-keys) (University of Arizona BIO5 Institute): research; grades 10-12; free; Tucson / Phoenix, Arizona (or online); deadline December 17, 2026
+- [Ohio Science Olympiad](https://highschoolopportunity.org/opportunities/science-olympiad-ohio-science-olympiad) (Science Olympiad): competition; grades 9-12; entry fee; Ohio; deadline December 17, 2026
+- [Idaho Science & Engineering Fairs (IDSEF)](https://highschoolopportunity.org/opportunities/idaho-stem-action-center-idaho-science-and-engineering-fairs-ids) (Idaho STEM Action Center): competition; grades 9-12; free to enter; Idaho; deadline December 18, 2026
+- [New Jersey Science Olympiad](https://highschoolopportunity.org/opportunities/science-olympiad-new-jersey-science-olympiad) (Science Olympiad): competition; grades 9-12; entry fee; New Jersey; deadline December 18, 2026
+- [Poetry Out Loud Nevada](https://highschoolopportunity.org/opportunities/nevada-arts-council-poetry-out-loud-nevada) (Nevada Arts Council): competition; grades 9-12; free to enter; Nevada; deadline December 18, 2026
 
 ## About HSO
 

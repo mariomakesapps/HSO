@@ -2,15 +2,15 @@
 
 > Every program listed on https://highschoolopportunity.org, grouped by type. Each entry gives the HSO page, the official program page, who it is for, cost, place and the next posted dates, then a short description taken from the official page.
 
-HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,084 programs: 667 summer programs, 415 internships, 168 research programs, 513 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,368 of them are free or pay students.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,083 programs: 666 summer programs, 415 internships, 168 research programs, 513 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,365 of them are free or pay students.
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-Facts on HSO pages were current as of December 4, 2026. Always send students to the official program page linked from each listing before they apply.
+Facts on HSO pages were current as of December 5, 2026. Always send students to the official program page linked from each listing before they apply.
 
 Entry format: **Program** — organizer. Facts: type; grades; cost; place; dates. HSO page and official page links, then the description.
 
-## Summer programs (667)
+## Summer programs (666)
 
 ### AI Scholars — Carnegie Mellon University Pre-College Programs
 
@@ -28,10 +28,10 @@ A fully virtual, two-week summer program from Stanford's Center for Artificial I
 
 ### Alabama Governor's School — Samford University
 
-Facts: summer program; grades 11-12; free; Birmingham, Alabama; next dates not posted yet.
+Facts: summer program; grades 11-12; tuition or fee; Birmingham, Alabama; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/samford-university-alabama-governors-school | Official page: https://www.samford.edu/programs/alabama-governors-school/
 
-A 13-day residential program at Samford University for gifted rising high school juniors and seniors in Alabama. The program chooses the best students from around the state, who enter through a nomination, and a nomination registration page is linked from the program site. Nominations for the 2027 session open on October 1, and program dates for summer 2027 are not yet posted.
+A 13-day residential program at Samford University in Birmingham for gifted rising high school juniors and seniors in Alabama, who enter through a nomination from their school. The 2027 session runs June 13 to 25, 2027. Selected students pay a $1250 program fee covering tuition, room, board and activities, plus a $30 application fee that is waived for students eligible for an ACT or SAT fee waiver.
 
 ### Beaver Works Summer Institute — MIT Lincoln Lab
 
@@ -371,7 +371,7 @@ The Summer Intensive is a free program run by All Star Code for male-identifying
 
 ### Appalachian STEM Academy at Oak Ridge — ORAU / Oak Ridge
 
-Facts: summer program; grades 9-12; free; Oak Ridge, Tennessee; deadline December 4, 2026.
+Facts: summer program; grades 9-12; free; Oak Ridge, Tennessee; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/ornl | Official page: https://www.orau.org/arc-ornl/high-school
 
 A fully funded two-week residential summer program in Oak Ridge, Tennessee, run by ORAU and sponsored by the Appalachian Regional Commission and Oak Ridge National Laboratory. High school students work on short research projects with ORNL and ORAU mentor scientists and present their work at a closing poster session in July. Applicants must be U.S. citizens, at least 16 by the program start date, and live in or attend school in a designated Appalachian county.
@@ -508,13 +508,6 @@ Facts: summer program; grades 10-12; tuition or fee; West Lafayette, Indiana; ne
 HSO page: https://highschoolopportunity.org/opportunities/purdue-university-college-of-veterinary-medicine-boiler-vet-camp | Official page: https://vet.purdue.edu/boilervetcamp/
 
 Boiler Vet Camp is a seven-day residential camp run by the Purdue University College of Veterinary Medicine in West Lafayette for students who hope to become veterinarians or veterinary nurses. The Senior Camp is open to students entering 10th, 11th or 12th grade and is scheduled for June 20 to 26, 2027. The camp fee is $1,600 and is all-inclusive for the hands-on, in-residence program, and partial scholarships are available.
-
-### BOP Future Scholars Camp — Purdue University Mitch Daniels School of Business
-
-Facts: summer program; grade 12; free; West Lafayette, Indiana; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/purdue-university-mitch-daniels-school-of-business-bop-future-sc | Official page: https://business.purdue.edu/centers/bop/future-scholars-camp.php
-
-The BOP Future Scholars Camp is a week-long camp from the Business Opportunity Program at Purdue's Daniels School of Business for high school students from across the country who are finishing their junior year. Campers build teamwork and leadership skills, meet Fortune 500 leaders, faculty and alumni, and learn about Purdue admissions and financial aid. There is no cost to attend, and applicants need a minimum unweighted GPA of 3.3 on a 4.0 scale.
 
 ### Bowdoin International Music Festival Summer Classical Music Institute — Bowdoin International Music Festival
 
@@ -1323,7 +1316,7 @@ The University of Wisconsin-Stevens Point's Wisconsin Forestry Center runs a res
 
 ### High School Investor Challenge — TCU Neeley School of Business
 
-Facts: summer program; grade 12; tuition or fee; Fort Worth, Texas; opens December 4, 2026.
+Facts: summer program; grade 12; tuition or fee; Fort Worth, Texas; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/tcu-neeley-school-of-business-high-school-investor-challenge | Official page: https://neeley.tcu.edu/degrees-programs/pre-college-programs/high-school-investor-challenge.php
 
 The High School Investor Challenge, offered by the LKCM Center for Financial Studies at the TCU Neeley School of Business, brings students entering their senior year to campus for five days of college-level finance classes in securities analysis. Students live on campus during the summer session, then manage a $100,000 virtual stock portfolio from summer through spring. The program runs twice each summer.
@@ -4800,7 +4793,7 @@ A paid internship at the Asian Art Museum in San Francisco for students in grade
 Facts: internship; grades 9-12; paid / stipend; Bronx, New York; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/wave-hill-aces | Official page: https://www.wavehill.org/education/youth-internships/aces
 
-A paid, year-long internship at Wave Hill in the Bronx for New York City high school students. Interns help run the Family Art Project, a nature-inspired art program for families, assist with a related storytime, and work together to create a weekend workshop for Wave Hill families as a final project. Interns work about four to eight hours each weekend at $17 per hour and also take field trips to cultural institutions and natural areas.
+A paid, year-long internship at Wave Hill in the Bronx for high school students who are 15 by July 1, 2027 and eligible to work in the United States. Interns help run the Family Art Project, a nature-inspired art program for families, assist with a related storytime, and work together to create a weekend workshop for Wave Hill families as a final project. Interns work about four to eight hours each weekend at $17 per hour and also take field trips to cultural institutions and natural areas.
 
 ### Artslife — Museum of Arts and Design
 
@@ -5280,7 +5273,7 @@ Fermilab in Batavia, Illinois, runs two summer programs for high school students
 
 ### High School Research Immersion Program — St. Jude Children's Research Hospital
 
-Facts: internship; grade 12; paid / stipend; Memphis, Tennessee; deadline December 4, 2026.
+Facts: internship; grade 12; paid / stipend; Memphis, Tennessee; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/st-jude-children-s-research-hospital-high-school-research-immers | Official page: https://www.stjude.org/education-training/pre-college/high-school-programs/high-school-research-immersion.html
 
 An eight-week paid summer research program at St. Jude Children's Research Hospital in Memphis for rising high school seniors from the Memphis area and nearby counties in Tennessee, Mississippi, and Arkansas. Students take part in mentored research in laboratory, clinical, or data science settings and are expected to attend all 8 weeks, working 40 hours per week. The program pays a $4,800 stipend and runs from June to July.
@@ -7184,7 +7177,7 @@ Eight-week, full-time paid lab internship for rising seniors (16 or older) from 
 
 ### Summer High School Research Internship — Houston Methodist
 
-Facts: internship; grades 11-12; free; Houston, Texas; opens December 4, 2026, deadline January 29, 2027.
+Facts: internship; grades 11-12; free; Houston, Texas; deadline January 29, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/houston-methodist-summer-high-school-research-internship | Official page: https://www.houstonmethodist.org/2623_education/research-education/summerinternshipprogram/highschoolresearchinternship/
 
 A summer research internship at Houston Methodist where high school juniors and seniors work in translational research labs with faculty mentors. Interns take part in lab research and finish with a poster presentation. Applicants must be in their junior or senior year and 16 years of age. The internship takes place at the main Houston Methodist Hospital campus in the Texas Medical Center in Houston.
@@ -7366,7 +7359,7 @@ An internship at The DoSeum, a children's museum in San Antonio, open to high sc
 
 ### The Garden Apprentice Program (GAP) — Brooklyn Botanic Garden
 
-Facts: internship; grades 9-11; paid / stipend; Brooklyn, New York; deadline December 4, 2026.
+Facts: internship; grades 9-11; paid / stipend; Brooklyn, New York; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/brooklyn-botanic-garden-the-garden-apprentice-program-gap | Official page: https://www.bbg.org/learn/gap
 
 A nine-month apprenticeship at Brooklyn Botanic Garden for teens in grades 9 to 11, running from March to November, with tiers that build on each other. Apprentices commit about 4 to 6 hours a week in spring and fall and 20 to 25 hours a week in summer. There is no fee, Tier 1 to 3 apprentices receive a one-time reimbursement of $600 to $800, and Tier 4 apprentices earn $17 per hour. Each tier accepts 12 to 14 apprentices.
@@ -7732,10 +7725,10 @@ An intensive seven-week summer research program at Texas Tech University for twe
 
 ### ARISE Summer Research Internship — University of Wisconsin Carbone Cancer Center
 
-Facts: research; grades 11-12; free; Madison, Wisconsin; opens January 18, 2027.
-HSO page: https://highschoolopportunity.org/opportunities/university-of-wisconsin-carbone-cancer-center-arise-summer-resea | Official page: https://cancer.wisc.edu/research/education/high-school-education/
+Facts: research; grades 11-12; paid / stipend; Madison, Wisconsin; opens January 18, 2027, deadline February 22, 2027.
+HSO page: https://highschoolopportunity.org/opportunities/university-of-wisconsin-carbone-cancer-center-arise-summer-resea | Official page: https://cancer.wisc.edu/education/arise/
 
-Summer cancer research internship at the UW Carbone Cancer Center in Madison, where students are placed in a mentor lab and trained in laboratory skills. The application window runs from early December to early February each year; the 2027 window is not yet posted.
+Summer cancer research internship at the UW Carbone Cancer Center in Madison, where students are placed in a mentor lab and trained in laboratory skills. Interns work 30 hours a week at $18 per hour from June 14 to August 6, 2027, and the 2027 application window runs January 18 to February 22, 2027.
 
 ### ASDRP Research Program — Aspiring Scholars Directed Research Program
 
@@ -7852,9 +7845,9 @@ ChEER is a summer research internship at the University of Kansas for high schoo
 ### Continuing Umbrella of Research Experiences (CURE) — Dana-Farber/Harvard Cancer Center
 
 Facts: research; grades 10-12; paid / stipend; Boston, Massachusetts; deadline January 13, 2027.
-HSO page: https://highschoolopportunity.org/opportunities/dana-farber-harvard-cancer-center-continuing-umbrella-of-researc | Official page: https://www.dfhcc.harvard.edu/research/cancer-disparities/students/cure-overview
+HSO page: https://highschoolopportunity.org/opportunities/dana-farber-harvard-cancer-center-continuing-umbrella-of-researc | Official page: https://www.hcc.harvard.edu/training/high-school-college-postbacc
 
-A paid, full-time summer cancer research internship from the Harvard Cancer Consortium (DF/HCC) that lasts 7 to 11 weeks. Each student works with a research mentor and attends seminars, responsible conduct of research training and journal clubs, ending with an abstract and a final presentation. High school sophomores, juniors and seniors who are 16 at the start and live or attend school in Massachusetts are eligible.
+The Harvard Cancer Consortium's CURE research training program places high school and undergraduate students in cancer research labs at Boston hospitals and Harvard schools, including Dana-Farber, Massachusetts General Hospital and Harvard Medical School. Students join either CURE-SO, an 8 to 12 week summer program, or YES for CURE, a 2.5-year training program.
 
 ### CREATES High School Summer Program (CREATES-HS) — The Ohio State University Comprehensive Cancer Center (The James)
 
@@ -8278,7 +8271,7 @@ A six-week summer research program at Boston University for rising high school s
 
 ### Science Program for the Advancement of Research Knowledge (SPARK) — Mayo Clinic College of Medicine and Science
 
-Facts: research; grades 10-11; free; Jacksonville, Florida; deadline December 4, 2026.
+Facts: research; grades 10-11; free; Jacksonville, Florida; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/mayo-clinic-college-of-medicine-and-science-science-program-for | Official page: https://college.mayo.edu/academics/non-clinical-education/science-program-for-the-advancement-of-research-knowledge-spark-florida/
 
 Research mentorship program placing rising high school juniors and seniors from Duval and St. Johns counties in Mayo Clinic laboratories in Jacksonville (3.5+ GPA; students also enter a regional or county science fair). Applications run October 15 to December 4, 2026, and the 2027 program starts with a mandatory orientation on June 8, 2027.
@@ -9039,7 +9032,7 @@ A free math contest held at MIT each fall by the Advantage Testing Foundation an
 Facts: competition; grades 11-12; free to enter; online; deadline February 19, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/m3-challenge | Official page: https://m3challenge.siam.org/
 
-A free, internet-based applied math contest run by SIAM in which teams of three to five high school students build a mathematical model of a real-world problem. Once a team downloads the problem, it has exactly 14 continuous hours to submit a solution during Challenge weekend. Teams compete for scholarships from a pool of over $100,000, with $20,000 for the champion team, and extra awards go to teams coding mainly in MATLAB.
+A free, internet-based applied math contest run by SIAM in which teams of three to five high school students build a mathematical model of a real-world problem. Once a team downloads the problem, it has exactly 14 continuous hours to submit a solution during Challenge weekend. Scholarships totaling over $100,000 go to 37 teams each year, including extra awards for teams coding mainly in MATLAB.
 
 ### Michigan Regional Science Bowl — U.S. Department of Energy
 
@@ -9379,7 +9372,7 @@ The High School Design Competition from AIA Atlanta, the local chapter of the Am
 
 ### Alabama Science Olympiad — Science Olympiad
 
-Facts: competition; grades 9-12; entry fee; Alabama; deadline December 4, 2026.
+Facts: competition; grades 9-12; entry fee; Alabama; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/science-olympiad-alabama-science-olympiad | Official page: https://scilympiad.com/al
 
 State chapter of Science Olympiad for Alabama. High school teams compete as Division C across two dozen events in the sciences and engineering at regional and state tournaments, with the state winner going to the national tournament. Teams register through a school with an adult coach.
@@ -10131,7 +10124,7 @@ The MIT Informatics Tournament is a competitive programming tournament for high 
 Facts: competition; grades 9-12; free to enter; online; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/mit-think-scholars | Official page: https://think.mit.edu/
 
-A STEM research and invention proposal competition run by MIT undergraduates as part of MIT TechX. Full-time high school students with permanent U.S. residency submit a project proposal, alone or in pairs, explaining how funding and mentorship would help. Up to six finalists receive an all-expenses-paid trip to MIT, weekly mentorship from MIT students and up to $1,000 to carry out the project in the spring, documented in weekly progress reports.
+A STEM research and invention proposal competition run by MIT undergraduates as part of MIT TechX. High school students with a permanent address in the United States submit a project proposal, alone or in pairs, explaining how funding and mentorship would help. Finalists receive weekly mentorship from the THINK team and up to $1,000 to carry out the project, and may be invited on a four-day, all-expenses-paid trip to MIT.
 
 ### Montana Envirothon — NCF-Envirothon
 
@@ -10341,7 +10334,7 @@ Free one-day institute where Nebraska students in grades 9-12 present a research
 Facts: competition; grades 9-12; free to enter; online; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/american-academy-of-neurology-neuroscience-research-prize | Official page: https://www.aan.com/research/neuroscience-research-prize
 
-The Neuroscience Research Prize from the American Academy of Neurology recognizes neuroscience research by students enrolled in and attending secondary school (grades 9-12) in the United States, regardless of age. Three winners are chosen each cycle. Each winner receives a $1,000 prize, a certificate of recognition, and the opportunity to present at a scientific poster session at the AAN Annual Meeting, with travel and housing benefits tied to the in-person meeting.
+The Neuroscience Research Prize from the American Academy of Neurology recognizes neuroscience research by students enrolled in and attending secondary school (grades 9-12) in the United States, regardless of age. Four winners are chosen through two rounds of judging: three AAN prize winners each receive $1,000, a certificate and a poster presentation at the AAN Annual Meeting with travel and housing, and one winner receives the Bhuwan Garg prize of $1,000.
 
 ### Nevada Science Olympiad — Science Olympiad
 
@@ -10380,7 +10373,7 @@ State chapter of Science Olympiad for New Mexico. High school teams compete as D
 
 ### New Mexico Supercomputing Challenge — New Mexico Supercomputing Challenge
 
-Facts: competition; grades 9-12; free to enter; New Mexico (or online); next dates not posted yet.
+Facts: competition; grades 9-12; entry fee; New Mexico (or online); next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/state-new-mexico-supercomputing | Official page: https://www.supercomputingchallenge.org/
 
 A year-long statewide research competition where New Mexico students in grades 4 through 12 turn their questions into computational research projects. Teams use modeling, simulation, and data analysis on topics such as artificial intelligence and machine learning, environmental science, engineering, data science, and social impact. Recent winning high school projects have covered neutron stars, surface reconstruction, and machine learning to detect orbital debris.
@@ -10716,7 +10709,7 @@ Massachusetts's round of the National Endowment for the Arts recitation contest.
 
 ### Poetry Out Loud Michigan — Michigan Humanities
 
-Facts: competition; grades 9-12; free to enter; Michigan; deadline December 4, 2026.
+Facts: competition; grades 9-12; free to enter; Michigan; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/michigan-humanities-poetry-out-loud-michigan | Official page: https://www.michiganhumanities.org/poetry-out-loud/
 
 Michigan's round of the National Endowment for the Arts recitation contest. Students in grades 9-12 memorise and perform poems from the official anthology, winning first at school, then at the state final. The state champion gets an all-expenses-paid trip to the national finals in Washington. Free to enter.
@@ -10779,7 +10772,7 @@ New Jersey's round of the National Endowment for the Arts recitation contest. St
 
 ### Poetry Out Loud New Mexico — New Mexico Arts
 
-Facts: competition; grades 9-12; free to enter; New Mexico; deadline December 4, 2026.
+Facts: competition; grades 9-12; free to enter; New Mexico; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/new-mexico-arts-poetry-out-loud-new-mexico | Official page: https://nmarts.org/all-programs/poetry-out-loud/
 
 New Mexico's round of the National Endowment for the Arts recitation contest. Students in grades 9-12 memorise and perform poems from the official anthology, winning first at school, then at the state final. The state champion gets an all-expenses-paid trip to the national finals in Washington. Free to enter.
@@ -12443,7 +12436,7 @@ Last-dollar college scholarship of up to $55,000 per year toward a bachelor's de
 Facts: scholarship; grade 12; award; online; deadline January 14, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/jackie-robinson | Official page: https://jackierobinson.org/apply/
 
-A four-year, merit- and need-based scholarship from the Jackie Robinson Foundation for graduating high school seniors who are U.S. citizens with financial need, academic excellence, leadership potential and a commitment to community service. Scholars receive up to $35,000 over four years at an accredited four-year college, plus conference sponsorship. Applicants submit four essays, one recommendation, a transcript, activities and honors, and the CSS Profile.
+A four-year, merit- and need-based scholarship from the Jackie Robinson Foundation for graduating high school seniors who are U.S. citizens with financial need, academic excellence, leadership potential and a commitment to community service. Scholars receive up to $35,000 over four years at an accredited four-year college, plus conference sponsorship. Applicants submit three brief essays, one recommendation, a transcript, activities and honors, and the CSS Profile.
 
 ### Jefferson Scholars Program — Jefferson Scholars Foundation
 

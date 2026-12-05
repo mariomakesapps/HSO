@@ -8,6 +8,7 @@ import { NOV15_REMOVED } from "@/data/hsoUpdateNov15.generated";
 import { NOV19_REMOVED } from "@/data/hsoUpdateNov19.generated";
 import { NOV26_REMOVED } from "@/data/hsoUpdateNov26.generated";
 import { NOV29_REMOVED, NOV29_RETIRED_PREFIXES } from "@/data/hsoUpdateNov29.generated";
+import { DEC05_REMOVED } from "@/data/hsoUpdateDec05.generated";
 /**
  * Opportunities that are no longer listed, and where their URL should now go.
  *
@@ -33,6 +34,7 @@ export const REMOVED_OPPORTUNITY_REDIRECTS: Record<string, string> = {
   ...NOV19_REMOVED,
   ...NOV26_REMOVED,
   ...NOV29_REMOVED,
+  ...DEC05_REMOVED,
   // Removed 2026-09-28: Google's Build Your Future site is retired and renders no content.
   "csv-sch-generation-google-scholarship": "/categories/scholarships",
   // Removed 2026-09-28: Google's Build Your Future site is retired and renders no content.
