@@ -21,6 +21,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -52,6 +53,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           collection_id: string
@@ -88,6 +90,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -123,6 +126,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -154,6 +158,7 @@ export type Database = {
           permission: Database["public"]["Enums"]["collection_permission"]
           share_token: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -188,6 +193,7 @@ export type Database = {
           permission: Database["public"]["Enums"]["collection_permission"]
           shared_with_user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -228,6 +234,7 @@ export type Database = {
           updated_at: string
           visibility: Database["public"]["Enums"]["collection_visibility"]
         }
+        ComputedFields: never
         Insert: {
           categories?: string[]
           cover_gradient?: string
@@ -269,6 +276,7 @@ export type Database = {
           reason: string
           related_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -294,6 +302,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           curated_id: string
@@ -315,6 +324,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           curated_id: string
@@ -340,6 +350,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -372,6 +383,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -400,6 +412,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -432,6 +445,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           cost?: string | null
@@ -473,6 +487,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -498,6 +513,7 @@ export type Database = {
           opportunity_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -523,6 +539,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji?: string
@@ -553,6 +570,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -577,6 +595,7 @@ export type Database = {
           role: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -607,6 +626,7 @@ export type Database = {
           school: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -702,7 +722,7 @@ export type Database = {
         }[]
       }
       get_curated_collection_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           curated_id: string
           like_count: number
