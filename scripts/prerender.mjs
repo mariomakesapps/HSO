@@ -56,7 +56,7 @@ async function loadRouteData(root) {
         export { detailFor } from "@/data/opportunityDetails";
         export { similarListings, listingHubLinks } from "@/lib/related";
         export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
-        export { opportunityFaqs } from "@/lib/pageMeta";
+        export { opportunityFaqs, listingQualityCounts } from "@/lib/pageMeta";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
@@ -915,5 +915,5 @@ export async function prerender({ root, distDir }) {
   await syncVercelRedirects(root, data);
   await writeLlmsFiles(root, distDir, data);
 
-  return { written, noindexed, indexable: written - noindexed, redirects };
+  return { written, noindexed, indexable: written - noindexed, redirects, quality: data.listingQualityCounts() };
 }

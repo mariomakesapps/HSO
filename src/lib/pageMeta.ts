@@ -9,6 +9,7 @@ import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
 import { listingDescription, listingTitle, todayIso } from "@/lib/listingSeo";
 import { listingPageFaqs } from "@/lib/listingContent";
+import { meetsListingQualityBar } from "@/lib/listingQuality";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
 import { curatedCollections, type CuratedCollection } from "@/data/curatedCollections";
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
@@ -30,17 +31,32 @@ function clampDescription(raw: string, limit = 158): string {
  * they do not dilute the site's overall quality signals. Repeated state-chapter
  * copy and non-high-school rows (OCT2026_NOINDEX) stay live but out of Google.
  *
+ * Listings must also clear the content bar in listingQuality.ts.
+ *
  * This is the one indexing rule: the robots tag, the sitemap, related listings,
  * sub-hubs and the hub link lists all use it, so they always agree.
  */
 export function isOpportunityIndexable(opp: Opportunity): boolean {
+  return passesBaseIndexChecks(opp) && meetsListingQualityBar(opp);
+}
+
+/** Every indexing check except the content bar: U.S. row, core fields, working link, not under review. */
+function passesBaseIndexChecks(opp: Opportunity): boolean {
   if (OCT2026_NOINDEX.has(opp.id)) return false;
   const hasCoreFields = !!(opp.title && opp.org && opp.location && opp.blurb);
   const linkOk =
     !!opp.url && opp.url.startsWith("http") && opp.url !== "#" && opp.link_quality !== "broken";
-  return (
-    hasCoreFields && linkOk && opp.requiresReview !== true && !isBulkDirectoryImport(opp)
-  );
+  return hasCoreFields && linkOk && opp.requiresReview !== true && !isBulkDirectoryImport(opp);
+}
+
+/**
+ * Of the listings that pass every other indexing check, how many pass and fail
+ * the content bar (listingQuality.ts). Printed by the build.
+ */
+export function listingQualityCounts(): { eligible: number; pass: number; fail: number } {
+  const eligible = allOpportunities.filter(passesBaseIndexChecks);
+  const pass = eligible.filter(meetsListingQualityBar).length;
+  return { eligible: eligible.length, pass, fail: eligible.length - pass };
 }
 
 export function opportunityPath(id: string): string {
