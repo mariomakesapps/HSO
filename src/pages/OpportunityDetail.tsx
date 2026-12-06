@@ -1,7 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ExternalLink, Bookmark, BookmarkCheck, ArrowLeft } from "lucide-react";
 import { startTransition, useEffect, useState } from "react";
-import { SiteFooter } from "@/components/SiteFooter";
 import { getDeadlineStatus, STATUS_STYLES } from "@/lib/deadline";
 import { Button } from "@/components/ui/button";
 import { categoryCrumbName, slugForCategory } from "@/lib/categories";
@@ -107,7 +106,7 @@ const OpportunityDetail = () => {
         <ListingHero opp={opp} />
         {body && full ? <body.ListingSections opp={full} /> : <div aria-hidden="true" className="min-h-screen" />}
       </main>
-      {body && <SiteFooter />}
+      {body && <body.SiteFooter />}
     </div>
   );
 };

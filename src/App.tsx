@@ -1,13 +1,11 @@
 import React, { Suspense, lazy as reactLazy, useEffect, useRef } from "react";
 import { isConstrainedDevice } from "@/lib/device";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { whenPageSettled } from "@/lib/whenPageSettled";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import ScrollToTop from "./components/ScrollToTop";
 import { SiteHeader } from "./components/SiteHeader";
 import { Atmosphere } from "./components/Atmosphere";
-
-const queryClient = new QueryClient();
 
 // A failed page-chunk fetch (stale tab after a deploy) would otherwise throw
 // during render and blank the screen. Reload once for the fresh bundle instead.
@@ -79,25 +77,10 @@ function WarmRouteCache() {
       void import("./pages/OpportunityDetail.tsx");
     };
 
-    let cancel = () => {};
-    const schedule = () => {
-      if ("requestIdleCallback" in window) {
-        const idleId = window.requestIdleCallback(warm, { timeout: 1800 });
-        cancel = () => window.cancelIdleCallback(idleId);
-      } else {
-        const timeoutId = setTimeout(warm, 650);
-        cancel = () => clearTimeout(timeoutId);
-      }
-    };
-    // Warm only after the page has loaded: warming on the first idle moment
-    // started these downloads while the current page's own data was still
-    // arriving, and on a phone connection they competed with it.
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => {
-      window.removeEventListener("load", schedule);
-      cancel();
-    };
+    // Warm only once the current page has settled: warming earlier started these
+    // downloads while the page's own code and data were still arriving, and on a
+    // phone connection they competed with its first paint.
+    return whenPageSettled(warm);
   }, []);
 
   return null;
@@ -144,7 +127,7 @@ const AppShell = () => {
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
+  <>
       <Sonner />
       <BrowserRouter>
         <WarmRouteCache />
@@ -185,7 +168,7 @@ const App = () => (
           </Route>
         </Routes>
       </BrowserRouter>
-  </QueryClientProvider>
+  </>
 );
 
 export default App;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import { store } from "@/store/collections";
+import { whenPageSettled } from "@/lib/whenPageSettled";
 
 const AUTH_EVENT = "hso-auth-change";
 
@@ -97,6 +98,52 @@ async function initializeAuth() {
 }
 
 /**
+ * Whether the startup session check can wait until the page is idle.
+ *
+ * Checking means loading the Supabase client (about 60 KB), and on a phone that
+ * download competes with the page's first paint. Most visitors are not signed
+ * in, and Supabase keeps a session in localStorage ("sb-<project>-auth-token"),
+ * so when there is no such key there is nothing to restore and the check can
+ * wait. It runs at once when a session might be there or arriving: a stored
+ * token, tokens or parameters in the URL (sign-in redirects), the sign-in and
+ * profile pages, storage that cannot be read, or a Lovable preview host (whose
+ * sessions live in the editor, not in localStorage). Anything that needs the
+ * session sooner (a Save click) calls initializeAuth directly.
+ */
+function canDeferAuthCheck(): boolean {
+  try {
+    const { hostname, pathname, search, hash } = window.location;
+    if (search || hash) return false;
+    if (pathname.startsWith("/auth") || pathname.startsWith("/profile")) return false;
+    if (/(^|\.)(lovableproject(-dev)?\.com|lovable\.app|gpt-eng\.com|gptengineer\.run)$/.test(hostname)) return false;
+    for (let i = 0; i < localStorage.length; i++) {
+      if (/^sb-.+-auth-token/.test(localStorage.key(i) ?? "")) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let deferredCheck: Promise<void> | null = null;
+let deferrable: boolean | undefined;
+
+/** canDeferAuthCheck(), decided once at startup: true means "known signed out". */
+function knownSignedOut(): boolean {
+  deferrable ??= canDeferAuthCheck();
+  return deferrable && !initialized;
+}
+
+/** Start the session check now, or once the page is idle when nothing can be lost by waiting. */
+function scheduleAuthInit(): Promise<void> {
+  if (initialized || !knownSignedOut()) return initializeAuth();
+  deferredCheck ??= new Promise((resolve) => {
+    whenPageSettled(() => void initializeAuth().finally(resolve));
+  });
+  return deferredCheck;
+}
+
+/**
  * The current session, for one-off checks such as "is this visitor signed in?"
  * when a save button is clicked. Unlike useAuthSession it does not subscribe to
  * changes, so a list of hundreds of cards does not add hundreds of listeners and
@@ -109,11 +156,13 @@ export async function getCurrentSession(): Promise<Session | null> {
 
 export function useAuthSession() {
   const [session, setSession] = useState<Session | null>(cachedSession);
-  const [loading, setLoading] = useState(!initialized);
+  // With no stored session the visitor is known to be signed out, so pages need
+  // not wait for the check (and nothing pops in when it finishes).
+  const [loading, setLoading] = useState(() => !initialized && !knownSignedOut());
 
   useEffect(() => {
     let active = true;
-    void initializeAuth().finally(() => {
+    void scheduleAuthInit().finally(() => {
       if (active) {
         setSession(cachedSession);
         setLoading(false);

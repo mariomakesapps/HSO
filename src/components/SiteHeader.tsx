@@ -1,20 +1,13 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isConstrainedDevice } from "@/lib/device";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Bookmark, LogOut, Menu, User as UserIcon } from "lucide-react";
+import { Bookmark, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useShelfCount } from "@/store/collections";
 import { authRedirectHref, localSignOut, useAuthSession } from "@/hooks/useAuthSession";
 import { cn } from "@/lib/utils";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { ProfileButton } from "@/components/HeaderProfileButton";
+import { whenPageSettled } from "@/lib/whenPageSettled";
 import { toast } from "sonner";
 
 /**
@@ -27,6 +20,16 @@ const importCollectionsPanel = () => import("@/components/CollectionsPanel");
 const CollectionsPanel = lazy(() =>
   importCollectionsPanel().then((module) => ({ default: module.CollectionsPanel })),
 );
+
+/**
+ * The signed-in profile menu and the phone menu sheet use Radix dropdown and
+ * dialog code (about 70 KB) that no page needs for its first paint. They load
+ * as their own chunk on idle, or on first hover, focus or touch of a menu
+ * button, so opening a menu is still instant.
+ */
+const importHeaderMenus = () => import("@/components/HeaderMenus");
+const UserMenu = lazy(() => importHeaderMenus().then((m) => ({ default: m.UserMenu })));
+const MobileMenu = lazy(() => importHeaderMenus().then((m) => ({ default: m.MobileMenu })));
 
 function useScrolled(threshold = 8) {
   const [scrolled, setScrolled] = useState(false);
@@ -131,6 +134,9 @@ export function SiteHeader() {
   const [showShelf, setShowShelf] = useState(false);
   const [shelfPanelLoaded, setShelfPanelLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // The menu sheet mounts on first open and stays mounted for its close animation.
+  const [menuMounted, setMenuMounted] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const scrolled = useScrolled();
@@ -140,18 +146,20 @@ export function SiteHeader() {
     if (showShelf) setShelfPanelLoaded(true);
   }, [showShelf]);
 
+  useEffect(() => {
+    if (menuOpen) setMenuMounted(true);
+  }, [menuOpen]);
+
+  // The menus chunk is small: fetch it once the page has settled (well after
+  // its first paint), so the first tap on a menu opens it at once.
+  useEffect(() => whenPageSettled(() => void importHeaderMenus()), []);
+
   // Fetch the shelf chunk during idle time so the first open is instant. It
   // includes the full catalogue, so phones and slow connections skip this and
   // load it when the shelf is opened (or hovered/focused) instead.
   useEffect(() => {
     if (isConstrainedDevice()) return;
-    const warm = () => void importCollectionsPanel();
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(warm, { timeout: 2500 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const t = setTimeout(warm, 1200);
-    return () => clearTimeout(t);
+    return whenPageSettled(() => void importCollectionsPanel());
   }, []);
 
   const onSignOut = async () => {
@@ -249,51 +257,16 @@ export function SiteHeader() {
             )}
 
             {session ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    aria-label="Open profile menu"
-                    className="hidden h-9 w-9 items-center justify-center rounded-full bg-ink text-sm font-bold text-cream shadow-soft outline-none ring-coral/40 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-coral focus-visible:ring-2 md:inline-flex"
-                  >
-                    {userInitial}
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  sideOffset={8}
-                  className="w-56 rounded-2xl border-border/60 bg-cream/95 p-1.5 shadow-editorial backdrop-blur-md"
-                >
-                  <DropdownMenuLabel className="px-2 py-2">
-                    <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Signed in</p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-ink">{userEmail}</p>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-border/60" />
-                  <DropdownMenuItem
-                    onSelect={() => navigate("/profile")}
-                    className="cursor-pointer rounded-xl px-2 py-2 focus:bg-coral/10 focus:text-coral"
-                  >
-                    <UserIcon className="mr-2 h-4 w-4" /> Profile
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onSelect={(e) => { e.preventDefault(); setShowShelf(true); }}
-                    className="cursor-pointer rounded-xl px-2 py-2 focus:bg-coral/10 focus:text-coral"
-                  >
-                    <Bookmark className="mr-2 h-4 w-4" /> My Shelf
-                    {totalSaved > 0 && (
-                      <span className="ml-auto inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-coral px-1.5 text-[10px] font-bold leading-none text-coral-foreground">
-                        {totalSaved}
-                      </span>
-                    )}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator className="bg-border/60" />
-                  <DropdownMenuItem
-                    onSelect={onSignOut}
-                    className="cursor-pointer rounded-xl px-2 py-2 text-coral focus:bg-coral/10 focus:text-coral"
-                  >
-                    <LogOut className="mr-2 h-4 w-4" /> Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <Suspense fallback={<ProfileButton initial={userInitial} />}>
+                <UserMenu
+                  initial={userInitial}
+                  email={userEmail}
+                  totalSaved={totalSaved}
+                  onProfile={() => navigate("/profile")}
+                  onShelf={() => setShowShelf(true)}
+                  onSignOut={onSignOut}
+                />
+              </Suspense>
             ) : (
               <Button onClick={goAuth} size="sm" className="hidden rounded-full bg-ink px-5 font-bold text-cream shadow-[0_14px_28px_-22px_hsl(var(--ink)/0.8)] transition-transform hover:-translate-y-0.5 hover:bg-coral active:scale-[0.98] active:translate-y-0 md:inline-flex">
                 Sign in
@@ -301,64 +274,38 @@ export function SiteHeader() {
             )}
 
             {/* Mobile menu */}
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open menu" className="h-9 w-9 rounded-full md:hidden">
-                  <Menu className="h-[18px] w-[18px]" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="top" className="border-b border-border/60 bg-cream/95 backdrop-blur-md p-6">
-                <SheetHeader className="text-left">
-                  <SheetTitle className="font-display text-xl font-medium text-ink">Menu</SheetTitle>
-                </SheetHeader>
-                <nav className="mt-4 grid gap-1 text-base font-medium text-ink">
-                  <Link to="/" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Home</Link>
-                  <Link to="/about" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">About</Link>
-                  <Link to="/submit" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Submit</Link>
-                  <Link to="/volunteer" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">HSO Internships</Link>
-                  <Link to="/deadlines" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Deadlines</Link>
-                  <Link to="/collections" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Collections</Link>
-                  <Link to="/contact" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Contact</Link>
-                  <Link to="/donate" onClick={close} className="rounded-xl px-3 py-3 hover:bg-coral/10 hover:text-coral">Donate</Link>
-                  <button
-                    onClick={() => { close(); setShowShelf(true); }}
-                    className="flex items-center justify-between rounded-xl px-3 py-3 text-left hover:bg-coral/10 hover:text-coral"
-                  >
-                    <span className="inline-flex items-center gap-2"><Bookmark className="h-4 w-4" /> My Shelf</span>
-                    {totalSaved > 0 && (
-                      <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-coral px-1.5 text-xs font-bold leading-none text-coral-foreground">
-                        {totalSaved}
-                      </span>
-                    )}
-                  </button>
-                </nav>
-                <div className="mt-4 border-t border-border/60 pt-4">
-                  {session ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3 rounded-xl bg-cream/60 px-3 py-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-coral to-ochre text-sm font-bold text-cream">
-                          {userInitial}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Signed in</p>
-                          <p className="truncate text-sm font-medium text-ink">{userEmail}</p>
-                        </div>
-                      </div>
-                      <Link to="/profile" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-coral/10 hover:text-coral">
-                        <UserIcon className="h-4 w-4" /> Profile
-                      </Link>
-                      <button onClick={onSignOut} className="flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-base font-medium text-coral hover:bg-coral/10">
-                        <LogOut className="h-4 w-4" /> Sign out
-                      </button>
-                    </div>
-                  ) : (
-                    <Button onClick={() => { close(); goAuth(); }} className="w-full rounded-xl bg-ink text-cream hover:bg-ink/90">
-                      Sign in
-                    </Button>
-                  )}
-                </div>
-              </SheetContent>
-            </Sheet>
+            <Button
+              ref={menuButton}
+              variant="ghost"
+              size="icon"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+              onPointerEnter={() => void importHeaderMenus()}
+              onPointerDown={() => void importHeaderMenus()}
+              onFocus={() => void importHeaderMenus()}
+              className="h-9 w-9 rounded-full md:hidden"
+            >
+              <Menu className="h-[18px] w-[18px]" />
+            </Button>
+            {menuMounted && (
+              <Suspense fallback={null}>
+                <MobileMenu
+                  open={menuOpen}
+                  onOpenChange={setMenuOpen}
+                  returnFocusTo={menuButton}
+                  close={close}
+                  openShelf={() => setShowShelf(true)}
+                  totalSaved={totalSaved}
+                  signedIn={!!session}
+                  initial={userInitial}
+                  email={userEmail}
+                  onSignOut={onSignOut}
+                  goAuth={goAuth}
+                />
+              </Suspense>
+            )}
           </div>
         </div>
       </header>

@@ -27,6 +27,9 @@ import { getSupabase } from "@/integrations/supabase/lazy";
  * does not hold up the first paint.
  */
 
+// The footer comes with this module: it only appears once the lower page has loaded.
+export { SiteFooter };
+
 const getDb = async () => (await getSupabase()) as any;
 
 export function findListing(id: string): Opportunity | undefined {
