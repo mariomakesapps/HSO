@@ -6,28 +6,38 @@ const today = "2026-10-28";
 describe("listing SEO templates", () => {
   it("adds the org when the programme name doesn't say it (Treasury)", () => {
     const t = listingTitle(
-      { title: "Headquarters Student Internship Program", org: "U.S. Department of the Treasury", deadline: null, opensAt: null },
-      { reviewedTitle: "Headquarters Student Internship Program 2026-27 | HSO", today },
+      { title: "Student Internship Program", org: "U.S. Department of the Treasury", deadline: null, opensAt: null },
+      { reviewedTitle: "Student Internship Program 2026-27 | HSO", today },
     );
     expect(t).toContain("(U.S. Treasury)");
     expect(t.endsWith(" | HSO")).toBe(true);
   });
 
-  it("puts the next deadline and its year in the title", () => {
+  it("keeps titles to 60 characters, dropping the org and year before the date, never the name", () => {
     const t = listingTitle(
-      { title: "USAFA Summer Seminar", org: "United States Air Force Academy", deadline: "2027-01-15", opensAt: null },
+      { title: "Headquarters Student Internship Program", org: "U.S. Department of the Treasury", deadline: "2027-01-15", opensAt: "2026-11-01" },
+      { today: "2026-12-01" },
+    );
+    expect(t).toBe("Headquarters Student Internship Program 2027 | HSO");
+    const dated = listingTitle(
+      { title: "Student Internship Program", org: "U.S. Department of the Treasury", deadline: "2027-01-15", opensAt: null },
       { today },
     );
-    // The org name is too long to add (over 28 characters), so it is left out.
-    expect(t).toBe("USAFA Summer Seminar 2027: Deadline Jan 15 | HSO");
+    expect(dated).toBe("Student Internship Program 2027: Deadline Jan 15 | HSO");
+    // A name longer than the limit is never cut; it drops the suffix instead.
+    const long = listingTitle(
+      { title: "High School Summer Internship Program at a Very Long Named Research Institute", org: "Institute", deadline: null, opensAt: null },
+      { today },
+    );
+    expect(long).toBe("High School Summer Internship Program at a Very Long Named Research Institute");
   });
 
   it("uses the opening date while applications are not open yet", () => {
     const t = listingTitle(
-      { title: "Susan Thompson Buffett Foundation Scholarship", org: "Susan Thompson Buffett Foundation", deadline: "2027-02-01", opensAt: "2026-11-01" },
+      { title: "Buffett Foundation Scholarship", org: "Susan Thompson Buffett Foundation", deadline: "2027-02-01", opensAt: "2026-11-01" },
       { today },
     );
-    expect(t).toContain("Opens Nov 1");
+    expect(t).toBe("Buffett Foundation Scholarship 2027: Opens Nov 1 | HSO");
     expect(t).not.toContain("(Susan Thompson");
   });
 
@@ -57,7 +67,7 @@ describe("listing SEO templates", () => {
     expect(nameMentionsOrg("Research Science Institute", "MIT / CEE")).toBe(false);
   });
 
-  it("writes a facts-first description in whole sentences under 155 characters without inventing prices", () => {
+  it("writes a description of whole sentences, at most 160 characters, without inventing prices", () => {
     const d = listingDescription(
       {
         blurb: "Free summer research program run by CEE at MIT. Students take a week of STEM classes, then do a five-week research internship.",
@@ -72,14 +82,15 @@ describe("listing SEO templates", () => {
       },
       today,
     );
+    // The first sentence already names the organiser, so no "Run by" line.
     expect(d).toBe(
       "Free summer program for grade 11 in Cambridge, Massachusetts. Apply by Dec 11, 2026. Free summer research program run by CEE at MIT.",
     );
-    expect(d.length).toBeLessThanOrEqual(155);
+    expect(d.length).toBeLessThanOrEqual(160);
     expect(d).not.toMatch(/\$|…/);
   });
 
-  it("never cuts a sentence off: drops the blurb rather than truncating it", () => {
+  it("never cuts a sentence off: drops a blurb sentence that does not fit rather than truncating it", () => {
     const d = listingDescription(
       {
         blurb: "A very long opening sentence that goes on and on about the program, its history, its founders, its many partners and everything else it offers students.",
@@ -94,11 +105,13 @@ describe("listing SEO templates", () => {
       },
       today,
     );
-    expect(d).toBe("Paid internship for grades 10-12 in Greenville, South Carolina. Run by Furman University.");
+    expect(d).toBe(
+      "Paid internship for grades 10-12 in Greenville, South Carolina. Run by Furman University. Who can apply, cost, how to apply and similar programs.",
+    );
     expect(d).not.toMatch(/…$/);
   });
 
-  it("keeps abbreviations like U.S. inside the first sentence", () => {
+  it("keeps abbreviations like U.S. inside a sentence, and fills toward 140-160 characters", () => {
     const d = listingDescription(
       {
         blurb: "Open to U.S. students in grades 9-12 at any school. Winners receive cash prizes.",
@@ -112,6 +125,8 @@ describe("listing SEO templates", () => {
       },
       today,
     );
-    expect(d).toBe("Free-to-enter online competition for grades 9-12. Open to U.S. students in grades 9-12 at any school.");
+    expect(d).toBe(
+      "Free-to-enter online competition for grades 9-12. Open to U.S. students in grades 9-12 at any school. Winners receive cash prizes.",
+    );
   });
 });

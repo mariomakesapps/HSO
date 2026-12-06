@@ -7,7 +7,7 @@ import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
 import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
 import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
-import { listingDescription, listingTitle, todayIso } from "@/lib/listingSeo";
+import { listingDescription, listingTitle, orgShortName, todayIso } from "@/lib/listingSeo";
 import { listingPageFaqs } from "@/lib/listingContent";
 import { meetsListingQualityBar } from "@/lib/listingQuality";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
@@ -125,7 +125,13 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
     }),
     // Listings that share a blurb would share a snippet: lead with their own name.
     // A snippet that would duplicate another listing's leads with its own name.
-    description: listingDescription(opp, today, descriptionCollides(opp.id, today) ? `${opp.title}, ${opp.org}` : undefined),
+    description: listingDescription(
+      opp,
+      today,
+      descriptionCollides(opp.id, today)
+        ? `${opp.title}, ${opp.org}`.length <= 70 ? `${opp.title}, ${opp.org}` : `${opp.title} (${orgShortName(opp.org)})`
+        : undefined,
+    ),
     path: opportunityPath(opp.id),
     noindex: !isOpportunityIndexable(opp),
     jsonLd: [

@@ -11,6 +11,9 @@ import type { Opportunity } from "@/data/opportunities";
  * Only facts in the catalogue are used: no prices, no guessed dates.
  */
 
+/** Longest <title>, " | HSO" included. */
+export const TITLE_LIMIT = 60;
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function todayIso(now: Date = new Date()): string {
@@ -110,16 +113,28 @@ export function listingTitle(
     : titleFacts(opp);
   const head = `${name}${showOrg ? ` (${short})` : ""}`;
   const withYear = year && !head.includes(year) ? `${head} ${year}` : head;
-  // Google shows about 60 characters. Drop the year first, then the date part;
+  // Google shows about 60 characters (TITLE_LIMIT, " | HSO" included). Drop the year first, then the date part;
   // the name and org always stay.
   // A long programme name can't carry the org as well: then the org goes
   // (unless two listings share the name, where the org is what tells them apart).
   const bare = name;
   const bareYear = year && !bare.includes(year) ? `${bare} ${year}` : bare;
-  const candidates = [`${withYear}: ${datePart}`, `${head}: ${datePart}`, withYear, head];
-  if (!options.forceOrg) candidates.push(`${bareYear}: ${datePart}`, `${bare}: ${datePart}`, bareYear, bare);
-  const fits = candidates.find((c) => `${c} | HSO`.length <= 65) ?? (options.forceOrg ? head : bare);
-  return `${fits} | HSO`;
+  // A posted date tells a searcher more than the org or the year, so it is kept
+  // longest; without one, the org says more than the cost-and-grades fallback.
+  // Same-named listings keep their org throughout (forceOrg).
+  const candidates = options.forceOrg
+    ? [`${withYear}: ${datePart}`, `${head}: ${datePart}`, withYear, head]
+    : next
+      ? [`${withYear}: ${datePart}`, `${head}: ${datePart}`, `${bareYear}: ${datePart}`, `${bare}: ${datePart}`, withYear, head, bareYear, bare]
+      : [`${head}: ${datePart}`, head, `${bare}: ${datePart}`, bare];
+  const fits = candidates.find((c) => `${c} | HSO`.length <= TITLE_LIMIT);
+  if (fits) return `${fits} | HSO`;
+  // The programme name never gets cut: a name too long to carry the suffix
+  // drops " | HSO" (filler) and keeps the org only when it tells two apart.
+  // Two listings sharing a name keep the org even past the limit: a duplicate
+  // <title> is worse than a long one.
+  if (options.forceOrg) return head;
+  return bare;
 }
 
 
@@ -142,7 +157,7 @@ function leadPhrase(cost: Opportunity["cost"], category: Opportunity["category"]
   if (category === "Competition") return cost === "Paid" ? `${kind[0].toUpperCase()}${kind.slice(1)} with an entry fee` : `Free-to-enter ${kind}`;
   if (cost === "Free") return `Free ${kind}`;
   if (cost === "Stipend") return `Paid ${kind}`;
-  return `${kind[0].toUpperCase()}${kind.slice(1)} with tuition or a fee`;
+  return `Tuition-based ${kind}`;
 }
 
 function audiencePhrase(grades: number[] | undefined): string {
@@ -154,46 +169,107 @@ function audiencePhrase(grades: number[] | undefined): string {
 function wherePhrase(opp: Pick<Opportunity, "location" | "format">): string {
   if (opp.format === "Online") return "";
   const place = opp.location.replace(/,?\s*USA$/, "").trim();
+  if (/^worldwide$/i.test(place)) return opp.format === "Hybrid" ? "worldwide and online" : "in the U.S. and abroad";
   if (!place || /^(nationwide|multiple)$/i.test(place)) return opp.format === "Hybrid" ? "nationwide and online" : "nationwide";
   return opp.format === "Hybrid" ? `in ${place} or online` : `in ${place}`;
 }
 
-/** The first whole sentence of a blurb (not cut at an abbreviation like "U.S."). */
-function firstSentence(text: string): string | undefined {
+/** The blurb's whole sentences (never cut at an abbreviation like "U.S." or "Dr."). */
+function sentences(text: string): string[] {
   // A period after a single capital ("U.S.", "D.C.") or a title ("Dr.", "St.") is not a sentence end.
-  return text.trim().match(/^.*?(?<!\b[A-Z])(?<!\b(?:St|Dr|Mr|Ms|Mrs|Jr|Inc|Co|vs|etc|No))[.!?](?=\s+[A-Z"(]|\s*$)/)?.[0];
+  const re = /^.*?(?<!\b[A-Z])(?<!\b(?:St|Dr|Mr|Ms|Mrs|Jr|Inc|Co|vs|etc|No))[.!?](?=\s+[A-Z"(]|\s*$)/;
+  const out: string[] = [];
+  let rest = text.trim();
+  while (rest) {
+    const m = rest.match(re);
+    if (!m) break;
+    out.push(m[0].trim());
+    rest = rest.slice(m[0].length).trim();
+  }
+  return out;
 }
 
+/** Shortest and longest search snippet (Google shows about 155-160 characters). */
+export const DESCRIPTION_MIN = 140;
+export const DESCRIPTION_MAX = 160;
+
 /**
- * The search snippet: whole sentences only, never cut off, at most 155 characters.
+ * The search snippet: whole sentences only, never cut off, 140 to 160 characters
+ * where the listing has enough to say.
  *
- * It starts with a plain sentence built from the listing's own fields (what it is,
- * cost, grades, place, next date), then adds the first sentence of the description
- * or the organiser's name when they fit whole. Search engines and AI answers quote
- * this text, so it must be complete and true on its own.
+ * It is assembled from the listing's own fields and words, most useful first:
+ * what it is, cost, grades and place; the next date; who runs it; then whole
+ * sentences of the description in order, each added only if it fits; and last, a
+ * line naming what the page covers. Search engines and AI answers quote this
+ * text, so every sentence must be complete and true on its own.
  */
 export function listingDescription(
   opp: Pick<Opportunity, "blurb" | "cost" | "grades" | "location" | "format" | "deadline" | "opensAt" | "category"> &
-    Partial<Pick<Opportunity, "org">>,
+    Partial<Pick<Opportunity, "org" | "title" | "fields">>,
   today: string,
   /** Text to put first, used when several listings would otherwise share a snippet. */
   lead?: string,
 ): string {
-  const LIMIT = 155;
+  // Led by the programme name when that still leaves a full snippet: searchers
+  // see the name they typed in bold. Otherwise the facts come first.
+  if (!lead && opp.title) {
+    const named = buildDescription(opp, today, opp.title);
+    if (named.length >= DESCRIPTION_MIN) return named;
+  }
+  return buildDescription(opp, today, lead);
+}
+
+function buildDescription(
+  opp: Parameters<typeof listingDescription>[0],
+  today: string,
+  lead: string | undefined,
+): string {
   const next = nextListingDate(opp, today);
   const when = next
-    ? ` ${next.kind === "opens" ? "Applications open" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}.`
+    ? `${next.kind === "opens" ? "Applications open" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}.`
     : "";
   const head = lead ? `${lead}: ` : "";
   const what = leadPhrase(opp.cost, opp.category, opp.format === "Online");
   const place = wherePhrase(opp);
-  const withPlace = `${head}${what} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.${when}`;
-  const noPlace = `${head}${what} ${audiencePhrase(opp.grades)}.${when}`;
-  const facts = withPlace.length <= LIMIT ? withPlace : noPlace.length <= LIMIT ? noPlace : `${what} ${audiencePhrase(opp.grades)}.`;
+  const withPlace = `${head}${what} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.`;
+  const noPlace = `${head}${what} ${audiencePhrase(opp.grades)}.`;
+  const facts = withPlace.length <= DESCRIPTION_MAX ? withPlace : noPlace.length <= DESCRIPTION_MAX ? noPlace : `${what} ${audiencePhrase(opp.grades)}.`;
 
-  const sentence = firstSentence(opp.blurb ?? "");
-  if (sentence && `${facts} ${sentence}`.length <= LIMIT) return `${facts} ${sentence}`;
+  const parts = [facts];
+  const add = (sentence: string | undefined) => {
+    if (!sentence) return;
+    if ([...parts, sentence].join(" ").length <= DESCRIPTION_MAX) parts.push(sentence);
+  };
+  const full = () => parts.join(" ").length >= DESCRIPTION_MIN;
+
+  add(when);
   const org = opp.org?.trim();
-  if (org && !facts.includes(org) && `${facts} Run by ${org}.`.length <= LIMIT) return `${facts} Run by ${org}.`;
-  return facts;
+  const blurbSentences = sentences(opp.blurb ?? "");
+  const orgNamed = !!org && (facts.includes(org) || (!!opp.title && nameMentionsOrg(opp.title, org)));
+  const orgLine = org && !orgNamed ? `Run by ${org}.` : "";
+  // The description's sentences in order, stopping at the first that does not
+  // fit: a later sentence on its own can read out of context. When the first one
+  // fits and names the organiser itself, the "Run by" line is not needed.
+  const first = blurbSentences[0];
+  const firstNamesOrg = !!first && !!org && nameMentionsOrg(first, org);
+  if (orgLine && !(firstNamesOrg && [...parts, first].join(" ").length <= DESCRIPTION_MAX)) add(orgLine);
+  for (const sentence of blurbSentences) {
+    if (full() || [...parts, sentence].join(" ").length > DESCRIPTION_MAX) break;
+    parts.push(sentence);
+  }
+  const subjects = (opp.fields ?? []).slice(0, 3);
+  if (!full() && subjects.length) add(`Subjects: ${subjects.join(", ")}.`);
+  // Last, what the page itself covers (every listing page has these sections).
+  if (!full()) {
+    const covers = next ? "key dates" : "cost";
+    for (const tail of [
+      `Who can apply, ${covers}, how to apply and similar programs.`,
+      `Eligibility, ${covers} and how to apply.`,
+    ]) {
+      const before = parts.length;
+      add(tail);
+      if (parts.length > before) break;
+    }
+  }
+  return parts.join(" ");
 }
