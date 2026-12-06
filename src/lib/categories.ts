@@ -139,3 +139,7 @@ export const CATEGORY_SLUGS = Object.keys(CATEGORY_META) as CategorySlug[];
 export function slugForCategory(c: Category): CategorySlug | undefined {
   return CATEGORY_SLUGS.find((s) => CATEGORY_META[s].category === c);
 }
+/** "Summer programs" from "summer programs for high school students": the breadcrumb name of a category. */
+export function categoryCrumbName(slug: CategorySlug): string {
+  return CATEGORY_META[slug].h1.replace(/ for high school students$/i, "").replace(/^./, (c) => c.toUpperCase());
+}

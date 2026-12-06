@@ -1,5 +1,5 @@
 import { allOpportunities, type Opportunity } from "@/data/opportunities";
-import { CATEGORY_META, CATEGORY_SLUGS, type CategorySlug } from "@/lib/categories";
+import { CATEGORY_META, CATEGORY_SLUGS, categoryCrumbName, type CategorySlug } from "@/lib/categories";
 import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/nyc";
 import { GUIDES, guideYear, type Guide } from "@/lib/guides";
 import { stateHubs, stateListings, type StateHub } from "@/lib/states";
@@ -241,9 +241,7 @@ function programPlace(location: string): Record<string, unknown> {
  * real category page so the crumb passes internal link equity.
  */
 /** The category's name as the visible breadcrumb shows it: "Summer programs". */
-export function categoryCrumbName(slug: CategorySlug): string {
-  return CATEGORY_META[slug].h1.replace(/ for high school students$/i, "").replace(/^./, (c) => c.toUpperCase());
-}
+export { categoryCrumbName };
 
 function categoryNameForCategory(category: Opportunity["category"]): string {
   const slug = CATEGORY_SLUGS.find((s) => CATEGORY_META[s].category === category);

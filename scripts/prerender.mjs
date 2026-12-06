@@ -59,6 +59,7 @@ async function loadRouteData(root) {
         export { opportunityFaqs, listingQualityCounts } from "@/lib/pageMeta";
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
         export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
+        export { listingDataTag } from "@/lib/embeddedListing";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
@@ -907,7 +908,13 @@ export async function prerender({ root, distDir }) {
     pages.push({ meta: data.categoryMeta(slug), body: categoryBody(slug, data), page: "Category" });
   }
   for (const opp of data.allOpportunities) {
-    pages.push({ meta: data.opportunityMeta(opp), body: opportunityBody(opp, data), page: "OpportunityDetail" });
+    // The listing's own record, so the page draws its top panel before the catalogue loads.
+    pages.push({
+      meta: data.opportunityMeta(opp),
+      body: opportunityBody(opp, data),
+      page: "OpportunityDetail",
+      extraHead: data.listingDataTag(opp),
+    });
   }
 
   let written = 0;
