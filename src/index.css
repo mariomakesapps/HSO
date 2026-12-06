@@ -1,5 +1,31 @@
 /* Outfit is loaded non-render-blocking from index.html — no @import here,
    which would chain a second render-blocking request after the CSS bundle. */
+
+/* "Outfit Fallback": a local Arial-metric font (Arial, Helvetica, Liberation
+   Sans, else Roboto) adjusted to Outfit's measured metrics, listed right after
+   Outfit. Until Outfit arrives (display=swap), text set in the fallback takes
+   the same width and line positions, so headings do not re-wrap and push the
+   page down when the font swaps in (that shift counted against CLS). Values
+   from Outfit v15 (latin) against Liberation Sans: average width (English
+   letter frequency) 400: 99.40%, 600 vs bold: 93.56%; ascent 1.0, descent 0.26. */
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"), local("Roboto");
+  font-weight: 100 500;
+  size-adjust: 99.4%;
+  ascent-override: 100.6%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 600 900;
+  size-adjust: 93.56%;
+  ascent-override: 106.88%;
+  descent-override: 27.79%;
+  line-gap-override: 0%;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -294,7 +320,7 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Outfit', 'Aptos Display', 'Segoe UI Variable Display', ui-sans-serif, system-ui;
+    font-family: 'Outfit', 'Outfit Fallback', 'Aptos Display', 'Segoe UI Variable Display', ui-sans-serif, system-ui;
     font-optical-sizing: auto;
     letter-spacing: -0.02em;
   }
@@ -1217,7 +1243,7 @@ All colors MUST be HSL.
   align-items: center;
   justify-content: center;
   gap: clamp(0.12rem, 1.2vw, 0.9rem);
-  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  font-family: Outfit, 'Outfit Fallback', ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(6.5rem, 18vw, 15rem);
   font-weight: 900;
   line-height: 0.86;

@@ -66,8 +66,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ["Outfit", "Aptos Display", "Segoe UI Variable Display", "ui-sans-serif", "system-ui"],
-        sans: ["Outfit", "Aptos", "Segoe UI", "ui-sans-serif", "system-ui"],
+        display: ["Outfit", "Outfit Fallback", "Aptos Display", "Segoe UI Variable Display", "ui-sans-serif", "system-ui"],
+        sans: ["Outfit", "Outfit Fallback", "Aptos", "Segoe UI", "ui-sans-serif", "system-ui"],
       },
       backgroundImage: {
         "gradient-warm": "var(--gradient-warm)",

@@ -1,6 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ExternalLink, Bookmark, BookmarkCheck, ArrowLeft } from "lucide-react";
-import { startTransition, useEffect, useState } from "react";
 import { getDeadlineStatus, STATUS_STYLES } from "@/lib/deadline";
 import { Button } from "@/components/ui/button";
 import { categoryCrumbName, slugForCategory } from "@/lib/categories";
@@ -9,6 +8,7 @@ import { store, useStore } from "@/store/collections";
 import { toast } from "sonner";
 import { authRedirectHref, useAuthSession } from "@/hooks/useAuthSession";
 import { readEmbeddedListing, type HeroListing } from "@/lib/embeddedListing";
+import { deferredModule } from "@/hooks/useDeferredModule";
 
 /*
  * A listing page in two steps, so the catalogue chunk (about 400 KB) does not
@@ -25,75 +25,17 @@ import { readEmbeddedListing, type HeroListing } from "@/lib/embeddedListing";
  * Reached by an in-app link there is no embedded record; the page then waits
  * for the body module, as it used to wait for the whole page chunk.
  */
-type BodyModule = typeof import("./OpportunityDetailBody");
-let bodyModule: BodyModule | undefined;
-let bodyLoading: Promise<BodyModule> | undefined;
-const loadBody = () => (bodyLoading ??= import("./OpportunityDetailBody").then((m) => (bodyModule = m)));
-
-/**
- * Run `fn` once the panel just committed has reached the screen: when the
- * browser reports the next largest-contentful-paint entry (the panel's
- * description or title), or after a short timer where LCP is not reported
- * (Safari) or nothing new is larger. requestAnimationFrame alone fires before
- * the frame is shown, which would start the catalogue download ahead of the
- * paint it should follow.
- */
-function afterNextLargestPaint(fn: () => void): () => void {
-  let done = false;
-  let observer: PerformanceObserver | undefined;
-  const timers: ReturnType<typeof setTimeout>[] = [];
-  const run = () => {
-    if (done) return;
-    done = true;
-    observer?.disconnect();
-    timers.forEach(clearTimeout);
-    fn();
-  };
-  if (typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes?.includes("largest-contentful-paint")) {
-    // A short margin: Chrome can deliver the entry a few milliseconds before
-    // the paint time it reports.
-    observer = new PerformanceObserver(() => timers.push(setTimeout(run, 100)));
-    observer.observe({ type: "largest-contentful-paint" });
-    timers.push(setTimeout(run, 1500));
-  } else {
-    timers.push(setTimeout(run, 100));
-  }
-  return () => {
-    done = true;
-    observer?.disconnect();
-    timers.forEach(clearTimeout);
-  };
-}
+const useBody = deferredModule(() => import("./OpportunityDetailBody"));
 
 const OpportunityDetail = () => {
   const { id = "" } = useParams();
-  const [body, setBody] = useState<BodyModule | undefined>(bodyModule);
-  const embedded = body ? undefined : readEmbeddedListing(id);
-  const hasEmbedded = !!embedded;
+  const embedded = readEmbeddedListing(id);
+  // With the record embedded, the rest loads once the top panel has painted.
+  const body = useBody(!!embedded);
   const opp: HeroListing | undefined = body ? body.findListing(id) : embedded;
 
   // The backdrop takes the colour of this programme's category.
   useAtmosphere(opp ? themeForCategory(opp.category) : "default");
-
-  useEffect(() => {
-    if (body) return;
-    let active = true;
-    // A transition, so React renders the lower page in short slices instead of
-    // one long task that would block input.
-    const start = () => void loadBody().then((m) => active && startTransition(() => setBody(m)));
-    if (!hasEmbedded) {
-      start();
-      return () => {
-        active = false;
-      };
-    }
-    // Let the top panel paint first, then fetch the rest.
-    const cancel = afterNextLargestPaint(start);
-    return () => {
-      active = false;
-      cancel();
-    };
-  }, [body, hasEmbedded]);
 
   if (body && !opp) return <body.ListingNotFound id={id} />;
   // Same reserved height as the route fallback in App.tsx.

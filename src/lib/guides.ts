@@ -14,6 +14,13 @@ import type { Opportunity } from "@/data/opportunities";
  * This file holds data only (no catalogue import), so the site's static link lists
  * can import it cheaply. Members, metadata and JSON-LD live in pageMeta.ts.
  */
+/** The catalogue-derived part of a guide's top section, embedded in its prerendered HTML. */
+export interface GuideTop {
+  path: string;
+  /** Latest change among the guide's programs (YYYY-MM-DD), if known. */
+  updated?: string;
+}
+
 export interface Guide {
   slug: string;
   path: string;

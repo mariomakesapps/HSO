@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Bookmark, BookmarkCheck, Heart, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
-import { OpportunityCard } from "@/components/OpportunityCard";
-import { allOpportunities } from "@/data/opportunities";
 import { getCuratedCollection } from "@/data/curatedCollections";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import {
@@ -15,9 +13,18 @@ import {
   useCuratedLikedStatus,
   useCuratedSavedStatus,
 } from "@/store/collections";
-import { collectionMeta } from "@/lib/pageMeta";
 import { SEO } from "@/components/SEO";
 import { displayedLikes } from "@/lib/curatedBaseline";
+import { deferredModule } from "@/hooks/useDeferredModule";
+import { whenPageSettled } from "@/lib/whenPageSettled";
+
+/*
+ * A curated collection page in two steps, like listing and hub pages (see
+ * useDeferredModule): the header (title, description, tags, save and like)
+ * draws first from curatedCollections.ts; SharedCollectionBody.tsx then loads
+ * with the catalogue for the programs list, metadata tags and footer.
+ */
+const useBody = deferredModule(() => import("./SharedCollectionBody"));
 
 const CuratedCollectionDetail = () => {
   const { id } = useParams<{ id?: string }>();
@@ -29,19 +36,10 @@ const CuratedCollectionDetail = () => {
   const counts = useCuratedCounts();
   const likeCount = collection ? displayedLikes(collection.id, counts[collection.id]?.likes) : 0;
 
-  useEffect(() => { void loadCuratedCounts(); }, []);
-
-  const allOpps = useMemo(
-    () => (collection?.opportunityIds ?? []).map((oid) => allOpportunities.find((o) => o.id === oid)).filter(Boolean),
-    [collection],
-  );
-
-  const [filterCat, setFilterCat] = useState<string>("All");
-  const cats = useMemo(() => Array.from(new Set(allOpps.map((o: any) => o.category))), [allOpps]);
-  const opportunities = useMemo(
-    () => filterCat === "All" ? allOpps : allOpps.filter((o: any) => o.category === filterCat),
-    [allOpps, filterCat],
-  );
+  // Like counts are not needed for the first paint (the button shows the baseline
+  // until they arrive), so fetch them once the page has settled.
+  useEffect(() => whenPageSettled(() => void loadCuratedCounts()), []);
+  const body = useBody(!!collection);
 
   const goBack = () => {
     if (window.history.length > 1 && document.referrer.includes(window.location.host)) navigate(-1);
@@ -91,8 +89,6 @@ const CuratedCollectionDetail = () => {
 
   return (
     <div className="min-h-screen text-foreground">
-      {/* Same metadata as the prerendered page. */}
-      <SEO {...collectionMeta(collection)} />
       <main className="mx-auto w-full max-w-[1180px] px-4 pb-24 pt-8 md:px-6 md:pt-12">
         <button type="button" onClick={goBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-coral">
           <ArrowLeft className="h-4 w-4" /> Collections
@@ -122,38 +118,9 @@ const CuratedCollectionDetail = () => {
           </div>
         </section>
 
-        <section className="mt-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage">In this collection</p>
-              <h2 className="font-display text-3xl font-semibold text-ink">{opportunities.length} of {allOpps.length} opportunities</h2>
-            </div>
-            {cats.length > 1 && (
-              <select
-                value={filterCat}
-                onChange={(e) => setFilterCat(e.target.value)}
-                className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-semibold text-ink"
-                aria-label="Filter by type"
-              >
-                <option value="All">All types</option>
-                {cats.map((c) => <option key={c as string} value={c as string}>{c as string}</option>)}
-              </select>
-            )}
-          </div>
-          {opportunities.length ? (
-            <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {opportunities.map((opportunity: any, index) => (
-                <OpportunityCard key={opportunity.id} opp={opportunity} index={index} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-5 rounded-[1.5rem] border border-dashed border-border bg-card/60 p-8 text-center text-sm text-muted-foreground">
-              No active opportunities are listed in this collection yet.
-            </div>
-          )}
-        </section>
+        {body ? <body.SharedCollectionRest collection={collection} /> : <div aria-hidden="true" className="min-h-screen" />}
       </main>
-      <SiteFooter />
+      {body && <body.SiteFooter />}
     </div>
   );
 };

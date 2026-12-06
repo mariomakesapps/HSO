@@ -60,6 +60,9 @@ async function loadRouteData(root) {
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
         export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
         export { listingDataTag } from "@/lib/embeddedListing";
+        export { hubTopTag, pageDataTag } from "@/lib/embeddedPageData";
+        export { homeTop } from "@/lib/homeTopData";
+        export { categoryTop, subHubTop, stateTop, guideTop } from "@/lib/hubTops";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
@@ -851,7 +854,14 @@ async function loadPreloader(distDir) {
   return (page) => {
     if (!page) return "";
     if (!cache.has(page)) {
-      const files = [...collect(`src/pages/${page}.tsx`)].filter((f) => f.endsWith(".js") && !loadedByTemplate.has(f));
+      // A page's chunk is keyed by its source path, unless Rollup also put modules
+      // it shares with another chunk in it (Index.tsx and IndexBody.tsx share the
+      // hero helpers); then the key is "_<Name>-<hash>.js" and only `name` matches.
+      const key =
+        manifest[`src/pages/${page}.tsx`] !== undefined
+          ? `src/pages/${page}.tsx`
+          : Object.keys(manifest).find((k) => manifest[k].name === page && manifest[k].isDynamicEntry);
+      const files = [...collect(key)].filter((f) => f.endsWith(".js") && !loadedByTemplate.has(f));
       // The big data chunks (the catalogue, per-listing SEO metadata) start early
       // but at low priority, so they do not hold up the main bundle and the first
       // paint; the page's own code keeps normal priority.
@@ -884,19 +894,20 @@ export async function prerender({ root, distDir }) {
       pages.push({ meta, body: aboutBody(meta, data), page: "About" });
     } else if (routePath === "/") {
       const home = data.homeMeta(data.allOpportunities.length);
-      pages.push({ meta: home, body: homeBody(home, data), page: "Index" });
+      // The hero's counts and upcoming deadlines, so it draws before the catalogue loads.
+      pages.push({ meta: home, body: homeBody(home, data), page: "Index", extraHead: data.pageDataTag(data.homeTop()) });
     } else {
       pages.push({ meta, body: staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
   }
   for (const h of data.stateHubs()) {
-    pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub" });
+    pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub", extraHead: data.hubTopTag(data.stateTop(h)) });
   }
   for (const g of data.GUIDES) {
-    pages.push({ meta: data.guideMeta(g), body: guideBody(g, data), page: "Guide" });
+    pages.push({ meta: data.guideMeta(g), body: guideBody(g, data), page: "Guide", extraHead: data.pageDataTag(data.guideTop(g)) });
   }
   for (const hub of data.SUB_HUBS) {
-    pages.push({ meta: data.subHubMeta(hub), body: subHubBody(hub, data), page: "SubHub" });
+    pages.push({ meta: data.subHubMeta(hub), body: subHubBody(hub, data), page: "SubHub", extraHead: data.hubTopTag(data.subHubTop(hub)) });
   }
   for (const c of data.curatedCollections) {
     pages.push({ meta: data.collectionMeta(c), body: collectionBody(c, data), page: "SharedCollection" });
@@ -905,10 +916,11 @@ export async function prerender({ root, distDir }) {
   pages.push({ meta: data.deadlinesMeta(), body: deadlinesBody(data), page: "Deadlines" });
   pages.push({ meta: data.nycMeta(), body: nycBody(data), page: "NycPrograms" });
   for (const slug of data.CATEGORY_SLUGS) {
-    pages.push({ meta: data.categoryMeta(slug), body: categoryBody(slug, data), page: "Category" });
+    pages.push({ meta: data.categoryMeta(slug), body: categoryBody(slug, data), page: "Category", extraHead: data.hubTopTag(data.categoryTop(slug)) });
   }
   for (const opp of data.allOpportunities) {
-    // The listing's own record, so the page draws its top panel before the catalogue loads.
+    // The listing's own record, so the page draws its top panel before the catalogue
+    // loads; hub pages (above) embed their at-a-glance text the same way.
     pages.push({
       meta: data.opportunityMeta(opp),
       body: opportunityBody(opp, data),
