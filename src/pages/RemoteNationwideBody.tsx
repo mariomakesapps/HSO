@@ -50,7 +50,7 @@ export function RemoteNationwideRest() {
             aria-pressed={category === c}
             className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
               category === c
-                ? "border-coral bg-coral text-coral-foreground"
+                ? "border-coral-strong bg-coral-strong text-coral-foreground"
                 : "border-border bg-background hover:border-coral hover:text-coral"
             }`}
           >

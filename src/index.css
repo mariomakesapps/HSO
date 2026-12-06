@@ -235,6 +235,9 @@ All colors MUST be HSL.
     --accent-foreground: 0 0% 100%;
 
     --coral: 12 76% 57%;
+    /* The same coral, deep enough for white text at normal sizes (4.8:1; the
+       brand coral is 3.5:1, which passes only for large text). */
+    --coral-strong: 12 76% 46%;
     --coral-foreground: 0 0% 100%;
     --sage: 150 48% 24%;
     --sage-foreground: 0 0% 100%;

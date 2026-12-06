@@ -356,7 +356,7 @@ export const HomeRest = () => {
                       className={cn(
                         "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-bold transition-[transform,border-color,background-color,color] hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0",
                         active
-                          ? "border-coral bg-coral text-coral-foreground shadow-[0_14px_26px_-20px_hsl(var(--coral)/0.8)]"
+                          ? "border-coral-strong bg-coral-strong text-coral-foreground shadow-[0_14px_26px_-20px_hsl(var(--coral)/0.8)]"
                           : "border-white/70 bg-card/64 text-foreground backdrop-blur-md hover:border-coral/35",
                       )}
                     >
