@@ -11,6 +11,7 @@ import { NOV26_ADDED_IDS, NOV26_FIXES } from "@/data/hsoUpdateNov26.generated";
 import { NOV29_FIXES } from "@/data/hsoUpdateNov29.generated";
 import { DEC04_FIXES } from "@/data/hsoUpdateDec04.generated";
 import { DEC05_FIXES } from "@/data/hsoUpdateDec05.generated";
+import { DEC06_FIXES } from "@/data/hsoUpdateDec06.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
 import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
 import { hsoAdditionsSep2026, hsoDeadlineReviewSep2026 } from "@/data/hsoUpdateSep2026";
@@ -42,6 +43,7 @@ const UPDATES: [string, Iterable<string>][] = [
   ["2026-11-29", Object.keys(NOV29_FIXES)],
   ["2026-12-04", Object.keys(DEC04_FIXES)],
   ["2026-12-05", Object.keys(DEC05_FIXES)],
+  ["2026-12-06", Object.keys(DEC06_FIXES)],
 ];
 
 /** Listing id -> date of the latest dated update that touched it. */

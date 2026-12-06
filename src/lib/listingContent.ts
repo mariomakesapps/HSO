@@ -294,7 +294,9 @@ export function listingPageFaqs(o: Fields, today: string): CategoryFAQ[] {
           ? `How much is the ${name} award?`
           : o.category === "Competition"
             ? `Does it cost anything to enter ${name}?`
-            : `Is ${name} free?`,
+            : o.cost === "Stipend"
+              ? `Does ${name} cost anything or pay participants?`
+              : `Is ${name} free?`,
       a: cost,
     });
   } else if (o.category === "Competition") {
