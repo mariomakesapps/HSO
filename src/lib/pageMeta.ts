@@ -23,6 +23,13 @@ function clampDescription(raw: string, limit = 158): string {
   return raw.length > limit ? `${raw.slice(0, limit - 3)}…` : raw;
 }
 
+/**
+ * Listings named in a page's ItemList structured data: only indexable ones. A
+ * list item tells Google the listing matters on this page; a noindexed listing
+ * should not get that signal (the visible lists still show every listing).
+ */
+const listed = (list: Opportunity[]) => list.filter((o) => isOpportunityIndexable(o));
+
 /** Google shows about 60 characters of a title; longer ones are cut off mid-phrase. */
 export const TITLE_LIMIT = 60;
 export const DESCRIPTION_RANGE = [140, 160] as const;
@@ -352,7 +359,7 @@ function categoryMetaBase(slug: CategorySlug): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: list.length,
-          itemListElement: list.slice(0, 20).map((o, i) => ({
+          itemListElement: listed(list).slice(0, 20).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             url: `${SITE_URL}${opportunityPath(o.id)}`,
@@ -405,7 +412,7 @@ function deadlinesMetaBase(): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: closing.length,
-          itemListElement: closing.slice(0, 25).map((o, i) => ({
+          itemListElement: listed(closing).slice(0, 25).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             url: `${SITE_URL}${opportunityPath(o.id)}`,
@@ -455,7 +462,7 @@ function remoteMetaBase(): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: list.length,
-          itemListElement: list.slice(0, 20).map((o, i) => ({
+          itemListElement: listed(list).slice(0, 20).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             url: `${SITE_URL}${opportunityPath(o.id)}`,
@@ -508,7 +515,7 @@ function nycMetaBase(): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: featured.length,
-          itemListElement: featured.slice(0, 20).map((o, i) => ({
+          itemListElement: listed(featured).slice(0, 20).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             url: `${SITE_URL}${opportunityPath(o.id)}`,
@@ -620,8 +627,8 @@ export function collectionMeta(c: CuratedCollection): PageMeta {
         name: c.title,
         description: c.description,
         url,
-        numberOfItems: members.length,
-        itemListElement: members.map((o, i) => ({
+        numberOfItems: listed(members).length,
+        itemListElement: listed(members).map((o, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: o.title,
@@ -679,7 +686,7 @@ export function subHubMeta(hub: SubHub): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: members.length,
-          itemListElement: members.slice(0, 50).map((o, i) => ({
+          itemListElement: listed(members).slice(0, 50).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: o.title,
@@ -869,7 +876,7 @@ export function stateMeta(h: StateHub): PageMeta {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: members.length,
-          itemListElement: members.slice(0, 20).map((o, i) => ({
+          itemListElement: listed(members).slice(0, 20).map((o, i) => ({
             "@type": "ListItem",
             position: i + 1,
             url: `${SITE_URL}${opportunityPath(o.id)}`,
