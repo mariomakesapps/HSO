@@ -237,7 +237,37 @@ export function listingDescription(
 }
 
 /** The opening sentence of a snippet: what it is, cost, grades and place. */
+/**
+ * The facts sentence when the programme name already ends with its kind ("Kansas
+ * Mock Trial Competition", "Build Dakota Scholarship"): the name carries the
+ * noun and the facts follow it, instead of "...Competition: Competition with an
+ * entry fee...". Undefined when the name does not end with the kind.
+ */
+function namedFactsSentence(opp: Parameters<typeof listingDescription>[0], lead: string): string | undefined {
+  const kindNoun = (KIND[opp.category] ?? "program").split(" ").pop()!;
+  const last = lead.trim().split(/\s+/).pop()!.toLowerCase().replace(/s$/, "");
+  if (last !== kindNoun) return undefined;
+  const online = opp.format === "Online" && opp.category !== "Scholarship";
+  const has = (w: string) => new RegExp(`\\b${w}\\b`, "i").test(lead);
+  let middle = "";
+  if (opp.category === "Competition" && opp.cost === "Paid") {
+    middle = ` with an entry fee${online ? ", held online," : ""}`;
+  } else if (opp.category !== "Scholarship") {
+    const cost = opp.category === "Competition"
+      ? "free to enter"
+      : opp.cost === "Free" ? "free" : opp.cost === "Stipend" ? (has("paid") ? "" : "paid") : "tuition-based";
+    const words = [cost, online && !has("online") ? "online" : ""].filter(Boolean);
+    middle = words.length ? `, ${words.join(" and ")},` : "";
+  }
+  const place = wherePhrase(opp);
+  const withPlace = `${lead}${middle} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.`;
+  const noPlace = `${lead}${middle} ${audiencePhrase(opp.grades)}.`;
+  return withPlace.length <= DESCRIPTION_MAX ? withPlace : noPlace.length <= DESCRIPTION_MAX ? noPlace : undefined;
+}
+
 function factsSentence(opp: Parameters<typeof listingDescription>[0], lead?: string): string {
+  const named = lead ? namedFactsSentence(opp, lead) : undefined;
+  if (named) return named;
   const head = lead ? `${lead}: ` : "";
   const what = leadPhrase(opp.cost, opp.category, opp.format === "Online");
   const place = wherePhrase(opp);
