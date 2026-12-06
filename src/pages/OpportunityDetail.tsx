@@ -10,10 +10,11 @@ import { Button } from "@/components/ui/button";
 import { slugForCategory, CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
 import { removedRedirectFor } from "@/data/removedOpportunities";
 import { detailFor } from "@/data/opportunityDetails";
-import { relatedOpportunities } from "@/lib/related";
-import { categoryCrumbName, guidesFor, opportunityMeta } from "@/lib/pageMeta";
-import { keyFacts, monthYear } from "@/lib/listingFacts";
+import { listingHubLinks, similarListings } from "@/lib/related";
+import { categoryCrumbName, opportunityFaqs, opportunityMeta } from "@/lib/pageMeta";
+import { howToApply, keyDates, listingGlance, whoCanApply } from "@/lib/listingContent";
 import { todayIso } from "@/lib/listingSeo";
+import { longDate } from "@/lib/listingFacts";
 import { listingLastModified } from "@/data/listingDates";
 import { useAtmosphere, themeForCategory } from "@/lib/atmosphere";
 import { store, useStore } from "@/store/collections";
@@ -98,10 +99,17 @@ const OpportunityDetail = () => {
   }
 
   const detail = opp ? detailFor(opp.id) : undefined;
-  const related = relatedOpportunities(opp, 6);
-  const featuredIn = guidesFor(opp);
   const today = todayIso();
   const checked = listingLastModified(opp.id);
+  // Every section below is built from this listing's own fields (listingContent.ts);
+  // the prerendered HTML renders the same functions.
+  const glance = listingGlance(opp, today, checked);
+  const who = whoCanApply(opp);
+  const dates = keyDates(opp, today);
+  const steps = howToApply(opp, today);
+  const faqs = opportunityFaqs(opp);
+  const similar = similarListings(opp, 8);
+  const hubLinks = listingHubLinks(opp);
   const crumbSlug = slugForCategory(opp.category);
 
   const toggleInterval = async (n: number) => {
@@ -203,19 +211,27 @@ const OpportunityDetail = () => {
           </div>
         </section>
 
-        {/* Key facts in plain text near the top: what searchers ask first. */}
+        {/* At a glance: every fact the catalogue holds for this listing. */}
         <section className="hso-glass-panel mt-6 rounded-2xl p-5 sm:p-6">
-          <h2 className="font-display text-2xl font-semibold text-ink">Key facts</h2>
-          <dl className="mt-4 grid gap-5 sm:grid-cols-3">
-            {keyFacts(opp, today).map((f) => (
+          <h2 className="font-display text-2xl font-semibold text-ink">At a glance</h2>
+          <dl className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {glance.map((f) => (
               <div key={f.label} className="min-w-0">
                 <dt className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{f.label}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-ink">{f.value}</dd>
+                <dd className="mt-1.5 break-words text-sm leading-relaxed text-ink">
+                  {f.href ? (
+                    <a href={f.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-coral">
+                      {f.value}
+                    </a>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
           <p className="mt-5 text-xs text-muted-foreground">
-            {checked ? `Info checked ${monthYear(checked)}. ` : ""}Always confirm details on{" "}
+            Always confirm details on{" "}
             <a href={opp.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
               the official page
             </a>
@@ -240,78 +256,85 @@ const OpportunityDetail = () => {
           </div>
         </section>
 
-        {detail && (
-          <section className="mt-12 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold text-ink">About this program</h2>
-            {detail.body.map((p, i) => (
-              <p key={i} className="mt-3 text-sm leading-relaxed text-muted-foreground">{p}</p>
-            ))}
-
-            {detail.eligibility && (
-              <>
-                <h2 className="mt-8 font-display text-2xl font-semibold text-ink">Who it is for</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail.eligibility}</p>
-              </>
-            )}
-
-            {detail.cost && (
-              <>
-                <h2 className="mt-8 font-display text-2xl font-semibold text-ink">Cost</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail.cost}</p>
-              </>
-            )}
-
-            {detail.howToApply?.length ? (
-              <>
-                <h2 className="mt-8 font-display text-2xl font-semibold text-ink">How to apply</h2>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                  {detail.howToApply.map((x, i) => <li key={i}>{x}</li>)}
-                </ul>
-              </>
-            ) : null}
-
-            {detail.faqs?.length ? (
-              <>
-                <h2 className="mt-8 font-display text-2xl font-semibold text-ink">
-                  Frequently asked questions
-                </h2>
-                {detail.faqs.map((f, i) => (
-                  <div key={i} className="mt-5">
-                    <h3 className="font-semibold text-ink">{f.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-                  </div>
-                ))}
-              </>
-            ) : null}
-
-            <p className="mt-8 text-xs text-muted-foreground">
-              Details checked on {detail.source.checked} against{" "}
-              <a href={detail.source.url} className="underline underline-offset-4 hover:text-ink" rel="noopener noreferrer" target="_blank">
-                the program&rsquo;s own page
-              </a>
-              .
-            </p>
-          </section>
-        )}
-
-        {featuredIn.length > 0 && (
-          <section className="mt-12 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold text-ink">Featured in</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {featuredIn.map((g) => (
-                <Link key={g.slug} to={g.path} className="rounded-full border border-border bg-background px-4 py-2 text-sm hover:border-coral hover:text-coral">
-                  {g.label}
-                </Link>
+        <section className="mt-12 max-w-3xl">
+          {detail && (
+            <>
+              <h2 className="font-display text-2xl font-semibold text-ink">About this program</h2>
+              {detail.body.map((p, i) => (
+                <p key={i} className="mt-3 text-sm leading-relaxed text-muted-foreground">{p}</p>
               ))}
+            </>
+          )}
+
+          <h2 className={`${detail ? "mt-8" : ""} font-display text-2xl font-semibold text-ink`}>Who can apply</h2>
+          {who.map((p, i) => (
+            <p key={i} className="mt-3 text-sm leading-relaxed text-muted-foreground">{p}</p>
+          ))}
+
+          {dates.length > 0 && (
+            <>
+              <h2 className="mt-8 font-display text-2xl font-semibold text-ink">Key dates</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{dates.join(" ")}</p>
+            </>
+          )}
+
+          <h2 className="mt-8 font-display text-2xl font-semibold text-ink">How to apply</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+            {steps.map((x, i) => <li key={i}>{x}</li>)}
+          </ol>
+          <a
+            href={opp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-coral"
+          >
+            Go to the official {opp.title} page <ExternalLink className="h-4 w-4" />
+          </a>
+
+          {faqs.length > 0 && (
+            <>
+              <h2 className="mt-8 font-display text-2xl font-semibold text-ink">Frequently asked questions</h2>
+              {faqs.map((f, i) => (
+                <div key={i} className="mt-5">
+                  <h3 className="font-semibold text-ink">{f.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                </div>
+              ))}
+            </>
+          )}
+
+          <p className="mt-8 text-xs text-muted-foreground">
+            {checked ? `Last checked ${longDate(checked)}. ` : ""}
+            {detail ? (
+              <>
+                Program details checked on {detail.source.checked} against{" "}
+                <a href={detail.source.url} className="underline underline-offset-4 hover:text-ink" rel="noopener noreferrer" target="_blank">
+                  the program&rsquo;s own page
+                </a>
+                .
+              </>
+            ) : null}
+          </p>
+        </section>
+
+        {similar.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-display text-2xl font-semibold text-ink">Similar programs</h2>
+            <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {similar.map((o, i) => <OpportunityCard key={o.id} opp={o} index={i} />)}
             </div>
           </section>
         )}
 
-        {related.length > 0 && (
-          <section className="mt-12">
-            <h2 className="font-display text-2xl font-semibold text-ink">Related opportunities</h2>
-            <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {related.map((o, i) => <OpportunityCard key={o.id} opp={o} index={i} />)}
+        {hubLinks.length > 0 && (
+          <section className="mt-12 max-w-3xl">
+            <h2 className="font-display text-2xl font-semibold text-ink">More like this</h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {hubLinks.map((l) => (
+                <Link key={l.href} to={l.href} className="rounded-full border border-border bg-background px-4 py-2 text-sm hover:border-coral hover:text-coral">
+                  {l.label}
+                </Link>
+              ))}
             </div>
           </section>
         )}

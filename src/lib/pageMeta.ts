@@ -3,12 +3,12 @@ import { CATEGORY_META, CATEGORY_SLUGS, type CategorySlug } from "@/lib/categori
 import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/nyc";
 import { GUIDES, guideYear, type Guide } from "@/lib/guides";
 import { stateHubs, stateListings, type StateHub } from "@/lib/states";
-import { detailFor } from "@/data/opportunityDetails";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
 import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
 import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
 import { listingDescription, listingTitle, todayIso } from "@/lib/listingSeo";
+import { listingPageFaqs } from "@/lib/listingContent";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
 import { curatedCollections, type CuratedCollection } from "@/data/curatedCollections";
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
@@ -92,7 +92,6 @@ function descriptionCollides(id: string, today: string): boolean {
 export function opportunityMeta(opp: Opportunity): PageMeta {
   const reviewed = OCT17_LISTING_SEO[opp.id] ?? OCT2026_LISTING_SEO[opp.id];
   const url = `${SITE_URL}${opportunityPath(opp.id)}`;
-  const detail = detailFor(opp.id);
   const today = todayIso();
   const lastChecked = listingLastModified(opp.id);
   const faqs = opportunityFaqs(opp);
@@ -129,8 +128,13 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
           educationalRole: "student",
           audienceType: `High school students, grades ${[...opp.grades].sort((a, b) => a - b).join(", ")}`,
         },
-        ...(opp.format !== "Online" && opp.location ? { location: { "@type": "Place", name: opp.location } } : {}),
+        ...(opp.format !== "Online" && opp.location ? { location: programPlace(opp.location) } : {}),
         isAccessibleForFree: opp.cost !== "Paid",
+        // A price only where the catalogue knows it: free and stipend listings cost
+        // nothing to take part in. Paid listings carry no amount, so no Offer.
+        ...(opp.cost !== "Paid" && opp.url?.startsWith("http")
+          ? { offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: opp.url, category: opp.cost === "Stipend" ? "Free, pays a stipend" : "Free" } }
+          : {}),
         inLanguage: "en-US",
         ...(opp.opensAt ? { applicationStartDate: opp.opensAt } : {}),
         ...(opp.deadline ? { applicationDeadline: opp.deadline } : {}),
@@ -151,9 +155,7 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
           { "@type": "ListItem", position: 3, name: opp.title, item: url },
         ],
       },
-      // FAQ schema only for questions that are on the page, and only for listings
-      // with their own verified FAQ: the generic questions answered from a listing's
-      // fields were the same on every page, so they are no longer shown or marked up.
+      // FAQ schema for exactly the questions the page shows (listingPageFaqs).
       ...(faqs.length
         ? [
             {
@@ -172,13 +174,24 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
 }
 
 /**
- * The FAQ a listing page shows: its verified long-form FAQ where it has one, and
- * none otherwise. The generic questions built from a listing's own fields repeated
- * the key facts word for word on every page, which search engines read as
- * boilerplate; the key facts box already answers them.
+ * The FAQ a listing page shows: its verified long-form FAQ first, then questions
+ * answered from its own fields, 3 to 5 in all (listingContent.ts). Each answer
+ * names the program and carries its own dates, cost, grades and place.
  */
 export function opportunityFaqs(opp: Opportunity) {
-  return detailFor(opp.id)?.faqs ?? [];
+  return listingPageFaqs(opp, todayIso());
+}
+
+/** A listing's location as a schema.org Place, with a postal address when it names a city and state. */
+function programPlace(location: string): Record<string, unknown> {
+  const parts = location.split(",").map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 3 && parts[2] === "USA")
+    return {
+      "@type": "Place",
+      name: location,
+      address: { "@type": "PostalAddress", addressLocality: parts[0], addressRegion: parts[1], addressCountry: "US" },
+    };
+  return { "@type": "Place", name: location };
 }
 
 /**

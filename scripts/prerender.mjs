@@ -54,11 +54,13 @@ async function loadRouteData(root) {
         export { nycMeta } from "@/lib/pageMeta";
         export { NYC_META, nycFeatured } from "@/lib/nyc";
         export { detailFor } from "@/data/opportunityDetails";
-        export { relatedOpportunities } from "@/lib/related";
+        export { similarListings, listingHubLinks } from "@/lib/related";
+        export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
+        export { opportunityFaqs } from "@/lib/pageMeta";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
-        export { keyFacts, monthYear } from "@/lib/listingFacts";
+        export { monthYear } from "@/lib/listingFacts";
         export { todayIso } from "@/lib/listingSeo";
         export { listingLastModified } from "@/data/listingDates";
         export { curatedSections, curatedCollections } from "@/data/curatedCollections";
@@ -198,73 +200,75 @@ function linkList(items) {
 }
 
 function opportunityBody(opp, data) {
-  const grades = opp.grades?.length
-    ? `Grades ${opp.grades[0]}–${opp.grades[opp.grades.length - 1]}`
-    : "Grades 9–12";
-  const deadline = opp.deadline ? `Deadline: ${opp.deadline}.` : "Deadline: rolling or not yet announced.";
+  const today = data.todayIso();
+  const checked = data.listingLastModified(opp.id);
   const slug = data.CATEGORY_SLUGS.find(
     (s) => data.CATEGORY_META[s].category === opp.category,
   );
+  const p = (t) => `<p>${escapeHtml(t)}</p>`;
 
-  // Same ranking as the listing page: same category, shared subjects, same state.
-  const related = data
-    .relatedOpportunities(opp, 8)
-    .map((o) => ({ href: `/opportunities/${o.id}`, label: o.title }));
+  // The same sections, in the same order and words, as the listing page
+  // (src/pages/OpportunityDetail.tsx), all built by src/lib/listingContent.ts and
+  // src/lib/related.ts from this listing's own fields.
+  const glance = data
+    .listingGlance(opp, today, checked)
+    .map(
+      (f) =>
+        `<dt>${escapeHtml(f.label)}</dt><dd>${
+          f.href ? `<a href="${escapeHtml(f.href)}">${escapeHtml(f.value)}</a>` : escapeHtml(f.value)
+        }</dd>`,
+    )
+    .join("");
+  const dates = data.keyDates(opp, today);
+  const faqs = data.opportunityFaqs(opp);
+  const similar = data.similarListings(opp, 8);
+  const hubs = data.listingHubLinks(opp);
 
-  // Long-form copy, where we have it. Only a handful of listings carry this today;
-  // it is what turns a ~150-word page into one that can hold a position-1 ranking.
+  // Long-form copy, where we have it (verified against the program's own page).
+  // Its cost, eligibility, application steps and FAQ are folded into the sections below.
   const d = data.detailFor(opp.id);
-  const detail = !d
+  const about = !d
     ? ""
     : `
         <h2>About this program</h2>
-        ${d.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ")}
-        ${d.eligibility ? `<h2>Who it is for</h2><p>${escapeHtml(d.eligibility)}</p>` : ""}
-        ${d.cost ? `<h2>Cost</h2><p>${escapeHtml(d.cost)}</p>` : ""}
-        ${
-          d.howToApply?.length
-            ? `<h2>How to apply</h2><ul>${d.howToApply
-                .map((x) => `<li>${escapeHtml(x)}</li>`)
-                .join("")}</ul>`
-            : ""
-        }
-        ${
-          d.faqs?.length
-            ? `<h2>Frequently asked questions</h2>${d.faqs
-                .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
-                .join("")}`
-            : ""
-        }
-        <p>Details checked on ${escapeHtml(d.source.checked)} against <a href="${escapeHtml(d.source.url)}">the program's own page</a>.</p>`;
+        ${d.body.map(p).join("\n        ")}`;
 
   const crumbs = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / ${
     slug ? `<a href="/categories/${slug}">${escapeHtml(data.categoryCrumbName(slug))}</a> / ` : ""
   }${escapeHtml(opp.title)}</nav>`;
 
   return shell(`        ${crumbs}
+        <main>
+        <p>${escapeHtml(opp.org)}</p>
         <h1>${escapeHtml(opp.title)}</h1>
-        <p>${escapeHtml(opp.blurb)}</p>
-        <p>Offered by ${escapeHtml(opp.org)}. ${escapeHtml(opp.category)} for high school students in ${escapeHtml(opp.location)}. Format: ${escapeHtml(opp.format)}. Cost: ${escapeHtml(opp.cost)}. ${escapeHtml(grades)}. ${escapeHtml(deadline)}</p>
-        <p>Fields: ${escapeHtml((opp.fields ?? []).join(", "))}</p>
-        <h2>Key facts</h2>
-        <dl>${data
-          .keyFacts(opp, data.todayIso())
-          .map((f) => `<dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)}</dd>`)
-          .join("")}</dl>
-        ${(() => {
-          const checked = data.listingLastModified(opp.id);
-          return checked ? `<p>Info checked ${escapeHtml(data.monthYear(checked))}.</p>` : "";
-        })()}${detail}
-        <p><a href="${escapeHtml(opp.url)}">Official program page</a></p>
-        ${(() => {
-          const featured = data.guidesFor(opp);
-          return featured.length
-            ? `<p>Featured in: ${featured.map((g) => `<a href="${g.path}">${escapeHtml(g.label)}</a>`).join(", ")}</p>`
-            : "";
-        })()}
-        ${slug ? `<p><a href="/categories/${slug}">More ${escapeHtml(data.CATEGORY_META[slug].h1.toLowerCase())}</a></p>` : ""}
-        <h2>Related opportunities</h2>
-        ${linkList(related)}`);
+        ${p(opp.blurb)}
+        <p>Subjects: ${escapeHtml((opp.fields ?? []).join(", "))}</p>
+        <p><a href="${escapeHtml(opp.url)}">Visit the official program page</a></p>
+        <h2>At a glance</h2>
+        <dl>${glance}</dl>${about}
+        <h2>Who can apply</h2>
+        ${data.whoCanApply(opp).map(p).join("\n        ")}
+        ${dates.length ? `<h2>Key dates</h2>\n        ${p(dates.join(" "))}` : ""}
+        <h2>How to apply</h2>
+        <ol>${data.howToApply(opp, today).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ol>
+        <p><a href="${escapeHtml(opp.url)}">Go to the official ${escapeHtml(opp.title)} page</a></p>
+        ${
+          faqs.length
+            ? `<h2>Frequently asked questions</h2>
+        ${faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>${p(f.a)}`).join("\n        ")}`
+            : ""
+        }
+        <p>${checked ? `Last checked ${escapeHtml(data.longDate(checked))}. ` : ""}${
+          d ? `Program details checked on ${escapeHtml(d.source.checked)} against <a href="${escapeHtml(d.source.url)}">the program's own page</a>.` : ""
+        }</p>
+        ${
+          similar.length
+            ? `<h2>Similar programs</h2>
+        ${linkList(similar.map((o) => ({ href: `/opportunities/${o.id}`, label: `${o.title} (${o.org}, ${o.location.replace(/,?\s*USA$/, "") || "Nationwide"})` })))}`
+            : ""
+        }
+        ${hubs.length ? `<h2>More like this</h2>\n        ${linkList(hubs)}` : ""}
+        </main>`);
 }
 
 function categoryBody(slug, data) {
