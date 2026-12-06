@@ -13,10 +13,6 @@
     {
       "source": "/unsubscribe",
       "destination": "/index.html"
-    },
-    {
-      "source": "/collections/:id",
-      "destination": "/index.html"
     }
   ],
   "redirects": [

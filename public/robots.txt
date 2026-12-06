@@ -3,11 +3,11 @@
 # A Markdown guide for AI assistants: https://highschoolopportunity.org/llms.txt
 # The full catalogue in one file:       https://highschoolopportunity.org/llms-full.txt
 
+# /auth, /profile and /unsubscribe are not disallowed on purpose: they carry
+# noindex, and a crawler has to fetch a page to see that. A disallowed URL that
+# is linked can still be indexed, as "Indexed, though blocked by robots.txt".
 User-agent: *
 Allow: /
-Disallow: /auth
-Disallow: /profile
-Disallow: /unsubscribe
 
 # Search engines
 User-agent: Googlebot
@@ -16,9 +16,6 @@ User-agent: DuckDuckBot
 User-agent: Applebot
 User-agent: YandexBot
 Allow: /
-Disallow: /auth
-Disallow: /profile
-Disallow: /unsubscribe
 
 # AI search and assistants (answering questions and citing pages)
 User-agent: OAI-SearchBot
@@ -36,9 +33,6 @@ User-agent: meta-externalagent
 User-agent: MistralAI-User
 User-agent: CCBot
 Allow: /
-Disallow: /auth
-Disallow: /profile
-Disallow: /unsubscribe
 
 # Link previews
 User-agent: Twitterbot

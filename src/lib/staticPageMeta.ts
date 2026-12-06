@@ -78,7 +78,7 @@ const ORGANIZATION: Record<string, unknown> = {
  */
 export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/": {
-    title: "High School Opportunity (HSO) - Internships, Programs & Scholarships",
+    title: "High School Opportunity: Internships, Programs, Scholarships",
     description:
       "Find internships, summer programs, scholarships, research programs and competitions for U.S. high school students. Free, deadlines checked.",
     path: "/",
@@ -119,19 +119,19 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/contact": {
     title: "Contact HSO | High School Opportunity",
     description:
-      "Report an outdated deadline, broken link, or missing opportunity, or get in touch with the HSO team.",
+      "Report an outdated deadline, broken link or wrong detail on an HSO listing, suggest a program we are missing, or reach the student team behind HSO.",
     path: "/contact",
   },
   "/privacy": {
-    title: "Privacy Policy | HSO",
+    title: "Privacy Policy | High School Opportunity (HSO)",
     description:
-      "How HSO handles accounts, saved favorites, collections, and sign-in data for high school students.",
+      "How HSO handles your data: browse without an account, saved programs and collections sync through Supabase, and HSO does not sell data or run ad trackers.",
     path: "/privacy",
   },
   "/terms": {
-    title: "Terms of Use | HSO",
+    title: "Terms of Use | High School Opportunity (HSO)",
     description:
-      "Terms of use for HSO. Always confirm program details on the official opportunity websites we link to.",
+      "HSO's terms: we link to programs run by universities, nonprofits and companies, do not guarantee outcomes, and ask you to confirm details on official pages.",
     path: "/terms",
   },
   "/submit": {
@@ -179,7 +179,7 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/collections": {
     title: "Curated Collections of High School Opportunities | HSO",
     description:
-      "Curated HSO collections of U.S. high school opportunities grouped by career path, field, and application season.",
+      "Curated lists of high school internships, summer programs, research, competitions and scholarships, grouped by goal: medicine, computer science, law and more.",
     path: "/collections",
   },
   // Account-only surfaces: useful to users, worthless to search, and they

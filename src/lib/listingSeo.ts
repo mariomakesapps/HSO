@@ -100,6 +100,22 @@ export function listingTitle(
   options: { reviewedTitle?: string; today: string; forceOrg?: boolean },
 ): string {
   const name = programName(opp, options.reviewedTitle);
+  const title = titleFor(opp, options, name);
+  // A bare acronym ("AIME: Grades 9-12 | HSO") does not say what the program is:
+  // a title that short also names its kind, from the listing's own category.
+  const kind = opp.category ? KIND[opp.category] : undefined;
+  if (title.length < 30 && kind && !name.toLowerCase().includes(kind.split(" ").pop()!)) {
+    const named = `${name} ${kind.replace(/\b\w/g, (c) => c.toUpperCase())}`;
+    return titleFor(opp, options, named);
+  }
+  return title;
+}
+
+function titleFor(
+  opp: Parameters<typeof listingTitle>[0],
+  options: Parameters<typeof listingTitle>[1],
+  name: string,
+): string {
   const short = orgShortName(opp.org);
   const showOrg =
     !name.includes(" - ") &&
@@ -215,13 +231,9 @@ export function listingDescription(
   /** Text to put first, used when several listings would otherwise share a snippet. */
   lead?: string,
 ): string {
-  // Led by the programme name when that still leaves a full snippet: searchers
-  // see the name they typed in bold. Otherwise the facts come first.
-  if (!lead && opp.title) {
-    const named = buildDescription(opp, today, opp.title);
-    if (named.length >= DESCRIPTION_MIN) return named;
-  }
-  return buildDescription(opp, today, lead);
+  // Led by the programme name where that still makes a full snippet: searchers see
+  // the name they typed in bold. buildDescription weighs both openings.
+  return buildDescription(opp, today, lead ? [lead] : opp.title ? [opp.title, undefined] : [undefined]);
 }
 
 /** The opening sentence of a snippet: what it is, cost, grades and place. */
@@ -243,52 +255,78 @@ export function descriptionKey(opp: Parameters<typeof listingDescription>[0]): s
   return factsSentence(opp);
 }
 
+/**
+ * The best snippet that can be made from this listing's own fields.
+ *
+ * A snippet is the facts sentence (optionally led by the programme name), the
+ * next date, then optional parts in a fixed order: who runs it, the description's
+ * opening sentences (always from the first, so none is read out of context),
+ * up to three subjects, and a line saying what the page covers. Every
+ * combination is tried and the best kept, in this order of preference: at
+ * least 120 characters, the programme name shown (leading, or in a description
+ * sentence used), more description sentences, 140-160 characters (what Google
+ * shows in full), the organiser named, more subjects, no what-the-page-covers
+ * line, then longer. Nothing is cut mid-sentence and no
+ * sentence is invented.
+ */
 function buildDescription(
   opp: Parameters<typeof listingDescription>[0],
   today: string,
-  lead: string | undefined,
+  leads: (string | undefined)[],
 ): string {
   const next = nextListingDate(opp, today);
   const when = next
     ? `${next.kind === "opens" ? "Applications open" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}.`
     : "";
-  const facts = factsSentence(opp, lead);
-
-  const parts = [facts];
-  const add = (sentence: string | undefined) => {
-    if (!sentence) return;
-    if ([...parts, sentence].join(" ").length <= DESCRIPTION_MAX) parts.push(sentence);
-  };
-  const full = () => parts.join(" ").length >= DESCRIPTION_MIN;
-
-  add(when);
   const org = opp.org?.trim();
-  const blurbSentences = sentences(opp.blurb ?? "");
-  const orgNamed = !!org && (facts.includes(org) || (!!opp.title && nameMentionsOrg(opp.title, org)));
-  const orgLine = org && !orgNamed ? `Run by ${org}.` : "";
-  // The description's sentences in order, stopping at the first that does not
-  // fit: a later sentence on its own can read out of context. When the first one
-  // fits and names the organiser itself, the "Run by" line is not needed.
-  const first = blurbSentences[0];
-  const firstNamesOrg = !!first && !!org && nameMentionsOrg(first, org);
-  if (orgLine && !(firstNamesOrg && [...parts, first].join(" ").length <= DESCRIPTION_MAX)) add(orgLine);
-  for (const sentence of blurbSentences) {
-    if (full() || [...parts, sentence].join(" ").length > DESCRIPTION_MAX) break;
-    parts.push(sentence);
-  }
-  const subjects = (opp.fields ?? []).slice(0, 3);
-  if (!full() && subjects.length) add(`Subjects: ${subjects.join(", ")}.`);
-  // Last, what the page itself covers (every listing page has these sections).
-  if (!full()) {
-    const covers = next ? "key dates" : "cost";
-    for (const tail of [
-      `Who can apply, ${covers}, how to apply and similar programs.`,
-      `Eligibility, ${covers} and how to apply.`,
-    ]) {
-      const before = parts.length;
-      add(tail);
-      if (parts.length > before) break;
+  const blurbSentences = sentences(opp.blurb ?? "").slice(0, 3);
+  const fields = (opp.fields ?? []).slice(0, 3);
+  const covers = next ? "key dates" : "cost";
+  const tails = ["", `Who can apply, ${covers}, how to apply and similar programs.`, `Eligibility, ${covers} and how to apply.`];
+
+  let best = "";
+  let bestScore: number[] | undefined;
+  for (const lead of leads) {
+    const facts = factsSentence(opp, lead);
+    // The org is named already if the facts or the leading programme name say it.
+    const orgNamed = !!org && (facts.includes(org) || (!!lead && nameMentionsOrg(lead, org)));
+    for (let k = 0; k <= blurbSentences.length; k++) {
+      const blurb = blurbSentences.slice(0, k);
+      const blurbNamesOrg = !!org && blurb.some((x) => nameMentionsOrg(x, org));
+      for (const withOrg of orgNamed || blurbNamesOrg || !org ? [false] : [true, false]) {
+        for (let f = 0; f <= fields.length; f++) {
+          for (const tail of tails) {
+            const parts = [
+              facts,
+              when,
+              withOrg ? `Run by ${org}.` : "",
+              ...blurb,
+              f ? `Subjects: ${fields.slice(0, f).join(", ")}.` : "",
+              tail,
+            ].filter(Boolean);
+            const text = parts.join(" ");
+            if (text.length > DESCRIPTION_MAX) continue;
+            // The name shows if it leads, or if a description sentence used says it.
+            const nameShown = !!opp.title && ((lead !== undefined && lead === opp.title) || blurb.some((x) => x.includes(opp.title!)));
+            const score = [
+              text.length >= 120 ? 1 : 0,
+              nameShown ? 1 : 0,
+              k,
+              text.length >= DESCRIPTION_MIN ? 1 : 0,
+              withOrg || orgNamed || blurbNamesOrg ? 1 : 0,
+              f,
+              tail ? 0 : 1,
+              text.length,
+            ];
+            if (!bestScore || score.some((v, i) => v !== bestScore![i] && score.slice(0, i).every((w, j) => w === bestScore![j]) && v > bestScore![i])) {
+              best = text;
+              bestScore = score;
+            }
+          }
+        }
+      }
     }
   }
-  return parts.join(" ");
+  // A facts sentence alone always fits (factsSentence keeps it under the limit).
+  return best || factsSentence(opp, leads[0]);
 }

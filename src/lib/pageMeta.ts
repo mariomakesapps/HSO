@@ -12,8 +12,8 @@ import { meetsListingQualityBar } from "@/lib/listingQuality";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
 import { curatedCollections, type CuratedCollection } from "@/data/curatedCollections";
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
-import { academicCycle, hubFaqs, hubStats } from "@/lib/hubStats";
-import { SITE_URL, STATIC_PAGE_META, type PageMeta } from "@/lib/staticPageMeta";
+import { academicCycle, hubFaqs, hubStats, type HubStats } from "@/lib/hubStats";
+import { DEFAULT_OG_IMAGE, SITE_URL, STATIC_PAGE_META, type PageMeta } from "@/lib/staticPageMeta";
 
 // The fixed pages' metadata lives in staticPageMeta.ts (no catalogue import); re-exported here.
 export { SITE_URL, DEFAULT_OG_IMAGE, STATIC_PAGE_META, DONATE_FAQS, type PageMeta } from "@/lib/staticPageMeta";
@@ -21,6 +21,58 @@ export { SITE_URL, DEFAULT_OG_IMAGE, STATIC_PAGE_META, DONATE_FAQS, type PageMet
 /** Google truncates descriptions around 160 chars; keep them under that. */
 function clampDescription(raw: string, limit = 158): string {
   return raw.length > limit ? `${raw.slice(0, limit - 3)}…` : raw;
+}
+
+/** Google shows about 60 characters of a title; longer ones are cut off mid-phrase. */
+export const TITLE_LIMIT = 60;
+export const DESCRIPTION_RANGE = [140, 160] as const;
+
+/** The first title that fits, else the last (shortest) candidate. */
+export function fitTitle(candidates: string[]): string {
+  return candidates.find((t) => t.length <= TITLE_LIMIT) ?? candidates[candidates.length - 1];
+}
+
+/** "X for High School Students" -> "X for High Schoolers", the shorter wording of the same phrase. */
+const schoolers = (s: string) => s.replace(/ for High School Students\b/, " for High Schoolers");
+
+/**
+ * Title candidates for a hub page, longest first: the full name with the school
+ * year, the shorter "High Schoolers" wording, then without the year, then
+ * without the " | HSO" suffix (the site name shows above the title in results).
+ */
+export function hubTitle(name: string, cycle: string): string {
+  return fitTitle([
+    `${name} (${cycle}) | HSO`,
+    `${schoolers(name)} (${cycle}) | HSO`,
+    `${name} | HSO`,
+    `${schoolers(name)} | HSO`,
+    name,
+    schoolers(name),
+  ]);
+}
+
+/**
+ * A meta description built from whole sentences: the first is always used, each
+ * later one only if it still fits under 160 characters. Nothing is cut off
+ * mid-word with an ellipsis.
+ */
+export function fitDescription(sentences: (string | string[])[]): string {
+  const [first, ...rest] = sentences;
+  let out = Array.isArray(first) ? first.find((s) => s.length <= DESCRIPTION_RANGE[1]) ?? first[first.length - 1] : first;
+  for (const slot of rest) {
+    // A slot may offer shorter wordings of the same sentence; the first that fits is used.
+    const options = (Array.isArray(slot) ? slot : [slot]).filter(Boolean);
+    const fits = options.find((s) => `${out} ${s}`.length <= DESCRIPTION_RANGE[1]);
+    if (fits) out = `${out} ${fits}`;
+  }
+  return out.length <= DESCRIPTION_RANGE[1] ? out : clampDescription(out);
+}
+
+/** "Most deadlines fall in March and January." from a hub's busiest months, if it has dated listings. */
+function monthsSentence(stats: HubStats): string {
+  const [a, b] = stats.topMonths;
+  if (!a) return "";
+  return b ? `Most deadlines fall in ${a} and ${b}.` : `Most deadlines fall in ${a}.`;
 }
 
 /**
@@ -89,7 +141,15 @@ const DUPLICATE_TITLES: ReadonlySet<string> = (() => {
 /** October 2026 review: reviewed title tags and descriptions override the generated ones. */
 function withPageSeo(meta: PageMeta): PageMeta {
   const o = PAGE_SEO[meta.path];
-  return o ? { ...meta, title: o[0] ?? meta.title, description: o[1] ?? meta.description } : meta;
+  if (!o) return meta;
+  const title = o[0] ?? meta.title;
+  // A reviewed title that runs past what Google shows loses the " | HSO" suffix
+  // (the site name already shows above the title in results), never its words.
+  return {
+    ...meta,
+    title: fitTitle([title, title.replace(/ \| HSO$/, "")]),
+    description: o[1] ?? meta.description,
+  };
 }
 
 /**
@@ -160,10 +220,14 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
         name: opp.title,
         description: opp.blurb,
         url,
-        provider: { "@type": "Organization", name: opp.org, ...(opp.url?.startsWith("http") ? { url: opp.url } : {}) },
+        // The official page is the program's, not the organisation's home page, so it
+        // is the program's sameAs (and the offer's url), not the provider's url.
+        provider: { "@type": "Organization", name: opp.org },
         ...(opp.url?.startsWith("http") ? { sameAs: opp.url } : {}),
-        educationalProgramMode: opp.format,
-        occupationalCategory: opp.category,
+        // schema.org's own wording for the mode: "online", "onsite" or "blended".
+        educationalProgramMode: opp.format === "Online" ? "online" : opp.format === "Hybrid" ? "blended" : "onsite",
+        // The kind of program; occupationalCategory is for occupation codes (O*NET).
+        programType: opp.category,
         audience: {
           "@type": "EducationalAudience",
           educationalRole: "student",
@@ -498,13 +562,56 @@ export function collectionMembers(c: CuratedCollection): Opportunity[] {
 }
 
 /** Metadata for a curated collection page (/collections/:id), shared by the app and the prerender. */
+const CATEGORY_NOUN: Record<Opportunity["category"], [string, string]> = {
+  "Summer Program": ["summer program", "summer programs"],
+  Internship: ["internship", "internships"],
+  Scholarship: ["scholarship", "scholarships"],
+  Research: ["research program", "research programs"],
+  Competition: ["competition", "competitions"],
+  Fellowship: ["fellowship", "fellowships"],
+  Volunteer: ["volunteer program", "volunteer programs"],
+};
+
+/** "Includes 7 summer programs, 3 research programs and 2 internships." from a collection's members. */
+function collectionMix(members: Opportunity[]): string[] {
+  const counts = new Map<Opportunity["category"], number>();
+  for (const o of members) counts.set(o.category, (counts.get(o.category) ?? 0) + 1);
+  if (counts.size < 2) return [];
+  const parts = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([cat, n]) => `${n} ${CATEGORY_NOUN[cat]?.[n === 1 ? 0 : 1] ?? cat}`);
+  return [
+    `Includes ${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}.`,
+    // Shorter: the two largest kinds only.
+    parts.length > 2 ? `Mostly ${parts[0]} and ${parts[1]}.` : "",
+  ].filter(Boolean);
+}
+
+/** "7 are free and 5 pay a stipend." from a collection's members' cost field. */
+function collectionCosts(members: Opportunity[]): string {
+  const free = members.filter((o) => o.cost === "Free").length;
+  const stipend = members.filter((o) => o.cost === "Stipend").length;
+  const paid = members.filter((o) => o.cost === "Paid").length;
+  const parts = [
+    free ? `${free} ${free === 1 ? "is" : "are"} free` : "",
+    stipend ? `${stipend} ${stipend === 1 ? "pays" : "pay"} a stipend or award` : "",
+    paid ? `${paid} ${paid === 1 ? "charges" : "charge"} tuition or a fee` : "",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  return `${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0]}.`.replace(/^./, (c) => c.toUpperCase());
+}
+
 export function collectionMeta(c: CuratedCollection): PageMeta {
   const members = collectionMembers(c);
   const url = `${SITE_URL}/collections/${c.id}`;
-  const long = `${c.title} for High Schoolers | HSO`;
   return {
-    title: long.length <= 65 ? long : `${c.title} | HSO`,
-    description: clampDescription(`${c.description} ${members.length} programs with deadlines and official links.`),
+    title: fitTitle([`${c.title} for High Schoolers | HSO`, `${c.title} | HSO`, c.title]),
+    description: fitDescription([
+      c.description,
+      [`${members.length} programs with deadlines and official links.`, `${members.length} programs with official links.`, `${members.length} programs.`],
+      collectionMix(members),
+      collectionCosts(members),
+    ]),
     path: `/collections/${c.id}`,
     jsonLd: [
       {
@@ -547,14 +654,21 @@ export function subHubMeta(hub: SubHub): PageMeta {
   const path = subHubPath(hub);
   const url = `${SITE_URL}${path}`;
   const cycle = academicCycle(todayIso());
-  const long = `${hub.name} (${cycle}) | HSO`;
+  const counts = [
+    // "224 free summer programs ..., 224 free" says nothing; scholarships are awards, not costs.
+    hub.parent === "scholarships" || stats.free === stats.total ? "" : `${stats.free} free`,
+    hub.parent === "scholarships" || !stats.stipend ? "" : `${stats.stipend} paying a stipend`,
+    stats.online ? `${stats.online} online` : "",
+  ].filter(Boolean);
+  const lead = `${stats.total} ${hub.label}${/high school/i.test(hub.label) ? "" : " for high school students"}`;
   return {
-    title: long.length <= 70 ? long : `${hub.name} | HSO`,
-    description: clampDescription(
-      `${stats.total} ${hub.label}${/high school/i.test(hub.label) ? "" : " for high school students"}${
-        hub.parent === "scholarships" ? "" : `, ${stats.free} free`
-      }. Deadlines, eligibility and official links, checked by HSO.`,
-    ),
+    title: hubTitle(hub.name, cycle),
+    description: fitDescription([
+      counts.length ? `${lead}: ${counts.join(", ")}.` : `${lead}.`,
+      "Deadlines, eligibility and official links, checked by HSO.",
+      monthsSentence(stats),
+      stats.grade9 && stats.grade9 < stats.total ? `${stats.grade9} take 9th graders.` : "",
+    ]),
     path,
     jsonLd: [
       {
@@ -692,8 +806,15 @@ export function guideMeta(g: Guide): PageMeta {
         headline: `${g.h1} (${year})`,
         description,
         mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "HSO — High School Opportunity", url: `${SITE_URL}/` },
-        publisher: { "@type": "Organization", name: "HSO — High School Opportunity", url: `${SITE_URL}/` },
+        // The same name as the site's Organization and WebSite data everywhere else.
+        author: { "@type": "Organization", name: "High School Opportunity", url: `${SITE_URL}/` },
+        publisher: {
+          "@type": "Organization",
+          name: "High School Opportunity",
+          url: `${SITE_URL}/`,
+          logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` },
+        },
+        image: DEFAULT_OG_IMAGE,
         ...(updated ? { dateModified: updated } : {}),
       },
       {
@@ -733,9 +854,8 @@ export function stateMeta(h: StateHub): PageMeta {
   const stats = hubStats(members);
   const url = `${SITE_URL}${h.path}`;
   const cycle = academicCycle(todayIso());
-  const long = `${h.name} Programs for High School Students (${cycle}) | HSO`;
   return {
-    title: long.length <= 70 ? long : `${h.name} Programs for High School Students | HSO`,
+    title: hubTitle(`${h.name} Programs for High School Students`, cycle),
     description: clampDescription(
       `${stats.total} internships, summer programs, competitions and scholarships for high school students in ${h.name}, ${stats.free + stats.stipend} free or paying a stipend. Deadlines checked.`,
     ),

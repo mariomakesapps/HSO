@@ -202,7 +202,9 @@ export const curatedSections: CuratedSection[] = [
         "linear-gradient(135deg, #0e1f15 0%, #2fbf82 48%, #f7c65f 100%)",
         ["free", "stipend", "summer"], ["Undecided"],
         ["Summer Program", "Research", "Fellowship"],
-        ["rsi", "ssp", "ylc", "promys", "ross", "mites", "simr", "nih-summer", "beaver-works", "nyu-arise", "hcssim-prim", "girls-who-code"],
+        // Only programs with no tuition: SSP, YLC, PROMYS and Ross charge tuition (with
+        // aid), which the collection's "no tuition required" promise rules out.
+        ["rsi", "mites", "simr", "nih-summer", "beaver-works", "nyu-arise", "hcssim-prim", "girls-who-code"],
         "Free"),
       c("ivy-level-summer", "Ivy-Level Summer Programs",
         "Pre-college summer programs hosted at Ivy League and top-tier universities.",

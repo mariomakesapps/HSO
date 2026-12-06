@@ -94,6 +94,72 @@ async function loadRouteData(root) {
   return importBundle(result);
 }
 
+/**
+ * Content pages whose text lives in their React component (donate, volunteer,
+ * privacy, terms): render the component itself to static HTML at build time and
+ * ship its <main> as the crawlable body, so the raw HTML always says exactly what
+ * the page says (the donate FAQ in its JSON-LD included). The Supabase client is
+ * swapped for an inert stub here; these pages only use it when a form is sent.
+ */
+const SSR_PAGES = { "/donate": "Donate", "/volunteer": "Volunteer", "/privacy": "Privacy", "/terms": "Terms" };
+
+async function loadStaticRenderer(root) {
+  const imports = Object.values(SSR_PAGES).map((name) => `import ${name} from "@/pages/${name}";`).join("\n");
+  const table = Object.entries(SSR_PAGES).map(([p, name]) => `${JSON.stringify(p)}: ${name}`).join(", ");
+  const result = await build({
+    stdin: {
+      contents: `
+        import { createElement } from "react";
+        import { renderToStaticMarkup } from "react-dom/server.browser";
+        import { MemoryRouter } from "react-router-dom";
+        import { HelmetProvider } from "react-helmet-async";
+        ${imports}
+        const PAGES = { ${table} };
+        export function renderStaticPage(route) {
+          const Page = PAGES[route];
+          if (!Page) return null;
+          return renderToStaticMarkup(
+            createElement(HelmetProvider, null, createElement(MemoryRouter, { initialEntries: [route] }, createElement(Page))),
+          );
+        }
+      `,
+      resolveDir: root,
+      loader: "tsx",
+    },
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    target: "node18",
+    write: false,
+    logLevel: "error",
+    jsx: "automatic",
+    alias: { "@": path.join(root, "src") },
+    plugins: [
+      {
+        name: "ssr-supabase-stub",
+        setup(b) {
+          b.onResolve({ filter: /integrations\/supabase\/client$/ }, () => ({ path: "supabase-stub", namespace: "ssr-stub" }));
+          b.onLoad({ filter: /.*/, namespace: "ssr-stub" }, () => ({ contents: "export const supabase = {};", loader: "js" }));
+        },
+      },
+    ],
+  });
+  return importBundle(result);
+}
+
+/** A rendered page's <main> content, without forms, icons or inline styles, as a crawlable body. */
+function ssrBody(markup) {
+  const main = markup.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1];
+  if (!main) return null;
+  const cleaned = main
+    .replace(/<form[\s\S]*?<\/form>/g, "")
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
+    .replace(/<(button|input|textarea|select)[^>]*>[\s\S]*?<\/\1>/g, "")
+    .replace(/<(input|textarea)[^>]*\/?>/g, "")
+    .replace(/ (class|style)="[^"]*"/g, "");
+  return shell(`        ${cleaned}`);
+}
+
 
 const ESCAPE_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESCAPE_MAP[c]);
@@ -124,13 +190,13 @@ function headFor(meta) {
         `<meta ${RH} name="robots" content="noindex,follow" />`
       : `<meta ${RH} name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />`,
     `<meta ${RH} property="og:type" content="website" />`,
-    `<meta ${RH} property="og:site_name" content="HSO" />`,
+    `<meta ${RH} property="og:site_name" content="High School Opportunity" />`,
     `<meta ${RH} property="og:url" content="${escapeHtml(url)}" />`,
     `<meta ${RH} property="og:title" content="${title}" />`,
     `<meta ${RH} property="og:description" content="${description}" />`,
     `<meta ${RH} property="og:image" content="${image}" />`,
     `<meta ${RH} property="og:image:width" content="1200" />`,
-    `<meta ${RH} property="og:image:height" content="630" />`,
+    `<meta ${RH} property="og:image:height" content="640" />`,
     `<meta ${RH} name="twitter:card" content="summary_large_image" />`,
     `<meta ${RH} name="twitter:title" content="${title}" />`,
     `<meta ${RH} name="twitter:description" content="${description}" />`,
@@ -740,11 +806,13 @@ async function writeLlmsFiles(root, distDir, data) {
  * effect once the site is served by Vercel, Netlify or Cloudflare Pages.
  */
 /**
- * App routes that have no prerendered file: account pages and shared (user-made)
- * collections. They are the only paths rewritten to the SPA shell; every other
- * path without a file gets a real 404 instead of a 200 copy of the homepage.
+ * App-only routes: account pages. They are the only paths rewritten to the SPA
+ * shell; every other path without a file gets a real 404 instead of a 200 copy
+ * of the homepage. /collections/:id is not one: every collection page that
+ * exists is a curated one with a prerendered file, so rewriting the rest only
+ * turned unknown collection URLs into soft 404s (200 with the homepage's HTML).
  */
-export const CLIENT_ONLY_ROUTES = ["/auth", "/profile", "/unsubscribe", "/collections/:id"];
+export const CLIENT_ONLY_ROUTES = ["/auth", "/profile", "/unsubscribe"];
 
 async function writeRedirects(distDir, data) {
   const entries = Object.entries(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {});
@@ -885,6 +953,7 @@ export async function prerender({ root, distDir }) {
 
   const pages = [];
   const preloadsFor = await loadPreloader(distDir);
+  const renderer = await loadStaticRenderer(root);
 
   for (const [routePath, meta] of Object.entries(data.STATIC_PAGE_META)) {
     if (routePath === "/collections") {
@@ -897,7 +966,8 @@ export async function prerender({ root, distDir }) {
       // The hero's counts and upcoming deadlines, so it draws before the catalogue loads.
       pages.push({ meta: home, body: homeBody(home, data), page: "Index", extraHead: data.pageDataTag(data.homeTop()) });
     } else {
-      pages.push({ meta, body: staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
+      const rendered = SSR_PAGES[routePath] ? ssrBody(renderer.renderStaticPage(routePath)) : null;
+      pages.push({ meta, body: rendered ?? staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
   }
   for (const h of data.stateHubs()) {
