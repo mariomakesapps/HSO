@@ -58,6 +58,7 @@ async function loadRouteData(root) {
         export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
         export { opportunityFaqs, listingQualityCounts } from "@/lib/pageMeta";
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
+        export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
@@ -561,6 +562,31 @@ function guideBody(g, data) {
         ${linkList(data.GUIDES.filter((x) => x.slug !== g.slug).map((x) => ({ href: x.path, label: x.label })))}`);
 }
 
+/** The About page: the same copy as src/pages/About.tsx, from src/lib/aboutContent.ts. */
+function aboutBody(meta, data) {
+  const piece = (x) =>
+    typeof x === "string" ? escapeHtml(x) : `<a href="${escapeHtml(x.href)}">${escapeHtml(x.label)}</a>`;
+  const sections = data.ABOUT_SECTIONS.map(
+    (s) => `<h2>${escapeHtml(s.heading)}</h2>
+        ${s.paragraphs.map((p) => `<p>${p.map(piece).join("")}</p>`).join("\n        ")}`,
+  ).join("\n        ");
+  return shell(`        <h1>A discovery layer for ambitious high schoolers.</h1>
+        <p>${escapeHtml(data.ABOUT_LEAD)}</p>
+        ${sections}
+        <h2>What you'll find</h2>
+        ${linkList(
+          data.CATEGORY_SLUGS.map((slug) => ({
+            href: `/categories/${slug}`,
+            label: data.CATEGORY_META[slug].h1.replace(/^./, (c) => c.toUpperCase()),
+          })),
+        )}
+        <h2>Have an opportunity to add?</h2>
+        ${linkList([
+          { href: "/submit", label: "Submit an opportunity" },
+          { href: "/donate", label: "Donate or sponsor" },
+        ])}`);
+}
+
 function staticBody(meta, data) {
   return shell(`        <h1>${escapeHtml(meta.title.replace(/\s*\|\s*HSO.*$/, ""))}</h1>
         <p>${escapeHtml(meta.description ?? "")}</p>
@@ -853,6 +879,8 @@ export async function prerender({ root, distDir }) {
     if (routePath === "/collections") {
       const index = data.collectionsIndexMeta();
       pages.push({ meta: index, body: collectionsIndexBody(index, data), page: "Collections" });
+    } else if (routePath === "/about") {
+      pages.push({ meta, body: aboutBody(meta, data), page: "About" });
     } else if (routePath === "/") {
       const home = data.homeMeta(data.allOpportunities.length);
       pages.push({ meta: home, body: homeBody(home, data), page: "Index" });

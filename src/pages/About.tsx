@@ -1,8 +1,9 @@
-﻿import { SiteFooter } from "@/components/SiteFooter";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SEO } from "@/components/SEO";
 import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
 import { Link } from "react-router-dom";
 import { CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
+import { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
 
 const About = () => {
   return (
@@ -14,12 +15,25 @@ const About = () => {
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-6xl">
           A discovery layer for <em className="text-coral not-italic">ambitious</em> high schoolers.
         </h1>
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          HSO is a curated index of U.S.-based opportunities open to high school students  -  internships, research programs, scholarships, competitions, summer programs, and fellowships from universities, nonprofits, companies, and competition organizers across the United States.
-        </p>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          We started HSO because the best opportunities are often hidden in PDFs, departmental pages, and word-of-mouth. Students with the most resources find them. We want every motivated student to have the same map.
-        </p>
+        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{ABOUT_LEAD}</p>
+        {ABOUT_SECTIONS.map((section) => (
+          <section key={section.heading}>
+            <h2 className="mt-12 font-display text-2xl">{section.heading}</h2>
+            {section.paragraphs.map((paragraph, i) => (
+              <p key={i} className="mt-3 leading-relaxed text-muted-foreground">
+                {paragraph.map((piece, j) =>
+                  typeof piece === "string" ? (
+                    piece
+                  ) : (
+                    <Link key={j} className="text-coral underline-offset-4 hover:underline" to={piece.href}>
+                      {piece.label}
+                    </Link>
+                  ),
+                )}
+              </p>
+            ))}
+          </section>
+        ))}
         <h2 className="mt-12 font-display text-2xl">What you'll find</h2>
         <ul className="mt-4 grid gap-2 text-foreground sm:grid-cols-2">
           {CATEGORY_SLUGS.map((slug) => (
@@ -30,10 +44,6 @@ const About = () => {
             </li>
           ))}
         </ul>
-        <h2 className="mt-12 font-display text-2xl">How HSO is built</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          Every listing links to the official program page. We don't run programs  -  we point you to them. Our editors review submissions weekly and remove broken or outdated entries.
-        </p>
         <div className="hso-glass-panel mt-12 rounded-2xl p-6">
           <p className="font-display text-xl">Have an opportunity to add?</p>
           <p className="mt-1 text-muted-foreground">Help other students by submitting one.</p>
