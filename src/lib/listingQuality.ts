@@ -1,5 +1,6 @@
 import type { Opportunity } from "@/data/opportunities";
 import { detailFor } from "@/data/opportunityDetails";
+import { STATE_CHAPTER_COPIES } from "@/data/stateChapterCopies";
 
 /**
  * The content bar a listing must clear before HSO asks Google to index it.
@@ -20,6 +21,9 @@ import { detailFor } from "@/data/opportunityDetails";
  * - Grades listed, and an official http(s) link. Every indexable listing already
  *   has both; they are checked so a future row without them cannot slip in.
  *
+ * - Its own description: not one of the state-chapter listings whose paragraph
+ *   is a sibling's with the state name swapped (STATE_CHAPTER_COPIES, 263).
+ *
  * A posted deadline or opening date is NOT required. Only 24% of listings have
  * one: most programs post their 2027 dates in winter or spring, and the page
  * says so. Requiring a date would noindex 77% of the catalogue, including
@@ -33,5 +37,5 @@ export function meetsListingQualityBar(opp: Opportunity): boolean {
   const described = wordCount(opp.blurb) >= MIN_DESCRIPTION_WORDS || !!detailFor(opp.id);
   const hasGrades = (opp.grades ?? []).length > 0;
   const hasOfficialUrl = /^https?:\/\//.test(opp.url ?? "");
-  return described && hasGrades && hasOfficialUrl;
+  return described && hasGrades && hasOfficialUrl && !STATE_CHAPTER_COPIES.has(opp.id);
 }
