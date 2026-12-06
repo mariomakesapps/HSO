@@ -125,6 +125,7 @@ const Auth = () => {
             : "Sign in to HSO to access your saved high school internships, scholarships, research programs, and curated collections."
         }
         path="/auth"
+        noindex
       />
       <Atmosphere />
 

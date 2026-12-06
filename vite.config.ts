@@ -52,7 +52,9 @@ function seoPrerenderPlugin(): Plugin {
  * (scripts/build-catalogue.mjs) and replaces that module with the result plus the
  * small helpers in opportunityModel.ts. src/data/listingDates.ts, which imports
  * every dated update file just to read their keys, is replaced the same way by
- * its finished id -> date table plus listingDatesModel.ts. The records are
+ * its finished id -> date table plus listingDatesModel.ts, and
+ * src/data/listingSeoOverrides.ts, which reads the ~950 KB October 2026 review
+ * files for three small tables, is replaced by those tables. The records are
  * identical to what the pipeline produces, which is also what the prerendered
  * pages and sitemaps use.
  *
@@ -68,8 +70,10 @@ function precompiledCataloguePlugin(): Plugin {
     "@/data/opportunities": "\0hso-precompiled-catalogue",
     [data("listingDates")]: "\0hso-precompiled-listing-dates",
     "@/data/listingDates": "\0hso-precompiled-listing-dates",
+    [data("listingSeoOverrides")]: "\0hso-precompiled-listing-seo",
+    "@/data/listingSeoOverrides": "\0hso-precompiled-listing-seo",
   };
-  let built: { opportunities: string; lastChanged: string } | null = null;
+  let built: { opportunities: string; lastChanged: string; listingSeo: string } | null = null;
   let ssr = false;
   return {
     name: "hso-precompiled-catalogue",
@@ -102,6 +106,14 @@ function precompiledCataloguePlugin(): Plugin {
           `import { makeListingDates } from ${JSON.stringify(data("listingDatesModel.ts"))};`,
           `export const LAST_CHANGED = JSON.parse(${JSON.stringify(built.lastChanged)});`,
           `export const { listingLastModified, latestLastModified } = makeListingDates(LAST_CHANGED);`,
+        ].join("\n");
+      }
+      if (id === "\0hso-precompiled-listing-seo") {
+        return [
+          `const T = JSON.parse(${JSON.stringify(built.listingSeo)});`,
+          `export const REVIEWED_TITLES = T.reviewedTitles;`,
+          `export const NOINDEX_IDS = new Set(T.noindex);`,
+          `export const PAGE_SEO = T.pageSeo;`,
         ].join("\n");
       }
       return null;

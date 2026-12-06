@@ -57,6 +57,7 @@ async function loadRouteData(root) {
         export { similarListings, listingHubLinks } from "@/lib/related";
         export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
         export { opportunityFaqs, listingQualityCounts } from "@/lib/pageMeta";
+        export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
         export { collectionMeta, collectionMembers, subHubMeta, subHubMembers, categoryCrumbName } from "@/lib/pageMeta";
         export { SUB_HUBS, CATEGORY_GUIDES, subHubPath, subHubsFor } from "@/lib/subHubs";
         export { hubStats, glanceParagraphs, hubFaqs } from "@/lib/hubStats";
@@ -850,7 +851,8 @@ export async function prerender({ root, distDir }) {
 
   for (const [routePath, meta] of Object.entries(data.STATIC_PAGE_META)) {
     if (routePath === "/collections") {
-      pages.push({ meta, body: collectionsIndexBody(meta, data), page: "Collections" });
+      const index = data.collectionsIndexMeta();
+      pages.push({ meta: index, body: collectionsIndexBody(index, data), page: "Collections" });
     } else if (routePath === "/") {
       const home = data.homeMeta(data.allOpportunities.length);
       pages.push({ meta: home, body: homeBody(home, data), page: "Index" });

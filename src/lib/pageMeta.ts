@@ -4,10 +4,9 @@ import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/ny
 import { GUIDES, guideYear, type Guide } from "@/lib/guides";
 import { stateHubs, stateListings, type StateHub } from "@/lib/states";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
-import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
-import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
+import { NOINDEX_IDS, PAGE_SEO, REVIEWED_TITLES } from "@/data/listingSeoOverrides";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
-import { listingDescription, listingTitle, orgShortName, todayIso } from "@/lib/listingSeo";
+import { descriptionKey, listingDescription, listingTitle, orgShortName, todayIso } from "@/lib/listingSeo";
 import { listingPageFaqs } from "@/lib/listingContent";
 import { meetsListingQualityBar } from "@/lib/listingQuality";
 import { latestLastModified, listingLastModified } from "@/data/listingDates";
@@ -29,20 +28,28 @@ function clampDescription(raw: string, limit = 158): string {
  * U.S.-eligible, have a working direct link, carry complete core fields, and
  * are not flagged for manual review. Thin or broken listings are noindexed so
  * they do not dilute the site's overall quality signals. Repeated state-chapter
- * copy and non-high-school rows (OCT2026_NOINDEX) stay live but out of Google.
+ * copy and non-high-school rows (NOINDEX_IDS) stay live but out of Google.
  *
  * Listings must also clear the content bar in listingQuality.ts.
  *
  * This is the one indexing rule: the robots tag, the sitemap, related listings,
  * sub-hubs and the hub link lists all use it, so they always agree.
  */
+const indexableCache = new WeakMap<Opportunity, boolean>();
 export function isOpportunityIndexable(opp: Opportunity): boolean {
-  return passesBaseIndexChecks(opp) && meetsListingQualityBar(opp);
+  // Called for every listing by guides, hubs and related lists on each page, so
+  // the answer is kept per record (catalogue records are never mutated).
+  let known = indexableCache.get(opp);
+  if (known === undefined) {
+    known = passesBaseIndexChecks(opp) && meetsListingQualityBar(opp);
+    indexableCache.set(opp, known);
+  }
+  return known;
 }
 
 /** Every indexing check except the content bar: U.S. row, core fields, working link, not under review. */
 function passesBaseIndexChecks(opp: Opportunity): boolean {
-  if (OCT2026_NOINDEX.has(opp.id)) return false;
+  if (NOINDEX_IDS.has(opp.id)) return false;
   const hasCoreFields = !!(opp.title && opp.org && opp.location && opp.blurb);
   const linkOk =
     !!opp.url && opp.url.startsWith("http") && opp.url !== "#" && opp.link_quality !== "broken";
@@ -81,32 +88,44 @@ const DUPLICATE_TITLES: ReadonlySet<string> = (() => {
 
 /** October 2026 review: reviewed title tags and descriptions override the generated ones. */
 function withPageSeo(meta: PageMeta): PageMeta {
-  const o = OCT2026_PAGE_SEO[meta.path];
+  const o = PAGE_SEO[meta.path];
   return o ? { ...meta, title: o[0] ?? meta.title, description: o[1] ?? meta.description } : meta;
 }
 
 /**
  * Listings whose generated description would match another listing's (state
- * chapters sharing a blurb, or blurbs that only differ after the cut). Worked out
- * once per day, since descriptions depend on the date.
+ * chapters sharing a blurb, or blurbs that only differ after the cut).
+ *
+ * Only listings that open with the same facts sentence can share a snippet, so
+ * full snippets are built only within this listing's group, not for the whole
+ * catalogue on every page view. Groups are worked out once per day, since
+ * descriptions depend on the date.
  */
-let collisionsDay = "";
-let collisions: ReadonlySet<string> = new Set();
-function descriptionCollides(id: string, today: string): boolean {
-  if (collisionsDay !== today) {
-    const byText = new Map<string, string[]>();
+let groupsDay = "";
+let groups = new Map<string, Opportunity[]>();
+const collides = new Map<string, boolean>();
+function descriptionCollides(opp: Opportunity, today: string): boolean {
+  if (groupsDay !== today) {
+    groups = new Map();
     for (const o of allOpportunities) {
-      const d = listingDescription(o, today);
-      byText.set(d, [...(byText.get(d) ?? []), o.id]);
+      const k = descriptionKey(o);
+      const g = groups.get(k);
+      if (g) g.push(o);
+      else groups.set(k, [o]);
     }
-    collisions = new Set([...byText.values()].filter((ids) => ids.length > 1).flat());
-    collisionsDay = today;
+    collides.clear();
+    groupsDay = today;
   }
-  return collisions.has(id);
+  const cached = collides.get(opp.id);
+  if (cached !== undefined) return cached;
+  const group = groups.get(descriptionKey(opp)) ?? [];
+  const mine = listingDescription(opp, today);
+  const result = group.some((o) => o !== opp && listingDescription(o, today) === mine);
+  collides.set(opp.id, result);
+  return result;
 }
 
 export function opportunityMeta(opp: Opportunity): PageMeta {
-  const reviewed = OCT17_LISTING_SEO[opp.id] ?? OCT2026_LISTING_SEO[opp.id];
   const url = `${SITE_URL}${opportunityPath(opp.id)}`;
   const today = todayIso();
   const lastChecked = listingLastModified(opp.id);
@@ -119,7 +138,7 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
     // descriptions carried frozen dates, so the snippet is the live facts-first
     // template instead.
     title: listingTitle(opp, {
-      reviewedTitle: reviewed?.[0],
+      reviewedTitle: REVIEWED_TITLES[opp.id],
       today,
       forceOrg: DUPLICATE_TITLES.has(opp.title),
     }),
@@ -128,7 +147,7 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
     description: listingDescription(
       opp,
       today,
-      descriptionCollides(opp.id, today)
+      descriptionCollides(opp, today)
         ? `${opp.title}, ${opp.org}`.length <= 70 ? `${opp.title}, ${opp.org}` : `${opp.title} (${orgShortName(opp.org)})`
         : undefined,
     ),

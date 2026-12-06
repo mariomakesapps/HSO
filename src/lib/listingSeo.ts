@@ -174,17 +174,22 @@ function wherePhrase(opp: Pick<Opportunity, "location" | "format">): string {
   return opp.format === "Hybrid" ? `in ${place} or online` : `in ${place}`;
 }
 
-/** The blurb's whole sentences (never cut at an abbreviation like "U.S." or "Dr."). */
+/**
+ * A sentence end: ".", "!" or "?" followed by a capital, quote or bracket, or by
+ * the end of the text. A period after a single capital ("U.S.", "D.C.") or a
+ * title ("Dr.", "St.") is not one.
+ */
+const SENTENCE_END = /(?<!\b[A-Z])(?<!\b(?:St|Dr|Mr|Ms|Mrs|Jr|Inc|Co|vs|etc|No))[.!?](?=\s+[A-Z"(]|\s*$)/g;
+
+/** The blurb's whole sentences, in one pass. */
 function sentences(text: string): string[] {
-  // A period after a single capital ("U.S.", "D.C.") or a title ("Dr.", "St.") is not a sentence end.
-  const re = /^.*?(?<!\b[A-Z])(?<!\b(?:St|Dr|Mr|Ms|Mrs|Jr|Inc|Co|vs|etc|No))[.!?](?=\s+[A-Z"(]|\s*$)/;
   const out: string[] = [];
-  let rest = text.trim();
-  while (rest) {
-    const m = rest.match(re);
-    if (!m) break;
-    out.push(m[0].trim());
-    rest = rest.slice(m[0].length).trim();
+  const t = text.trim();
+  let start = 0;
+  for (const m of t.matchAll(SENTENCE_END)) {
+    const end = (m.index ?? 0) + 1;
+    out.push(t.slice(start, end).trim());
+    start = end;
   }
   return out;
 }
@@ -219,6 +224,25 @@ export function listingDescription(
   return buildDescription(opp, today, lead);
 }
 
+/** The opening sentence of a snippet: what it is, cost, grades and place. */
+function factsSentence(opp: Parameters<typeof listingDescription>[0], lead?: string): string {
+  const head = lead ? `${lead}: ` : "";
+  const what = leadPhrase(opp.cost, opp.category, opp.format === "Online");
+  const place = wherePhrase(opp);
+  const withPlace = `${head}${what} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.`;
+  const noPlace = `${head}${what} ${audiencePhrase(opp.grades)}.`;
+  return withPlace.length <= DESCRIPTION_MAX ? withPlace : noPlace.length <= DESCRIPTION_MAX ? noPlace : `${what} ${audiencePhrase(opp.grades)}.`;
+}
+
+/**
+ * A cheap key that two listings must share for their snippets to be equal: the
+ * facts sentence every snippet starts with (after the programme name, when it
+ * leads, and names differ between listings whose snippets could match).
+ */
+export function descriptionKey(opp: Parameters<typeof listingDescription>[0]): string {
+  return factsSentence(opp);
+}
+
 function buildDescription(
   opp: Parameters<typeof listingDescription>[0],
   today: string,
@@ -228,12 +252,7 @@ function buildDescription(
   const when = next
     ? `${next.kind === "opens" ? "Applications open" : "Apply by"} ${shortDate(next.iso)}, ${next.iso.slice(0, 4)}.`
     : "";
-  const head = lead ? `${lead}: ` : "";
-  const what = leadPhrase(opp.cost, opp.category, opp.format === "Online");
-  const place = wherePhrase(opp);
-  const withPlace = `${head}${what} ${audiencePhrase(opp.grades)}${place ? ` ${place}` : ""}.`;
-  const noPlace = `${head}${what} ${audiencePhrase(opp.grades)}.`;
-  const facts = withPlace.length <= DESCRIPTION_MAX ? withPlace : noPlace.length <= DESCRIPTION_MAX ? noPlace : `${what} ${audiencePhrase(opp.grades)}.`;
+  const facts = factsSentence(opp, lead);
 
   const parts = [facts];
   const add = (sentence: string | undefined) => {

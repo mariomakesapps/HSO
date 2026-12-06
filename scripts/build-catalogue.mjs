@@ -24,7 +24,8 @@ export async function buildCatalogueJson({ root }) {
   const result = await build({
     stdin: {
       contents: `export { allOpportunities } from "@/data/opportunities";
-                 export { LAST_CHANGED } from "@/data/listingDates";`,
+                 export { LAST_CHANGED } from "@/data/listingDates";
+                 export { REVIEWED_TITLES, NOINDEX_IDS, PAGE_SEO } from "@/data/listingSeoOverrides";`,
       resolveDir: root,
       loader: "ts",
     },
@@ -39,11 +40,15 @@ export async function buildCatalogueJson({ root }) {
   const file = path.join(os.tmpdir(), `hso-catalogue-${crypto.randomUUID()}.mjs`);
   await fs.writeFile(file, result.outputFiles[0].text, "utf8");
   try {
-    const { allOpportunities, LAST_CHANGED } = await import(pathToFileURL(file).href);
+    const { allOpportunities, LAST_CHANGED, REVIEWED_TITLES, NOINDEX_IDS, PAGE_SEO } = await import(pathToFileURL(file).href);
     if (!Array.isArray(allOpportunities) || allOpportunities.length === 0) {
       throw new Error("catalogue pipeline returned no opportunities");
     }
-    return { opportunities: JSON.stringify(allOpportunities), lastChanged: JSON.stringify({ ...LAST_CHANGED }) };
+    return {
+      opportunities: JSON.stringify(allOpportunities),
+      lastChanged: JSON.stringify({ ...LAST_CHANGED }),
+      listingSeo: JSON.stringify({ reviewedTitles: REVIEWED_TITLES, noindex: [...NOINDEX_IDS], pageSeo: PAGE_SEO }),
+    };
   } finally {
     await fs.rm(file, { force: true });
   }

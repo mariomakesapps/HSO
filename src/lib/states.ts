@@ -41,8 +41,16 @@ export function stateListings(name: string): Opportunity[] {
 let hubs: StateHub[] | undefined;
 /** States with enough listings for a page, most listings first. */
 export function stateHubs(): StateHub[] {
-  hubs ??= STATE_NAMES.filter((n) => !SKIP.has(n))
-    .map((name) => ({ name, count: stateListings(name).length }))
+  if (hubs) return hubs;
+  // One pass over the catalogue, counting each listing once per state it names.
+  const counts = new Map<string, number>();
+  for (const o of allOpportunities) {
+    if (o.format === "Online" || /District of Columbia/i.test(o.location)) continue;
+    for (const part of new Set(o.location.split(",").map((p) => p.trim())))
+      counts.set(part, (counts.get(part) ?? 0) + 1);
+  }
+  hubs = STATE_NAMES.filter((n) => !SKIP.has(n))
+    .map((name) => ({ name, count: counts.get(name) ?? 0 }))
     .filter((s) => s.count >= MIN_LISTINGS)
     .sort((a, b) => b.count - a.count)
     .map(({ name }) => ({ name, slug: slugOf(name), path: `/states/${slugOf(name)}` }));

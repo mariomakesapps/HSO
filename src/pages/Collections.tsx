@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FilterDropdown, type DropdownOption } from "@/components/FilterDropdown";
 import { SEO } from "@/components/SEO";
-import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
+import { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import {
   careerPaths,
@@ -100,7 +100,7 @@ export default function Collections() {
   return (
     <div className="min-h-screen text-foreground">
       {/* Same metadata as the prerendered page. */}
-      <SEO {...STATIC_PAGE_META["/collections"]} />
+      <SEO {...collectionsIndexMeta()} />
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-24 pt-8 md:px-6 md:pt-12">
         <section className="hso-glass-panel hso-surface-grid relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(118deg,hsl(var(--coral)/0.10),transparent_38%),linear-gradient(248deg,hsl(var(--sage)/0.10),transparent_42%)]" />

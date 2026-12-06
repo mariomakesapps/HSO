@@ -20,9 +20,10 @@ import { useAtmosphere, themeForCategory } from "@/lib/atmosphere";
 import { store, useStore } from "@/store/collections";
 import { toast } from "sonner";
 import { authRedirectHref, useAuthSession } from "@/hooks/useAuthSession";
-import { supabase } from "@/integrations/supabase/client";
+// Loaded on first use, not with the page: only signed-in visitors need it.
+import { getSupabase } from "@/integrations/supabase/lazy";
 
-const db = supabase as any;
+const getDb = async () => (await getSupabase()) as any;
 
 const OpportunityDetail = () => {
   const { id } = useParams();
@@ -40,12 +41,15 @@ const OpportunityDetail = () => {
   useEffect(() => {
     if (!user || !opp) return;
     let active = true;
-    void db
-      .from("reminder_preferences")
-      .select("intervals")
-      .eq("user_id", user.id)
-      .eq("opportunity_id", opp.id)
-      .maybeSingle()
+    void getDb()
+      .then((db) =>
+        db
+          .from("reminder_preferences")
+          .select("intervals")
+          .eq("user_id", user.id)
+          .eq("opportunity_id", opp.id)
+          .maybeSingle(),
+      )
       .then(({ data, error }: any) => {
         if (!active) return;
         if (error) {
@@ -116,6 +120,7 @@ const OpportunityDetail = () => {
     if (!user) { toast.info("Sign in to save reminders"); navigate(authRedirectHref(`/opportunities/${opp.id}`)); return; }
     const next = intervals.includes(n) ? intervals.filter((x) => x !== n) : [...intervals, n].sort((a,b) => b-a);
     setIntervals(next);
+    const db = await getDb();
     const { error } = await db
       .from("reminder_preferences")
       .upsert(
