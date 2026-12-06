@@ -552,8 +552,8 @@ function nycMetaBase(): PageMeta {
 const STATIC_LASTMOD: Record<string, string> = {
   "/about": "2026-10-15",
   "/contact": "2026-08-25",
-  "/privacy": "2026-07-20",
-  "/terms": "2026-07-20",
+  "/privacy": "2026-11-01",
+  "/terms": "2026-11-01",
   "/submit": "2026-07-20",
   "/volunteer": "2026-09-21",
   "/donate": "2026-11-15",
