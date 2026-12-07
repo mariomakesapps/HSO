@@ -1584,4 +1584,37 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
     howToApply: ["Registration and papers are due May 5, 2027."],
     source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/wisconsin/", checked: CHECKED },
   },
+
+  /* ---------------- State science fairs, Governor's Schools and mock trial (smaller near-duplicate groups) ---------------- */
+
+  /* "We look forward to seeing you at one of our 10 Regional Fairs and at our 39th NCSEF on Saturday, April 3, 2027, at our host site, North Carolina State University!" "Currently, our 10 Regional Directors are finalizing their 2026-2027 Regional Fair dates and locations. This Regional Fair link lists all 100 North Carolina counties" */
+  "north-carolina-science-and-engineering-fair-north-carolina-scien": {
+    body: ["Students reach the North Carolina Science & Engineering Fair through one of 10 regional fairs, which together cover all 100 counties. The 39th state fair is on Saturday, April 3, 2027 at North Carolina State University."],
+    source: { url: "https://ncsef.org/", checked: CHECKED },
+  },
+  /* "73rd Annual Arkansas State Science and Engineering Fair!" "[students] in grades 9-12 who have finished in the top 4 places in their respective categories at one of Arkansas' regional ISEF-affiliated science fairs. Location and Time: The 2027 State Science Fair will be held at UCA Farris Center on Friday, April 2. Registration: Registration for the fair will open once regional fairs have been held." */
+  "university-of-central-arkansas-arkansas-state-science-and-engine": {
+    body: ["The 73rd Arkansas State Science and Engineering Fair is on Friday, April 2, 2027 at the University of Central Arkansas's Farris Center. High school students qualify by finishing in the top four of their category at one of Arkansas's regional ISEF-affiliated fairs."],
+    howToApply: ["Registration opens once the regional fairs have been held."],
+    source: { url: "https://uca.edu/cose/ar-science-fair/", checked: CHECKED },
+  },
+  /* "The 2027 Tennessee Governor's School for the Agricultural Sciences at The University of Tennessee at Martin will be held from Sunday, May 30, 2027, to Friday, June 25, 2027" "Tennessee Governor's Schools student applications will open on Thursday, October 1, 2026, and close on Friday, November 20, 2026. Accepted applicants will be notified by Friday, March 5, 2027." "2027 TGSAS Application also due on Friday, November 20, 2026 2027 Counselor and Recommender Information due on Friday, December 11, 2026" */
+  "university-of-tennessee-at-martin-governors-school-for-the-agric": {
+    body: ["The 2027 Tennessee Governor's School for the Agricultural Sciences runs from Sunday, May 30 to Friday, June 25, 2027 at the University of Tennessee at Martin."],
+    howToApply: [
+      "Students apply through the statewide unified Governor's Schools application, open October 1 to November 20, 2026, plus a separate TGSAS application due the same day.",
+      "Counselor and recommender information is due December 11, 2026, and accepted students are told by March 5, 2027.",
+    ],
+    source: { url: "https://www.utm.edu/offices-and-services/the-tennessee-governor-school-for-the-agricultural-sciences/", checked: CHECKED },
+  },
+  /* "Virginia and Washington, DC, High School Mock Trial Program AS OF SEPTEMBER 2026, WE HAVE MERGED WITH THE CIVICS EDUCATION PROGRAMS AT THE VIRGINIA MUSEUM OF HISTORY & CULTURE. PLEASE REGISTER ON THE MUSEUM SITE" "Registration for the 2026-2027 competition cycle is open!" */
+  "virginia-law-related-education-institute-virginia-high-school-mo": {
+    body: ["The Virginia and Washington, D.C. High School Mock Trial Program merged with the civics education programs of the Virginia Museum of History & Culture in September 2026, so teams now register on the museum's site. Registration for the 2026–27 competition is open."],
+    source: { url: "https://www.govlre.org/mock-trial", checked: CHECKED },
+  },
+  /* Same page as above: "Virginia and Washington, DC, High School Mock Trial Program AS OF SEPTEMBER 2026, WE HAVE MERGED WITH THE CIVICS EDUCATION PROGRAMS AT THE VIRGINIA MUSEUM OF HISTORY & CULTURE." */
+  "virginia-law-related-education-institute-district-of-columbia-hi": {
+    body: ["Washington, D.C. high schools compete in the joint Virginia and D.C. mock trial program, which merged with the Virginia Museum of History & Culture's civics programs in September 2026; D.C. teams register for 2026–27 on the museum's site."],
+    source: { url: "https://www.govlre.org/mock-trial", checked: CHECKED },
+  },
 };
