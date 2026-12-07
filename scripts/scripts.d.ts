@@ -5,7 +5,7 @@ declare module "*.mjs" {
     indexable: number;
     noindexed: number;
     redirects: number;
-    quality: { eligible: number; pass: number; fail: number };
+    listings: number;
   }>;
   export const generateSitemap: (opts: { root: string; distDir: string }) => Promise<{
     indexable: number;

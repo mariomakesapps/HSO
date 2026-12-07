@@ -56,7 +56,7 @@ async function loadRouteData(root) {
         export { detailFor } from "@/data/opportunityDetails";
         export { similarListings, listingHubLinks } from "@/lib/related";
         export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
-        export { opportunityFaqs, listingQualityCounts } from "@/lib/pageMeta";
+        export { opportunityFaqs } from "@/lib/pageMeta";
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
         export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
         export { listingDataTag } from "@/lib/embeddedListing";
@@ -998,5 +998,5 @@ export async function prerender({ root, distDir }) {
   const redirects = await writeRedirects(distDir, data);
   await writeLlmsFiles(root, distDir, data);
 
-  return { written, noindexed, indexable: written - noindexed, redirects, quality: data.listingQualityCounts() };
+  return { written, noindexed, indexable: written - noindexed, redirects, listings: data.allOpportunities.filter((o) => data.isOpportunityIndexable(o)).length };
 }

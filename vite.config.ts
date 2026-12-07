@@ -30,10 +30,7 @@ function seoPrerenderPlugin(): Plugin {
         this.info(
           `prerendered ${pages.written} pages (${pages.indexable} indexable, ${pages.noindexed} noindex) · sitemap index: ${sitemap.indexable} URLs, ${sitemap.withLastmod} with lastmod (${sitemap.excluded} excluded) · 404.html + ${pages.redirects} permanent redirects`,
         );
-        const q = pages.quality;
-        this.info(
-          `listing content bar: ${q.pass} pass, ${q.fail} fail (${((100 * q.fail) / q.eligible).toFixed(1)}% of ${q.eligible} otherwise indexable) · sitemap-opportunities.xml: ${sitemap.files.opportunities} URLs`,
-        );
+        this.info(`indexable listings: ${pages.listings} · sitemap-opportunities.xml: ${sitemap.files.opportunities} URLs`);
       } catch (err) {
         // A prerender failure must not silently ship an SPA-only build.
         this.error(`SEO prerender failed: ${(err as Error).stack ?? err}`);

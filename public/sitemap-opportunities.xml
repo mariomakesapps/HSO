@@ -9,6 +9,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/coca</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nyt-essay</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/junior-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/lumiere</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/simr</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/concord</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/diamond-challenge</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -40,6 +41,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/ssp</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/syp-cornell</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/syp-uchicago</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/syp-georgetown</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/syp-jhu</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/syp-penn</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/mites</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -65,13 +67,16 @@
   <url><loc>https://highschoolopportunity.org/opportunities/ayla</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/iwp</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/kenyon</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/interlochen</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/rhsa</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nyu-tisch</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/gates</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/jkc</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/posse</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/dell</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/horatio-alger</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/amazon-future-eng</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/stamps</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ron-brown</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/hagan</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/questbridge-match</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -103,6 +108,8 @@
   <url><loc>https://highschoolopportunity.org/opportunities/leangap</loc><lastmod>2026-10-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/wharton-global</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nfte</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/dca</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/fbla</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/hosa</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/skillsusa</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/tsa</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -125,6 +132,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/stargate</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/aas-blue</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/cyber-patriot</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/picoctf</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymf</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nyo</loc><lastmod>2026-10-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nyojazz</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -147,6 +155,8 @@
   <url><loc>https://highschoolopportunity.org/opportunities/argonne</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ornl</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/cern-summer</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nytlearning-photo</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nytlearning-podcast</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/jea</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/plaintext</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/igem</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -254,8 +264,74 @@
   <url><loc>https://highschoolopportunity.org/opportunities/mad-artslife</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/barnard-athena-summer-innovation</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/bac-summer-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/courageous-persuaders-video-contest</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/new-england-young-writers-conference</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-citizen-engagement-contest</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/hoover-thomas-sowell-essay-contest</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/us-botanic-garden-summer-internship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ohio-state-young-writers-workshop</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boston-leadership-institute</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/carnegie-launch-your-future</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/oregon-zoo-apprenticeship-program</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/houston-zoo-zoo-crew-explorers</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/duck-brand-stuck-at-prom</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/northrop-grumman-hip-mentoring</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/genentech-futurelab-scholarship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/brooklynk-summer-internship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-bay-area-youth-science</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-cure-research-internship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ucsf-summer-researchers-global-health</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/polyphony-lit-submissions</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/one-teen-story-contest</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/narrative-high-school-writing-contest</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/iris-student-film-festival</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cimss-weather-camp</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/penn-state-weather-camp</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/noaa-southwest-fisheries-hs-internship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/alplm-future-presidents-of-america</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/obama-youth-jobs-corps</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/urban-alliance-high-school-internship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/queens-teens-institute-art-social-justice</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/jewish-museum-teen-intern-program</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/philadelphia-museum-of-art-teen-sketch</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/inner-city-arts-work-of-art</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/osu-cascades-summer-academy</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/aggie-stem-summer-camps</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boise-state-stem-gems</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/binghamton-summer-microelectronics-camp</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/umbc-summer-enrichment-academy</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/online-physics-olympiad</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/stevens-physics-olympiad</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/us-cyber-games</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nasef-scholastic-esports</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cedars-sinai-inspire-high-school</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nmc-ahec-teen-health-summer-program</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/queens-library-world-of-work-for-teens</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/dc-public-library-teen-council</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/austin-public-library-teen-fellowship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/brooklyn-public-library-librarians-of-tomorrow</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ica-boston-teen-programs</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-boston-steam-team</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/boch-center-city-spotlights-teen-council</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nypl-teen-civics-ambassadors</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/reel-works-teen-filmmaking</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/chicago-public-library-teen-best-reads</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/chicago-public-library-teen-gamers-guild</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/free-library-philadelphia-teen-leadership-assistant</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/seattle-fresh-perspectives-arts-residency</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/camh-teen-council</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-st-petersburg-teen-arts-council</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mfa-st-petersburg-teen-poetry-fellowship</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mca-denver-failure-lab</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/msu-denver-cva-art-action-lab</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/hmns-frensley-outstanding-student-award</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mia-teen-perspectives</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/pulitzer-arts-teen-arts-council</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/pulitzer-arts-lead-with-art</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/cabrillo-marine-aquarium-young-scientists</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-alaska-ansep-acceleration</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-arizona-keys</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/state-arkansas-governors-school</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-california-cosmos</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-delaware-edge</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/state-florida-sstp</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -291,6 +367,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-women-at-microsoft-scholarship</loc><lastmod>2026-10-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-foundation-649-scholarship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-mae-mary-legacy-foundation-inc</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-aanapisi-scholarship</loc><lastmod>2026-10-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-elks-national-foundation-scholarship</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-equitable-excellence-scholarship</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/csv-sch-burger-king-scholarship</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -387,6 +464,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/family-service-paid-summer-internship-program</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-forest-service-pathways-internships</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/stanford-medicine-pediatrics-internship-program-at-stanford-pips</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ut-health-san-antonio-programs-for-high-school-students</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/seattle-children-s-research-institute-research-training-program</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/children-s-hospital-los-angeles-samuels-family-latino-african-am</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/stanford-compression-forum-shtem-summer-internships-for-high-sch</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -418,6 +496,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-national-park-service-youth-conservation-corps-ycc</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/usda-youth-internships-and-career-opportunities</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/texas-tech-university-anson-l-clark-scholars-program</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/broad-institute-of-mit-and-harvard-broad-summer-scholars-program</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/uc-santa-barbara-research-mentorship-program-rmp</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/boston-university-rise-internship-practicum</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/rutgers-university-waksman-student-scholars-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -472,6 +551,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/peggy-notebaert-nature-museum-teenagers-exploring-and-explaining</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/oregon-museum-of-science-and-industry-science-squad</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/greater-philadelphia-cultural-alliance-bloomberg-arts-internship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/princeton-university-pupp-scholars-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-mark-twain-house-museum-student-internship-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/shetech-shetech-summer-internship-exploration-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/moffitt-cancer-center-high-school-internship-program-in-integrat</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -538,6 +618,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/new-york-university-high-school-law-institute-hsli</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-doseum-internship</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/upward-bound-trio-upward-bound</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/university-of-mississippi-rebel-research-scholars</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/alley-pond-environmental-center-summer-field-biology-internships</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-chicago-data-science-institute-summer-lab</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ghetto-film-school-new-york-fellows-program</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -561,6 +642,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/york-college-york-college-now-stem-research-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/office-of-congressman-jim-himes-district-internship-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-north-carolina-museum-of-natural-sciences-junior-curators</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/university-of-wyoming-summer-high-school-institute</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/artists-for-humanity-youth-arts-enterprise</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/newark-museum-of-art-explorers-teen-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/cleveland-clinic-high-school-summer-internship-program</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -637,6 +719,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-washington-college-of-engineering-engineering-acad</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/stanford-medicine-division-of-plastic-and-reconstructive-surgery</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-pittsburgh-pitt-cyber-air-force-association-cyberc</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/northwestern-university-center-for-advanced-regenerative-enginee</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/mitchell-institute-mitchell-scholarship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-national-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/center-for-ocean-leadership-national-ocean-sciences-bowl-nosb</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -674,10 +757,13 @@
   <url><loc>https://highschoolopportunity.org/opportunities/sejong-cultural-society-sejong-writing-competition</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/national-honor-society-nassp-nhs-scholarship</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/naclo-north-american-computational-linguistics-open-competition</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/parr-center-for-ethics-unc-chapel-hill-national-high-school-ethi</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/usa-artificial-intelligence-olympiad-usa-north-america-ai-olympi</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/national-robotics-challenge-national-robotics-challenge</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/lawrence-technological-university-robofest</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/united-states-academic-decathlon-united-states-academic-decathlo</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/american-bankers-association-foundation-lights-camera-save-video</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-consumers-league-lifesmarts</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/robert-and-ethel-kennedy-human-rights-center-speak-truth-to-powe</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/american-association-of-teachers-of-spanish-and-portuguese-aatsp</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/american-classical-league-national-latin-exam</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -696,6 +782,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-fish-and-wildlife-service-junior-duck-stamp-conservation-and</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-michigan-medical-school-biomed-focus-summer-resear</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/wayne-state-university-school-of-medicine-biomedical-career-adva</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/air-force-research-laboratory-wright-patterson-afb-wright-schola</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nasa-glenn-research-center-nasa-glenn-high-school-engineering-in</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/case-comprehensive-cancer-center-youth-engaged-in-science-yes-pr</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/cleveland-clinic-lerner-research-institute-high-school-summer-re</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -728,6 +815,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/wake-forest-institute-for-regenerative-medicine-mentored-researc</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/unc-thurston-arthritis-research-center-tarc-tigers-summer-resear</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/north-carolina-a-and-t-state-university-research-apprenticeship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/the-world-food-prize-foundation-north-carolina-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-world-food-prize-foundation-purdue-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/rose-hulman-institute-of-technology-operation-catapult</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/indiana-university-indianapolis-department-of-physics-summer-res</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -759,6 +847,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/northwestern-center-for-talent-development-three-week-academic-s</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/columbia-university-school-of-professional-studies-columbia-pre</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/minnesota-institute-for-talented-youth-expand-your-mind</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/smith-college-summer-science-and-engineering-program-ssep</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/uc-davis-school-of-education-uc-davis-young-scholars-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/texas-state-university-mathworks-honors-summer-math-camp-hsmc</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/vanderbilt-programs-for-talented-youth-vanderbilt-summer-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -834,7 +923,9 @@
   <url><loc>https://highschoolopportunity.org/opportunities/cu-science-discovery-university-of-colorado-boulder-stem-researc</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/colorado-state-university-scivet-summer-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-mississippi-arise-research-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/medical-college-of-wisconsin-health-science-and-medical-career-p</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-wisconsin-carbone-cancer-center-arise-summer-resea</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/university-of-wisconsin-madison-people-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-missouri-missouri-scholars-academy</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/new-mexico-institute-of-mining-and-technology-summer-stem-experi</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/belin-blank-center-university-of-iowa-summer-writing-online</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -852,6 +943,8 @@
   <url><loc>https://highschoolopportunity.org/opportunities/ou-health-stephenson-cancer-center-high-school-cancer-research-p</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-louisville-brown-cancer-center-high-school-summer</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/lipscomb-university-summer-scholars-at-lipscomb-university</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/st-johns-college-summer-academy-at-st-johns-college</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/iowa-state-university-program-for-women-in-science-and-engineeri</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/wvu-tech-camp-stem</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-connecticut-uconn-pre-college-summer</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/georgia-governors-office-of-education-and-workforce-strategy-gov</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -859,6 +952,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/newman-university-investigative-summer-stem-program-issp</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/indiana-university-bloomington-jim-holland-summer-enrichment-pro</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/indiana-university-school-of-medicine-molecular-medicine-in-acti</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/indiana-university-indianapolis-school-of-science-project-seed-s</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/florida-state-college-at-jacksonville-stepping-stones-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/annieruth-foundation-annieruth-foundation-summer-internship-prog</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/jacksonville-state-university-gamecock-arts-and-sciences-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -869,6 +963,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/rice-university-school-of-architecture-rice-architecture-summer</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-illinois-college-of-medicine-rockford-summer-progr</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/illinois-state-university-illinois-state-university-research-exp</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/university-of-chicago-research-in-the-biological-sciences-ribs</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/rowan-university-think-like-an-entrepreneur-summer-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/missouri-university-of-science-and-technology-cyber-miner-camp</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/best-healthcare-institute-best-healthcare-institute</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -879,6 +974,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/washington-state-university-soil-to-society-summer-research-prog</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/miller-hull-partnership-open-studio-summer-internship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/florida-state-university-college-of-medicine-summer-institute-at</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/miami-university-summer-scholars-program-at-miami-university</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/eckerd-college-pre-college-at-eckerd</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-nevada-reno-engineering-summer-camps-at-university</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-nevada-reno-lake-tahoe-music-camp</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -923,6 +1019,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/howard-university-school-of-business-high-school-summer-enrichme</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/george-washington-university-school-of-medicine-and-health-scien</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/smithsonian-institution-young-ambassadors-program</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ut-health-san-antonio-beat-academy</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-texas-at-san-antonio-pre-college-art-studio-experi</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-north-carolina-at-chapel-hill-project-uplift</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-north-carolina-at-chapel-hill-uplift-plus</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -949,6 +1046,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/chicago-architecture-center-teen-fellows</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/school-of-the-art-institute-of-chicago-early-college-program-sum</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/chicago-metropolitan-agency-for-planning-future-leaders-in-plann</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/university-of-tennessee-at-chattanooga-expand-tn-advanced-manufa</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-tennessee-at-chattanooga-governors-school-for-pros</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/otis-college-of-art-and-design-summer-of-art</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-california-los-angeles-high-school-summer-sessions</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1021,6 +1119,9 @@
   <url><loc>https://highschoolopportunity.org/opportunities/west-virginia-department-of-education-governors-schools-of-west</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/college-of-engineering-university-of-hawaii-at-manoa-jesse-inter</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/quanthub-alabama-data-scholars-internship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/delaware-department-of-state-future-leaders-internship-initiativ</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/school-of-mathematics-and-natural-sciences-university-of-souther</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/department-of-history-university-of-montana-um-summer-history-in</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-wyoming-physics-and-astronomy-summer-science-camps</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/center-for-community-outreach-development-university-of-alabama</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/department-of-surgery-university-of-alabama-at-birmingham-pre-co</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1028,6 +1129,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/the-american-legion-department-of-california-california-boys-and</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-american-legion-department-of-maine-dirigo-state</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/arizona-board-of-regents-arizona-promise-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/georgia-student-finance-commission-hope-scholarship</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/kansas-board-of-regents-kansas-promise-act-scholarship</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/kentucky-higher-education-assistance-authority-kentucky-educatio</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/louisiana-office-of-student-financial-assistance-tops-opportunit</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1036,12 +1138,15 @@
   <url><loc>https://highschoolopportunity.org/opportunities/north-dakota-university-system-north-dakota-scholarship</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/oklahoma-state-regents-for-higher-education-oklahomas-promise</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/oregon-student-aid-oregon-promise-grant</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/washington-student-achievement-council-washington-college-grant</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/wisconsin-higher-educational-aids-board-academic-excellence-scho</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/wisconsin-higher-educational-aids-board-technical-excellence-sch</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/colorado-department-of-higher-education-colorado-promise</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/hawaii-institute-of-marine-biology-summer-marine-mammal-intensiv</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/hawaii-institute-of-marine-biology-marine-science-investigations</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/dartmouth-hitchcock-career-institute-high-school-foundations-sum</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/build-dakota-build-dakota-scholarship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/south-dakota-board-of-regents-south-dakota-opportunity-scholarsh</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/sternberg-museum-of-natural-history-fort-hays-state-university-s</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-education-u-s-presidential-scholars-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-global-youth-institute</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1051,6 +1156,52 @@
   <url><loc>https://highschoolopportunity.org/opportunities/student-conservation-association-urban-green-cleveland</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/student-conservation-association-urban-green-pittsburgh</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/student-conservation-association-pennsylvania-outdoor-corps</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-alabama-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-alaska-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-arizona-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-arkansas-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-california-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-colorado-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-connecticut-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-delaware-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-florida-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-georgia-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-hawaii-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-idaho-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-illinois-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-indiana-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-iowa-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-kansas-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-kentucky-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-louisiana-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-maine-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-maryland-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-massachusetts-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-michigan-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-minnesota-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-mississippi-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-missouri-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-montana-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-nebraska-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-new-jersey-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-new-mexico-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-new-york-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-north-carolina-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-north-dakota-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-ohio-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-oklahoma-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-oregon-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-pennsylvania-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-south-carolina-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-south-dakota-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-tennessee-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-texas-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-utah-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-vermont-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-virginia-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-washington-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-wisconsin-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/national-ffa-organization-wyoming-ffa-association</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/society-for-science-find-a-society-affiliated-science-fair</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/yellowstone-writing-project-montana-state-university-youth-writi</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/governors-office-of-community-service-montana-youth-serve-montan</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1060,26 +1211,245 @@
   <url><loc>https://highschoolopportunity.org/opportunities/salk-institute-for-biological-studies-salk-education-outreach-hi</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/harvard-university-harvard-summer-school-high-school-programs</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/university-of-california-berkeley-uc-berkeley-pre-college-schola</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/close-up-foundation-close-up-washington-high-school-programs</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-alabama-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-alaska-science-olympiad-division-c</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-arizona-science-olympiad</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-arkansas-science-olympiad</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-southern-california-state-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-norcal-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-colorado-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-connecticut-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-delaware-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-washington-dc-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-florida-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-georgia-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-hawaii-state-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-idaho-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-illinois-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-indiana-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-iowa-science-olympiad</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-kansas-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-kentucky-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-louisiana-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-maine-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-maryland-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-massachusetts-state-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-michigan-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-minnesota-science-olympiad</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-mississippi-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-missouri-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-montana-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-nebraska-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-nevada-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-new-hampshire-science-olympiad</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-new-jersey-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-new-mexico-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-new-york-state-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-north-carolina-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-north-dakota-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-ohio-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-oklahoma-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-oregon-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-pennsylvania-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-rhode-island-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-south-carolina-science-olympiad</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-south-dakota-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-tennessee-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-texas-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-utah-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-vermont-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-virginia-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-washington-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-west-virginia-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-wisconsin-science-olympiad</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/science-olympiad-wyoming-science-olympiad</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/college-foundation-of-west-virginia-west-virginia-stem-scholarsh</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/west-virginia-state-university-aeop-high-school-internships-at-w</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/shoals-marine-laboratory-cornell-university-and-the-university-o</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/dartmouth-college-dartmouth-precollege-summer-scholars</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/new-hampshire-teen-institute-summer-leadership-program</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/prepareri-prepareri-internship-program</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/american-indian-college-fund-american-indian-college-fund-high-s</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/lewis-center-for-the-arts-princeton-university-princeton-univers</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/alabama-state-council-on-the-arts-poetry-out-loud-alabama</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/juneau-arts-and-humanities-council-poetry-out-loud-alaska</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/arizona-commission-on-the-arts-poetry-out-loud-arizona</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/arkansas-arts-council-poetry-out-loud-arkansas</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/california-arts-council-poetry-out-loud-california</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/colorado-creative-industries-poetry-out-loud-colorado</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/connecticut-office-of-the-arts-poetry-out-loud-connecticut</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/delaware-division-of-the-arts-poetry-out-loud-delaware</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/florida-division-of-arts-and-culture-poetry-out-loud-florida</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/alliance-theatre-poetry-out-loud-georgia</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/hawaii-state-foundation-on-culture-and-the-arts-poetry-out-loud</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/idaho-commission-on-the-arts-poetry-out-loud-idaho</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/illinois-arts-council-poetry-out-loud-illinois</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/indiana-arts-commission-poetry-out-loud-indiana</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/humanities-iowa-and-the-university-of-iowa-office-of-community-e</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/kansas-creative-arts-industries-commission-poetry-out-loud-kansa</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/kentucky-arts-council-poetry-out-loud-kentucky</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/louisiana-division-of-the-arts-poetry-out-loud-louisiana</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/maine-arts-commission-poetry-out-loud-maine</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/maryland-state-arts-council-poetry-out-loud-maryland</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/huntington-theatre-company-for-the-mass-cultural-council-poetry</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/michigan-humanities-poetry-out-loud-michigan</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/south-central-service-cooperative-for-the-minnesota-state-arts-b</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/mississippi-arts-commission-poetry-out-loud-mississippi</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/missouri-arts-council-poetry-out-loud-missouri</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/montana-arts-council-poetry-out-loud-montana</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nebraska-arts-council-poetry-out-loud-nebraska</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/nevada-arts-council-poetry-out-loud-nevada</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/new-hampshire-state-council-on-the-arts-poetry-out-loud-new-hamp</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/new-jersey-state-council-on-the-arts-poetry-out-loud-new-jersey</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/new-mexico-arts-poetry-out-loud-new-mexico</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/north-carolina-arts-council-and-childrens-theatre-of-charlotte-p</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/north-dakota-council-on-the-arts-poetry-out-loud-north-dakota</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ohio-arts-council-poetry-out-loud-ohio</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/oklahoma-a-schools-poetry-out-loud-oklahoma</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/oregon-arts-commission-poetry-out-loud-oregon</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/pennsylvania-council-on-the-arts-poetry-out-loud-pennsylvania</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/rhode-island-state-council-on-the-arts-poetry-out-loud-rhode-isl</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/south-carolina-arts-commission-poetry-out-loud-south-carolina</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/south-dakota-arts-council-poetry-out-loud-south-dakota</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/tennessee-arts-commission-poetry-out-loud-tennessee</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/texas-commission-on-the-arts-poetry-out-loud-texas</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/utah-division-of-arts-and-museums-poetry-out-loud-utah</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/the-flynn-with-the-vermont-arts-council-poetry-out-loud-vermont</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/virginia-commission-for-the-arts-poetry-out-loud-virginia</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/washington-state-arts-commission-poetry-out-loud-washington</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/west-virginia-state-arts-office-poetry-out-loud-west-virginia</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/wisconsin-arts-board-poetry-out-loud-wisconsin</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/wyoming-arts-council-poetry-out-loud-wyoming</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-alabama-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-arkansas-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-colorado-grow-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-florida-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-georgia-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-illinois-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-iowa-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-kansas-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-maryland-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-michigan-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-minnesota-youth-institutes</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-mississippi-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-missouri-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-nebraska-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-new-jersey-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-new-york-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-ohio-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-pennsylvania-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-texas-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/world-food-prize-foundation-wisconsin-youth-institute</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-alabama-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-arizona-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-california-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-colorado-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-connecticut-ymca-youth-and-government</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-delaware-ymca-youth-and-government</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-district-of-columbia-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-hawaii-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-illinois-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-indiana-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-iowa-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-kansas-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-kentucky-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-louisiana-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-maine-ymca-youth-and-government</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-maryland-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-massachusetts-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-michigan-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-minnesota-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-missouri-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-nebraska-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-new-mexico-ymca-youth-and-government</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-new-york-ymca-youth-and-government</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-ohio-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-oregon-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-pennsylvania-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-rhode-island-ymca-youth-and-government</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-south-carolina-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-tennessee-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-texas-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-utah-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/ymca-washington-ymca-youth-and-government</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ymca-wisconsin-ymca-youth-and-government</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-arkansas-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-florida-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-georgia-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-idaho-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-iowa-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-kansas-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-kentucky-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-louisiana-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-michigan-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-minnesota-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-mississippi-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-missouri-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-montana-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-nebraska-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-new-york-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-ohio-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-oklahoma-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-pennsylvania-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-south-carolina-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-tennessee-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-texas-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-utah-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-virginia-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-west-virginia-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/ncf-envirothon-wisconsin-envirothon</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-alabama-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-alaska-regional-science-bowl</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-arizona-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-arkansas-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-california-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-colorado-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-connecticut-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-delaware-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-district-of-columbia-regional-science-b</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-florida-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-georgia-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-hawaii-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-idaho-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-illinois-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-indiana-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-iowa-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-kansas-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-kentucky-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-louisiana-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-maine-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-maryland-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-massachusetts-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-michigan-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-minnesota-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-mississippi-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-missouri-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-montana-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-nebraska-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-nevada-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-new-hampshire-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-new-jersey-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-new-mexico-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-new-york-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-north-carolina-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-north-dakota-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-ohio-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-oklahoma-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-oregon-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-pennsylvania-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-rhode-island-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-south-carolina-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-south-dakota-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-tennessee-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-texas-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-utah-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-vermont-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-virginia-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-washington-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-west-virginia-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-wisconsin-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/u-s-department-of-energy-wyoming-regional-science-bowl</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/upmc-hillman-cancer-center-upmc-hillman-cancer-center-academy</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/the-hormel-institute-university-of-minnesota-high-school-summer</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/lsu-lcmc-health-cancer-center-cancer-center-summer-research-inte</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1093,6 +1463,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/north-dakota-state-university-north-dakota-governors-school</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/naqt-national-academic-quiz-tournaments</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/future-problem-solving-program-international-global-issues-probl</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/odyssey-of-the-mind-odyssey-of-the-mind</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/vermont-student-assistance-corporation-vsac-unified-scholarship</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/new-hampshire-charitable-foundation-new-hampshire-charitable-fou</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nevada-legislature-nevada-youth-legislature</loc><lastmod>2026-09-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1114,8 +1485,10 @@
   <url><loc>https://highschoolopportunity.org/opportunities/edison-scholars-program</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/sachs-foundation-undergraduate-scholarship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/esu-national-shakespeare-competition</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/quill-and-scroll-writing-visual-multimedia-contest</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/all-american-high-school-film-festival</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/seo-scholars</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/california-academy-of-sciences-careers-in-science</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/field-museum-high-school-science-and-digital-learning-internship</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/stanford-spinwip</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/smash-academy</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1127,6 +1500,7 @@
   <url><loc>https://highschoolopportunity.org/opportunities/naacp-act-so</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/bgca-youth-of-the-year</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/mfa-boston-teen-arts-council</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://highschoolopportunity.org/opportunities/high-museum-teen-leadership-council</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/nga-teen-leadership-collective</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/johns-hopkins-summer-jobs-program</loc><lastmod>2026-10-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://highschoolopportunity.org/opportunities/merit-health-leadership-academy</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
