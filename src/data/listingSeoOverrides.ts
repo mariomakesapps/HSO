@@ -1,5 +1,5 @@
 import { allOpportunities } from "@/data/opportunities";
-import { OCT2026_LISTING_SEO, OCT2026_NOINDEX, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
+import { OCT2026_LISTING_SEO, OCT2026_PAGE_SEO } from "@/data/hsoUpdateOct2026.generated";
 import { OCT17_LISTING_SEO } from "@/data/hsoUpdateOct17.generated";
 import { programName } from "@/lib/listingSeo";
 
@@ -14,11 +14,12 @@ import { programName } from "@/lib/listingSeo";
  *
  * - REVIEWED_TITLES: the newest reviewed title (Oct 17 over Oct 2026), only
  *   where programName() would use it;
- * - NOINDEX_IDS: listings the review kept out of Google, only those still in
- *   the catalogue;
  * - PAGE_SEO: reviewed title and description overrides for hub pages.
  *
- * Production client builds replace this module with the same three tables as
+ * (The review also listed listings to keep out of Google; since December 2026
+ * every listing is indexable, so that list is no longer used.)
+ *
+ * Production client builds replace this module with the same two tables as
  * precompiled JSON (hso-precompiled-catalogue plugin in vite.config.ts), so
  * browsers never download the review files. Dev, tests and the prerender run
  * this code directly, from the same catalogue.
@@ -32,7 +33,5 @@ for (const o of allOpportunities) {
 
 export const REVIEWED_TITLES: Readonly<Record<string, string>> = REVIEWED;
 
-const catalogueIds = new Set(allOpportunities.map((o) => o.id));
-export const NOINDEX_IDS: ReadonlySet<string> = new Set([...OCT2026_NOINDEX].filter((id) => catalogueIds.has(id)));
 
 export const PAGE_SEO: Readonly<Record<string, [string | null, string | null]>> = OCT2026_PAGE_SEO;

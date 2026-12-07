@@ -4,7 +4,7 @@ import { NYC_META, NYC_PATH, isBulkDirectoryImport, nycFeatured } from "@/lib/ny
 import { GUIDES, guideYear, type Guide } from "@/lib/guides";
 import { stateHubs, stateListings, type StateHub } from "@/lib/states";
 import { REMOTE_META, REMOTE_PATH, remoteOpportunities } from "@/lib/remote";
-import { NOINDEX_IDS, PAGE_SEO, REVIEWED_TITLES } from "@/data/listingSeoOverrides";
+import { PAGE_SEO, REVIEWED_TITLES } from "@/data/listingSeoOverrides";
 import { DEADLINES_META, DEADLINES_PATH, deadlineBuckets } from "@/lib/deadlines";
 import { descriptionKey, listingDescription, listingTitle, orgShortName, todayIso } from "@/lib/listingSeo";
 import { listingPageFaqs } from "@/lib/listingContent";
@@ -82,11 +82,9 @@ function monthsSentence(stats: HubStats): string {
 }
 
 /**
- * Indexing quality gate for opportunity pages: only index listings that are
- * U.S.-eligible, have a working direct link, carry complete core fields, and
- * are not flagged for manual review. Thin or broken listings are noindexed so
- * they do not dilute the site's overall quality signals. Repeated state-chapter
- * copy and non-high-school rows (NOINDEX_IDS) stay live but out of Google.
+ * Indexing gate for opportunity pages: every listing is indexable unless it is
+ * broken for a visitor: missing core fields, no working official link, flagged
+ * for manual review, or a bulk directory import with no page of its own.
  *
  * This is the one indexing rule: the robots tag, the sitemap, related listings,
  * sub-hubs and the hub link lists all use it, so they always agree.
@@ -105,7 +103,6 @@ export function isOpportunityIndexable(opp: Opportunity): boolean {
 
 /** The indexing checks: U.S. row, core fields, working link, not under review. */
 function passesBaseIndexChecks(opp: Opportunity): boolean {
-  if (NOINDEX_IDS.has(opp.id)) return false;
   const hasCoreFields = !!(opp.title && opp.org && opp.location && opp.blurb);
   const linkOk =
     !!opp.url && opp.url.startsWith("http") && opp.url !== "#" && opp.link_quality !== "broken";

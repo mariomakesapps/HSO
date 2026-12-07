@@ -51,7 +51,7 @@ function seoPrerenderPlugin(): Plugin {
  * every dated update file just to read their keys, is replaced the same way by
  * its finished id -> date table plus listingDatesModel.ts, and
  * src/data/listingSeoOverrides.ts, which reads the ~950 KB October 2026 review
- * files for three small tables, is replaced by those tables. The records are
+ * files for two small tables, is replaced by those tables. The records are
  * identical to what the pipeline produces, which is also what the prerendered
  * pages and sitemaps use.
  *
@@ -109,7 +109,6 @@ function precompiledCataloguePlugin(): Plugin {
         return [
           `const T = JSON.parse(${JSON.stringify(built.listingSeo)});`,
           `export const REVIEWED_TITLES = T.reviewedTitles;`,
-          `export const NOINDEX_IDS = new Set(T.noindex);`,
           `export const PAGE_SEO = T.pageSeo;`,
         ].join("\n");
       }
