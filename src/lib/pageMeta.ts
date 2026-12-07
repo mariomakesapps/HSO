@@ -13,6 +13,7 @@ import { curatedCollections, type CuratedCollection } from "@/data/curatedCollec
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
 import { academicCycle, hubFaqs, hubStats, type HubStats } from "@/lib/hubStats";
 import { PROGRAM_FAMILIES, PROGRAMS_PATH, programFamilyPath, type ProgramFamily } from "@/lib/programFamilies";
+import { CHAPTER_DETAILS } from "@/data/chapterDetails.generated";
 import { DEFAULT_OG_IMAGE, SITE_URL, STATIC_PAGE_META, type PageMeta } from "@/lib/staticPageMeta";
 
 // The fixed pages' metadata lives in staticPageMeta.ts (no catalogue import); re-exported here.
@@ -177,6 +178,45 @@ function descriptionCollides(opp: Opportunity, today: string): boolean {
   return result;
 }
 
+/** Sentences of a paragraph, not split after abbreviations such as "St.", "D.C." or "p.m.". */
+function sentencesOf(text: string): string[] {
+  const out: string[] = [];
+  let start = 0;
+  const re = /[.!?](?=\s+[A-Z0-9"“])/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    const before = text.slice(Math.max(0, m.index - 4), m.index + 1);
+    if (/(\bSt|\bMt|\bDr|D\.C|U\.S|a\.m|p\.m|\bNo)\.$/.test(before)) continue;
+    out.push(text.slice(start, m.index + 1).trim());
+    start = m.index + 1;
+  }
+  const rest = text.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+/**
+ * A state chapter's snippet, from its own verified detail (chapterDetails.generated.ts)
+ * instead of the national blurb every chapter shares: its dates, host and place first.
+ * Undefined for listings without chapter detail.
+ */
+function chapterDescription(opp: Opportunity): string | undefined {
+  const detail = CHAPTER_DETAILS[opp.id];
+  if (!detail) return undefined;
+  const sentences = sentencesOf(detail.body.join(" "));
+  let first = sentences[0];
+  if (!first || first.length > DESCRIPTION_RANGE[1]) return undefined;
+  if (!first.toLowerCase().includes(opp.title.toLowerCase())) {
+    const named = `${opp.title}: ${first}`;
+    if (named.length <= DESCRIPTION_RANGE[1]) first = named;
+  }
+  return fitDescription([
+    first,
+    ...sentences.slice(1, 3),
+    ["Who can apply, cost, how to apply and the official link.", "Who can apply, cost and how to apply.", "Cost and how to apply."],
+  ]);
+}
+
 export function opportunityMeta(opp: Opportunity): PageMeta {
   const url = `${SITE_URL}${opportunityPath(opp.id)}`;
   const today = todayIso();
@@ -196,7 +236,7 @@ export function opportunityMeta(opp: Opportunity): PageMeta {
     }),
     // Listings that share a blurb would share a snippet: lead with their own name.
     // A snippet that would duplicate another listing's leads with its own name.
-    description: listingDescription(
+    description: chapterDescription(opp) ?? listingDescription(
       opp,
       today,
       descriptionCollides(opp, today)
