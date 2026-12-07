@@ -60,6 +60,8 @@ async function loadRouteData(root) {
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
         export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
         export { listingDataTag } from "@/lib/embeddedListing";
+        export { chapterDetailTag } from "@/lib/embeddedChapterDetail";
+        export { CHAPTER_DETAILS } from "@/data/chapterDetails.generated";
         export { hubTopTag, pageDataTag } from "@/lib/embeddedPageData";
         export { homeTop } from "@/lib/homeTopData";
         export { categoryTop, subHubTop, stateTop, guideTop } from "@/lib/hubTops";
@@ -1011,7 +1013,7 @@ export async function prerender({ root, distDir }) {
       meta: data.opportunityMeta(opp),
       body: opportunityBody(opp, data),
       page: "OpportunityDetail",
-      extraHead: data.listingDataTag(opp),
+      extraHead: data.listingDataTag(opp) + data.chapterDetailTag(opp.id, data.CHAPTER_DETAILS[opp.id]),
     });
   }
 

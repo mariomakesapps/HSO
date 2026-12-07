@@ -34,4 +34,13 @@ export const DEC07_FIXES: Record<string, Partial<Opportunity>> = {
   "u-s-department-of-energy-virginia-regional-science-bowl": { cost: "Free" },
   "u-s-department-of-energy-west-virginia-regional-science-bowl": { cost: "Free" },
   "u-s-department-of-energy-wyoming-regional-science-bowl": { cost: "Free" },
+  // https://www.worldfoodprize.org/youth-programs/youth-institutes/florida/ (read 2026-12-07) | "Date: July 11-16, 2027 & July 18-23, 2027 Venue: University of Florida"
+  // "Applications include a response to an essay prompt, letter of recommendation, high school transcript, and applicant information."
+  // "Cost: There is a $550 registration fee to participate in the Institute." "Eligibility: Eleventh and twelfth grade students are eligible to participate in the Florida Youth Institute."
+  // The listing called it a free one-day institute for grades 9-12, which is how the other states' Youth Institutes run, not Florida's.
+  "world-food-prize-foundation-florida-youth-institute": {
+    cost: "Paid",
+    grades: [11, 12],
+    blurb: "World Food Prize Foundation Youth Institute at the University of Florida in Gainesville for students in grades 11 and 12, run as two six-day sessions in July. Students apply with an essay, a recommendation and a transcript, research a global food-security problem and present it to agriculture experts, and can then be invited to the Global Youth Institute in Des Moines. The registration fee is $550.",
+  },
 };

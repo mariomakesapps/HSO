@@ -69,6 +69,8 @@ function precompiledCataloguePlugin(): Plugin {
     "@/data/listingDates": "\0hso-precompiled-listing-dates",
     [data("listingSeoOverrides")]: "\0hso-precompiled-listing-seo",
     "@/data/listingSeoOverrides": "\0hso-precompiled-listing-seo",
+    [data("chapterDetails.generated")]: "\0hso-embedded-chapter-detail",
+    "@/data/chapterDetails.generated": "\0hso-embedded-chapter-detail",
   };
   let built: { opportunities: string; lastChanged: string; listingSeo: string } | null = null;
   let ssr = false;
@@ -103,6 +105,21 @@ function precompiledCataloguePlugin(): Plugin {
           `import { makeListingDates } from ${JSON.stringify(data("listingDatesModel.ts"))};`,
           `export const LAST_CHANGED = JSON.parse(${JSON.stringify(built.lastChanged)});`,
           `export const { listingLastModified, latestLastModified } = makeListingDates(LAST_CHANGED);`,
+        ].join("\n");
+      }
+      if (id === "\0hso-embedded-chapter-detail") {
+        // Only the detail of the listing this page was loaded on, from its prerendered head
+        // (src/lib/embeddedChapterDetail.ts), so no page downloads every chapter's text.
+        return [
+          `import { CHAPTER_DETAIL_TAG_ID } from ${JSON.stringify(path.resolve(root, "src/lib/embeddedChapterDetail.ts"))};`,
+          `let own;`,
+          `function read() {`,
+          `  if (own !== undefined) return own;`,
+          `  own = null;`,
+          `  try { const t = typeof document === "undefined" ? null : document.getElementById(CHAPTER_DETAIL_TAG_ID)?.textContent; if (t) own = JSON.parse(t); } catch { own = null; }`,
+          `  return own;`,
+          `}`,
+          `export const CHAPTER_DETAILS = new Proxy({}, { get: (_, id) => { const e = read(); return e && e.id === id ? e.detail : undefined; } });`,
         ].join("\n");
       }
       if (id === "\0hso-precompiled-listing-seo") {

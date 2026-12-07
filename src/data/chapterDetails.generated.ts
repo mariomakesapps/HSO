@@ -785,13 +785,13 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
   },
   /* "Regional Event Information 02/20/2027 Maximum Number of Teams: 32 Maximum Number of Teams per School: 2 Registration Fee: n/a Hosted by: Princeton Plasma Physics Laboratory States and/or Counties Served Delaware New Jersey Location Princeton Plasma Physics Laboratory 100 Stellarator Road Princeton, New Jersey 08540-6655" */
   "u-s-department-of-energy-delaware-regional-science-bowl": {
-    body: ["The 2027 New Jersey High School Regional Science Bowl is on February 20, 2027 at Princeton Plasma Physics Laboratory in Princeton, New Jersey. It serves Delaware and New Jersey.", "Up to 32 teams can compete, with at most 2 teams from one school."],
+    body: ["Delaware has no regional of its own: Delaware schools compete in the New Jersey High School Regional Science Bowl, which in 2027 is on February 20 at Princeton Plasma Physics Laboratory in Princeton, New Jersey.", "Up to 32 teams can compete, with at most 2 teams from one school."],
     cost: "No registration fee.",
     source: { url: "https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/DE_NJ_New-Jersey-High-School-Regional-Science-Bowl", checked: CHECKED },
   },
   /* "Regional Event Information January 23, 2027 Maximum Number of Teams: 48 Maximum Number of Teams per School: 3 Registration Fee: n/a Hosted by: Montgomery College States and/or Counties Served Washington, DC Maryland: All Counties Location Montgomery College 51 Mannakee Street Rockville, Maryland 20850" */
   "u-s-department-of-energy-district-of-columbia-regional-science-b": {
-    body: ["The 2027 Maryland/District of Columbia High School Regional Science Bowl is on January 23, 2027 at Montgomery College in Rockville, Maryland. It serves Washington, D.C. and all of Maryland.", "Up to 48 teams can compete, with at most 3 teams from one school."],
+    body: ["Washington, D.C. shares its regional with Maryland: D.C. schools compete in the Maryland/District of Columbia High School Regional Science Bowl, which in 2027 is on January 23 at Montgomery College in Rockville, Maryland.", "Up to 48 teams can compete, with at most 3 teams from one school."],
     cost: "No registration fee.",
     source: { url: "https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/MD_DC_Maryland-DC-Regional-High-School-Science-Bowl", checked: CHECKED },
   },
@@ -1029,5 +1029,559 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
     body: ["The 2027 New Jersey High School Regional Science Bowl is on February 20, 2027 at Princeton Plasma Physics Laboratory in Princeton, New Jersey. It serves Delaware and New Jersey.", "Up to 32 teams can compete, with at most 2 teams from one school."],
     cost: "No registration fee.",
     source: { url: "https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/DE_NJ_New-Jersey-High-School-Regional-Science-Bowl", checked: CHECKED },
+  },
+
+  /* ---------------- FFA state associations ---------------- */
+
+  /* "FFA is Leading the Future of Alabama Agriculture 32,611 Members" */
+  "national-ffa-organization-alabama-ffa-association": {
+    body: ["The Alabama FFA Association has 32,611 members."],
+    source: { url: "https://alabamaffa.org/", checked: CHECKED },
+  },
+  /* "99th Arkansas FFA Convention & Expo APRIL 20-22, 2026 | HOT SPRINGS CONVENTION CENTER Arkansas FFA Association hosts a three-day annual convention for 3,500 attendees featuring an arena production, expo, workshops, and career & leadership development contests." "Arkansas FFA by the Numbers 18,228 FFA Members 338 Ag Science Teachers 217 FFA Chapters 16 Past National FFA Officers" */
+  "national-ffa-organization-arkansas-ffa-association": {
+    body: [
+      "Arkansas FFA has 18,228 members in 217 chapters, taught by 338 agricultural science teachers, and 16 Arkansas members have gone on to be national FFA officers.",
+      "Its three-day state convention, about 3,500 attendees with an expo, workshops and career and leadership contests, was held for the 99th time on April 20 to 22, 2026, at the Hot Springs Convention Center.",
+    ],
+    source: { url: "https://arkansasffa.org/", checked: CHECKED },
+  },
+  /* "Dare To Do More is the official 2026–2027 theme for the Delaware FFA Association." */
+  "national-ffa-organization-delaware-ffa-association": {
+    body: ["The Delaware FFA Association's theme for 2026–27 is “Dare To Do More”."],
+    source: { url: "https://delawareffa.org/", checked: CHECKED },
+  },
+  /* "The Iowa FFA Association was organized by delegates from 23 schools at Iowa State College on May 17, 1929" "285 Agriculture education programs in Iowa in 2023-2024." "Earned $43.2 million from SAE projects" (Iowa agricultural education students, 2024) */
+  "national-ffa-organization-iowa-ffa-association": {
+    body: ["The Iowa FFA Association was organized by delegates from 23 schools at Iowa State College on May 17, 1929. Iowa had 285 agricultural education programs in 2023–24, and in 2024 its students earned $43.2 million from their supervised agricultural experience (SAE) projects."],
+    source: { url: "https://www.iowaffa.com/", checked: CHECKED },
+  },
+  /* "The Kansas FFA has nearly 15,000 members and is growing." "DECEMBER 9 Leadership School: Conduct of Meetings FORT HAYS STATE UNIVERSITY, HAYS" */
+  "national-ffa-organization-kansas-ffa-association": {
+    body: ["The Kansas FFA has nearly 15,000 members. Its winter Leadership School contests, such as Conduct of Meetings and Senior Parliamentary Procedure, are held at Fort Hays State University in Hays."],
+    source: { url: "https://ksffa.org/", checked: CHECKED },
+  },
+  /* "Kentucky drivers donated more than $940,000 to benefit youth in agriculture through the 2026 [Kentucky Ag Tag]" "Ten Kentucky FFA Chapters Awarded $15,000 to Fight Food Insecurity" */
+  "national-ffa-organization-kentucky-ffa-association": {
+    body: ["Kentucky drivers donated more than $940,000 to youth agriculture programs through the 2026 Kentucky Ag Tag, and the Kentucky FFA Foundation funds chapter grants such as the $15,000 shared by ten chapters to fight food insecurity."],
+    source: { url: "https://kyffa.org/", checked: CHECKED },
+  },
+  /* "Maine FFA has 417 members, with chapters located throughout the state. The association is led by a team of student officers." "FFA Day and Maine Day at the Eastern States Expo in Springfield, Massachusetts" */
+  "national-ffa-organization-maine-ffa-association": {
+    body: ["Maine FFA has 417 members in chapters around the state and is led by a team of student officers. Its year includes FFA Day at the Eastern States Exposition in Springfield, Massachusetts."],
+    source: { url: "https://www.maine.gov/doe/learning/ffa", checked: CHECKED },
+  },
+  /* "2026-2027 Theme: Discover Maryland FFA" "Theme for the 99th MD FFA State Convention" "22 JANUARY 2027 5:00pm DUE: MD FFA Day In Annapolis Registration" */
+  "national-ffa-organization-maryland-ffa-association": {
+    body: ["“Discover Maryland FFA” is the theme of the 99th Maryland FFA State Convention. Registration for MD FFA Day in Annapolis is due at 5:00 p.m. on January 22, 2027."],
+    source: { url: "https://mdffa.org/", checked: CHECKED },
+  },
+  /* "MARCH 10-12 State Convention Experience three days of recognition, leadership, inspiration, and Michigan FFA tradition. JAN 6-8, 2027 Regional Update Meetings JAN 13, 2027 Star Candidate Interviews JAN 14-16, 2027 Winter Professional Development Institute" "480 Wilson Road Rm 148 Natural Resources Michigan State University East Lansing" */
+  "national-ffa-organization-michigan-ffa-association": {
+    body: ["Michigan FFA is based at Michigan State University in East Lansing. Its three-day state convention is March 10 to 12, after the Winter Professional Development Institute on January 14 to 16, 2027."],
+    source: { url: "https://www.michiganffa.org/", checked: CHECKED },
+  },
+  /* "09 JAN 2027 PUBLIC SPEAKING INSTITUTE DARR AG CENTER, MISSOURI STATE UNIVERSITY - SPRINGFIELD 16 JAN 2027 PUBLIC SPEAKING INSTITUTE BRADFORD RESEARCH FARM, COLUMBIA" "Join former National FFA officer and speech trainer, Andrew McCrea" */
+  "national-ffa-organization-missouri-ffa-association": {
+    body: ["Missouri FFA's 2027 Public Speaking Institute, led by former national FFA officer Andrew McCrea, runs on January 9 at Missouri State University's Darr Agricultural Center in Springfield and January 16 at the Bradford Research Farm in Columbia."],
+    source: { url: "https://missouriffa.org/", checked: CHECKED },
+  },
+  /* "6,684 Montana FFA Members 109 Montana FFA Chapters 126 Agricultural Teachers $5,040,605 Economic Impact of FFA Members Supervised Agricultural Experiences" "MONTANA FFA AG EXPO Sponsored by Montana John Deere Dealers November 12 – 14, 2026 MSU Strand Union Building & Gallatin County Fairgrounds Bozeman, MT" */
+  "national-ffa-organization-montana-ffa-association": {
+    body: ["Montana FFA has 6,684 members in 109 chapters with 126 agricultural teachers, and its members' supervised agricultural experiences had an economic impact of $5,040,605. The Montana FFA Ag Expo is held in Bozeman each November."],
+    source: { url: "https://montanaffa.org/", checked: CHECKED },
+  },
+  /* "FEB 5 New SAE Awards Program Deadlines February 5 2027, Noon CST" "JAN 27 Optional State Officer Candidate Informational Zoom Meeting FEB 1 Delegate Items Submitted" */
+  "national-ffa-organization-nebraska-ffa-association": {
+    body: ["Nebraska FFA's new SAE awards program has its deadline at noon CST on February 5, 2027, and chapters submit their state convention delegate items by February 1."],
+    source: { url: "https://neaged.org/", checked: CHECKED },
+  },
+  /* "NEW YORK AGRICULTURAL EDUCATION OUTREACH, 300 KENNEDY HALL - 3RD FLOOR, CORNELL UNIVERSITY , ITHACA, NY" */
+  "national-ffa-organization-new-york-ffa-association": {
+    body: ["The New York FFA Association is run with New York Agricultural Education Outreach at Cornell University in Ithaca."],
+    source: { url: "https://www.nysffa.org/", checked: CHECKED },
+  },
+  /* "Honorary State Degree Award Application Deadline Jan 11, 2027" "Washington Leadership Conference Scholarship Application Deadline" (Mon, Jan 18) "Camp Staff Applications Due Jan 20, 2027" "Campus Box 7654 Raleigh, NC 27695" */
+  "national-ffa-organization-north-carolina-ffa-association": {
+    body: ["North Carolina FFA is based in Raleigh. Members can apply for a Washington Leadership Conference scholarship by January 18, 2027, and to work on the state FFA camp staff by January 20, 2027."],
+    source: { url: "https://www.ncffa.org/", checked: CHECKED },
+  },
+  /* "[The North Dakota FFA] Association has 8,000 members in 95 chapters throughout North Dakota." "State LDE Day December 14, 2026" */
+  "national-ffa-organization-north-dakota-ffa-association": {
+    body: ["The North Dakota FFA Association has 8,000 members in 95 chapters. Its State LDE (leadership development event) Day is December 14, 2026."],
+    source: { url: "https://www.ndffa.org/", checked: CHECKED },
+  },
+  /* "SC FFA 2025-2026 SC FFA Membership: 14,416 125 FFA Chapters 23 Middle school FFA programs 31 CDE's offered" "SC FFA Association | P.O. Box 1746, Clemson, SC" */
+  "national-ffa-organization-south-carolina-ffa-association": {
+    body: ["South Carolina FFA, run through Clemson University, had 14,416 members in 125 chapters in 2025–26, plus 23 middle school programs. It offers 31 career development events."],
+    source: { url: "https://www.clemson.edu/extension/scaged/ffa/index.html", checked: CHECKED },
+  },
+  /* "Training and developing leaders in agriculture since 1927, Camp Clements is the oldest state FFA camp in the nation." "$250,000 Raised for Tennessee FFA Programs" (ham breakfast) */
+  "national-ffa-organization-tennessee-ffa-association": {
+    body: ["Tennessee FFA's Camp Clements has trained leaders in agriculture since 1927 and is the oldest state FFA camp in the nation."],
+    source: { url: "https://tnffa.org/", checked: CHECKED },
+  },
+  /* "96TH WASHINGTON FFA CONVENTION & EXPO May 14-16, 2026 Pullman, WA" */
+  "national-ffa-organization-washington-ffa-association": {
+    body: ["The 96th Washington FFA Convention & Expo was held May 14 to 16, 2026, in Pullman."],
+    source: { url: "https://washingtonffa.org/", checked: CHECKED },
+  },
+  /* "Find out about the events and honors taking place at the 97th Wisconsin FFA Convention." */
+  "national-ffa-organization-wisconsin-ffa-association": {
+    body: ["Wisconsin FFA held its 97th state convention in 2026; its chapters can also apply for Wisconsin FFA Foundation chapter grants."],
+    source: { url: "https://wisconsinaged.org/", checked: CHECKED },
+  },
+  /* "64 CHAPTERS More than 4,606 WYOMING MEMBERS" */
+  "national-ffa-organization-wyoming-ffa-association": {
+    body: ["Wyoming FFA has more than 4,600 members in 64 chapters."],
+    source: { url: "https://wyffa.org/", checked: CHECKED },
+  },
+
+  /* ---------------- SkillsUSA state associations ---------------- */
+
+  /* "STATE COMPETITION MARCH 24-26, 2027 Location to be updated shortly!" "students qualified for the national SkillsUSA competition this year ... Raising money for attendance—$3,000 per student" */
+  "skillsusa-alaska-skillsusa": {
+    body: ["SkillsUSA Alaska's 2027 state competition is March 24 to 26, 2027; the location has not been announced. Students who qualify for nationals have had to raise about $3,000 each to attend."],
+    source: { url: "https://skillsalaska.com/", checked: CHECKED },
+  },
+  /* "Join us in Pueblo for Colorado's annual State Leadership & Skills Conference! April 6-8, 2027" */
+  "skillsusa-colorado-skillsusa": {
+    body: ["SkillsUSA Colorado's 2027 State Leadership & Skills Conference is April 6 to 8, 2027, in Pueblo."],
+    source: { url: "https://www.skillsusaco.org/", checked: CHECKED },
+  },
+  /* "SkillsUSA Hawaii offers 17 contests for members in good standing with National SkillsUSA. SkillsUSA Hawaii membership is open to a public school student who is presently enrolled in a CTE course related to the competitive event." "In 1997 the expansion of SkillsUSA Hawaii would be introduced into the middle school program" */
+  "skillsusa-hawaii-skillsusa": {
+    body: ["SkillsUSA Hawaii offers 17 contests. Membership is open to public school students currently enrolled in a career and technical education course related to the contest they enter."],
+    source: { url: "https://sites.google.com/k12.hi.us/hawaii-state-ctso/skillsusa", checked: CHECKED },
+  },
+  /* "SkillsUSA Kansas State Leadership and Skills Conference When April 26-28, 2027 Where Hutchinson, KS" "Fall Leadership Conference When Oct. 23-24, 2026 Where Wheat State Retreat Center, Augusta, KS" */
+  "skillsusa-kansas-skillsusa": {
+    body: ["SkillsUSA Kansas's 2027 State Leadership and Skills Conference is April 26 to 28, 2027, in Hutchinson. Its Fall Leadership Conference is held at the Wheat State Retreat Center in Augusta."],
+    source: { url: "https://www.skillsusakansas.org/", checked: CHECKED },
+  },
+  /* "STATE LEADERSHIP CONFERENCE: March 22nd-25th, 2027 Crowne Plaza, Louisville, KY" "Become A State Officer For 2027-28" */
+  "skillsusa-kentucky-skillsusa": {
+    body: ["SkillsUSA Kentucky's 2027 State Leadership Conference is March 22 to 25, 2027, at the Crowne Plaza in Louisville. Members can also apply to be a state officer for 2027–28."],
+    source: { url: "https://www.skillsusaky.com/", checked: CHECKED },
+  },
+  /* "Jumpstart The state-wide Jump Start Conference is SkillsUSA Maine's kick-off event for school-yea[r]" "The SkillsUSA Championships we believe is the state's largest hands-on workforce development event for middle-school, high school and college/postsecondary students enrolled in career and technical education programs." */
+  "skillsusa-maine-skillsusa": {
+    body: ["SkillsUSA Maine's year starts with the statewide Jump Start Conference and ends with the State Leadership and Skills Conference, which it describes as Maine's largest hands-on workforce development event for career and technical education students."],
+    source: { url: "https://www.skillsusamaine.org/", checked: CHECKED },
+  },
+  /* "State Conference March 31 - April 2, 2027 ... Hershey, PA" */
+  "skillsusa-pennsylvania-skillsusa": {
+    body: ["SkillsUSA Pennsylvania's 2027 state conference is March 31 to April 2, 2027, in Hershey."],
+    source: { url: "https://www.skillsusapa.org/", checked: CHECKED },
+  },
+  /* "District Contest Registration NOW OPEN!" "SkillsUSA Texas District Officer applications for the 2027–2028 school year are NOW OPEN!" */
+  "skillsusa-texas-skillsusa": {
+    body: ["SkillsUSA Texas members compete first at district contests, which are open for registration, before the state conference. District officer applications for 2027–28 are open."],
+    source: { url: "https://skillsusatx.org/", checked: CHECKED },
+  },
+  /* "Join us for the 2026 SkillsUSA Vermont Fall Conference! Date: Thursday, November 5, 2026 Time: 8:30 AM - Noon Location: VTSU Randolph Cost: $25 per person" "Students do not need to be SkillsUSA members to attend" */
+  "skillsusa-vermont-skillsusa": {
+    body: ["SkillsUSA Vermont's fall conference, open to students who are not yet members, was held on November 5, 2026 at VTSU Randolph for $25 a person."],
+    source: { url: "https://www.skillsusavermont.org/", checked: CHECKED },
+  },
+  /* "12,000+ STUDENT MEMBERS 100+ COMPETITION AREAS 60 YEARS OF IMPACT" "State Leadership Conference and Skills Championship March 8–10, 2027 Virginia Beach Convention Center, Virginia Beach, VA" */
+  "skillsusa-virginia-skillsusa": {
+    body: ["SkillsUSA Virginia has more than 12,000 student members and over 100 competition areas. Its 2027 State Leadership Conference and Skills Championship is March 8 to 10, 2027, at the Virginia Beach Convention Center."],
+    source: { url: "https://skillsusava.org/", checked: CHECKED },
+  },
+  /* "970+ members and growing Outstanding Career and Technical Education Students in middle school, high school, and college/post secondary across Wyoming." */
+  "skillsusa-wyoming-skillsusa": {
+    body: ["SkillsUSA Wyoming has more than 970 members across middle school, high school and college career and technical education programs."],
+    source: { url: "https://www.skillsusawyoming.org/", checked: CHECKED },
+  },
+
+  /* ---------------- Envirothon (state competitions) ---------------- */
+
+  /* "2027 State Contest Wednesday, April 14, 2027 at the Heifer Ranch Center for Regenerative Agriculture 55 Heifer Road, Perryville" "Register for the Arkansas Envirothon State Competition by March 1, 2027 and pay $100 registration fee" "If more than 20 teams register, then an online test will be held. The top 20 teams will be invited to compete at the in-person state contest." */
+  "ncf-envirothon-arkansas-envirothon": {
+    body: ["The 2027 Arkansas Envirothon state contest is on Wednesday, April 14, 2027 at the Heifer Ranch Center for Regenerative Agriculture in Perryville. If more than 20 teams register, an online test decides which 20 compete in person."],
+    cost: "A $100 team registration fee.",
+    howToApply: ["Register your team and pay the fee by March 1, 2027."],
+    source: { url: "https://www.arkansasenvirothon.net/", checked: CHECKED },
+  },
+  /* "TRAINING DAY: October 28, 2026 Willard Kimsey Environmental Education Center 1630 Clary Connector Eastanollee, GA" "COMPETITION: April 27, 2027 Tugaloo State Park 1684 Tugaloo State Park Rd. Lavonia, GA" "Registration Fee: $250" "Registration Deadline March 20, 2027 (Late registration may result in your team not being counted for lunch or receiving a t-shirt.)" "1st Place Team will advance to Nationals in Maryland!" */
+  "ncf-envirothon-georgia-envirothon": {
+    body: ["The 2027 Georgia Envirothon competition is on April 27, 2027 at Tugaloo State Park in Lavonia, and the first-place team goes on to the national competition in Maryland."],
+    cost: "A $250 team registration fee.",
+    howToApply: ["Register your team by March 20, 2027; late teams may miss lunch and t-shirts."],
+    source: { url: "https://www.gaenvirothon.com/", checked: CHECKED },
+  },
+  /* "For the third consecutive year St. John's Academy in Mitchell County won the Kansas Envirothon and represented Kansas at the [National Conservation Foundation Envirothon]" (posted July 27, 2026) */
+  "ncf-envirothon-kansas-envirothon": {
+    body: ["The Kansas Envirothon is run by the Kansas Association of Conservation Districts. In 2026, St. John's Academy in Mitchell County won it for the third year in a row and represented Kansas at the national competition."],
+    source: { url: "https://www.kacd.net/envirothon.cfm", checked: CHECKED },
+  },
+  /* "The state Envirothon will be held in May 2027 at the Kentucky FFA Leadership Training Center. The winner of the Kentucky Envirothon will go on to compete at the North American Envirothon" "Kentucky Envirothon is made possible by Kentucky Association of Conservation Districts" */
+  "ncf-envirothon-kentucky-envirothon": {
+    body: ["The 2027 Kentucky Envirothon is in May 2027 at the Kentucky FFA Leadership Training Center, and the winner goes on to the North American Envirothon."],
+    source: { url: "https://eec.ky.gov/Natural-Resources/Conservation/Pages/Envirothon.aspx", checked: CHECKED },
+  },
+  /* "The 2027 competition will be held on Wednesday, March 24th, 2027." "Louisiana Envirothon will hold training sessions where team members and advisors can meet with station mas[ters]" "Travel costs will be covered if sponsorship funding is available." "Five students who are from the same school or are associated with an organized group (i.e. FFA, 4-H, science club" */
+  "ncf-envirothon-louisiana-envirothon": {
+    body: [
+      "The 2027 Louisiana Envirothon is on Wednesday, March 24, 2027. Teams are five students from the same school or from one organized group, such as FFA, 4-H or a science club.",
+      "Louisiana Envirothon holds training sessions with the station masters, and the state team's travel to the national competition is covered if sponsorship funding is available.",
+    ],
+    source: { url: "https://www.deq.louisiana.gov/page/envirothon", checked: CHECKED },
+  },
+  /* "MAY 24, 2027 OLIVER KELLEY FARM 15788 Kelley Farm Road, Elk River, MN" "The top three teams will advance to the state event where one MN team will advance to the National Envirothon!" "Minnetonka High School - 2025 - won 1st Place at Nationals for Oral Presentation and 8th place overall!" */
+  "ncf-envirothon-minnesota-envirothon": {
+    body: ["Minnesota teams compete at area events first; the top three from each go to the state event on May 24, 2027 at the Oliver Kelley Farm in Elk River, and one team advances to nationals. In 2025 Minnetonka High School won first place for its oral presentation at nationals."],
+    source: { url: "https://www.maswcd.org/youth-education", checked: CHECKED },
+  },
+  /* "Teams that win the Nebraska State Envirothon go on to compete for $15,000 in scholarships at the National Conservation Foundation (NCF) Envirothon hosted in July." "2027 Nebraska State Envirothon April 28, 2027 at Burwell, Nebraska (Switzer Ranch/Calamus Outfitters)" "Nebraska Envirothon Regional Boundaries Map" */
+  "ncf-envirothon-nebraska-envirothon": {
+    body: ["Nebraska teams qualify through regional Envirothons for the 2027 state Envirothon on April 28, 2027 at Switzer Ranch/Calamus Outfitters in Burwell. The state winner competes for $15,000 in scholarships at the national Envirothon in July."],
+    source: { url: "https://www.nrdnet.org/envirothon", checked: CHECKED },
+  },
+  /* "The 2027 Pennsylvania Envirothon will be held on May 26, 2027 at Krisulund Camp & Conference Center." "The 2026 Pennsylvania Envirothon champions, scoring 553.3 points out of a possible 600" "Pennsylvania wins 4th Place at the NCF Envirothon Competition! Congratulations to the Penncrest High School team from Delaware county" */
+  "ncf-envirothon-pennsylvania-envirothon": {
+    body: ["The 2027 Pennsylvania Envirothon is on May 26, 2027 at Krisulund Camp & Conference Center. The 2026 state champions, Penncrest High School from Delaware County, scored 553.3 of 600 points and placed 4th at the international competition."],
+    source: { url: "https://www.envirothonpa.org/", checked: CHECKED },
+  },
+  /* "2027 SC Envirothon Dates January 22, 2027: Coaches Training Registration Deadline January 30, 2027: Coaches Training to be held at Clemson Sandhill REC in Columbia, SC March 19, 2027: Envirothon Team Registration Deadline April 16, 2027: SC Envirothon Competition to be held at Clemson Sandhill REC in Columbia, SC" */
+  "ncf-envirothon-south-carolina-envirothon": {
+    body: ["The 2027 South Carolina Envirothon is on April 16, 2027 at Clemson's Sandhill Research and Education Center in Columbia, where a coaches' training is also held on January 30, 2027."],
+    howToApply: [
+      "Coaches register for the training by January 22, 2027.",
+      "Teams register by March 19, 2027.",
+    ],
+    source: { url: "https://www.dnr.sc.gov/education/Envirothon/index.html", checked: CHECKED },
+  },
+  /* "TENNESSEE ENVIROTHON COMPETITION May 5-6, 2026 : Crossville, Tennessee" "EVENT DETAILS May 5-6, 2026 Clyde York 4H Center 62 4-H Center Drive Crossville, TN" "TN Regional Envirothons TN State Envirothon" */
+  "ncf-envirothon-tennessee-envirothon": {
+    body: ["Tennessee runs regional Envirothons ahead of the state competition, which in 2026 was held May 5 to 6 at the Clyde York 4-H Center in Crossville."],
+    source: { url: "https://www.tnrcd.org/tn-state-envirothon", checked: CHECKED },
+  },
+  /* "2026 Event: April 16th and 17th at Camp Caesar" "students will be awarded $250 per team for the highest team score at each station. The stations include Forestry, Aquatics, Soils, Wildlife and current 5th [topic]" "$250 will be awarded to the station winner's Advisor/Teacher." */
+  "ncf-envirothon-west-virginia-envirothon": {
+    body: ["The West Virginia Envirothon was held April 16 to 17, 2026 at Camp Caesar. The team with the highest score at each station (forestry, aquatics, soils, wildlife and the current topic) wins $250, and its advisor receives another $250."],
+    source: { url: "https://www.wvca.us/wven/", checked: CHECKED },
+  },
+
+  /* ---------------- HOBY state leadership seminars (each chapter's Seminar Info page) ---------------- */
+
+  /* https://arizona.hoby.org/seminar-info/ | "Dates June 4-6, 2027 Location Northern Arizona University" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-arizona-leadership-seminar": {
+    body: ["The HOBY Arizona leadership seminar for 2027 is June 4 to 6, 2027, at Northern Arizona University. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://arizona.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://colorado.hoby.org/seminar-info/ | "Dates June 18-21, 2026 Location University of Denver "Must the students attend all days of the seminar? Yes. If unable to attend all days of the seminar, we ask that you notify the school that selected your student so that they may send another individual"" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-colorado-leadership-seminar": {
+    body: ["The HOBY Colorado leadership seminar was last held June 18 to 21, 2026, at the University of Denver. Schools and community groups nominate high school sophomores to attend. Students must attend every day of the seminar; a school whose student cannot is asked to send someone else."],
+    source: { url: "https://colorado.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://floridasouth.hoby.org/seminar-info/ | "Dates May 29-31, 2026 Location Lynn University" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-florida-south-leadership-semin": {
+    body: ["The HOBY Florida-South leadership seminar was last held May 29 to 31, 2026, at Lynn University. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://floridasouth.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://idaho.hoby.org/seminar-info/ | "Dates June 4-6, 2027 Location Lewis-Clark State College" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-idaho-leadership-seminar": {
+    body: ["The HOBY Idaho leadership seminar for 2027 is June 4 to 6, 2027, at Lewis-Clark State College. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://idaho.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://illinoisnorth.hoby.org/seminar-info/ | "Dates 6/12/2026 - 6/14/2026 Location Loyola University Lake Shore Campus" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-illinois-north-leadership-semi": {
+    body: ["The HOBY Illinois North leadership seminar was last held June 12 to 14, 2026, at Loyola University Chicago's Lake Shore Campus. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://illinoisnorth.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://nevada.hoby.org/seminar-info/ | "Dates June 26-28, 2026 Location University of Nevada – Las Vegas" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-nevada-leadership-seminar": {
+    body: ["The HOBY Nevada leadership seminar was last held June 26 to 28, 2026, at the University of Nevada, Las Vegas. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://nevada.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://newjersey.hoby.org/seminar-info/ | "Dates June 25-27, 2027 Location The College of New Jersey" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-new-jersey-leadership-seminar": {
+    body: ["The HOBY New Jersey leadership seminar for 2027 is June 25 to 27, 2027, at The College of New Jersey. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://newjersey.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://newyorkcentral.hoby.org/seminar-info/ | "Dates June 12 – 14, 2026 Location Hobart & William Smith Colleges" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-new-york-central-leadership-se": {
+    body: ["The HOBY New York Central leadership seminar was last held June 12 to 14, 2026, at Hobart and William Smith Colleges. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://newyorkcentral.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://northdakota.hoby.org/seminar-info/ | "Dates June 19-21, 2026 Location Bismarck State College" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-north-dakota-leadership-semina": {
+    body: ["The HOBY North Dakota leadership seminar was last held June 19 to 21, 2026, at Bismarck State College. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://northdakota.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://ohionorth.hoby.org/seminar-info/ | "Dates June 17 – 19, 2027 Location John Carroll University" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-ohio-north-leadership-seminar": {
+    body: ["The HOBY Ohio-North leadership seminar for 2027 is June 17 to 19, 2027, at John Carroll University. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://ohionorth.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://washington.hoby.org/seminar-info/ | "Dates June 19-21, 2026 Location Lewis & Clark College" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-washington-leadership-seminar": {
+    body: ["The HOBY Washington leadership seminar was last held June 19 to 21, 2026, at Lewis & Clark College. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://washington.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://wyoming.hoby.org/seminar-info/ | "Dates June 25-27, 2027 Location Central Wyoming College – Riverton" (home page: "Our flagship program welcomes school and community-nominated high school sophomores to seminars each year.") */
+  "hugh-obrian-youth-leadership-hoby-wyoming-leadership-seminar": {
+    body: ["The HOBY Wyoming leadership seminar for 2027 is June 25 to 27, 2027, at Central Wyoming College in Riverton. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://wyoming.hoby.org/seminar-info/", checked: CHECKED },
+  },
+
+  /* ---------------- YMCA Youth and Government (state programs) ---------------- */
+
+  /* "Jr. High Youth Legislature State Conference – February 5, 2027 Youth Legislature Officers' Training – February 5-6, 2027 Youth Legislature State Conference – February 25 – February 28, 2027" "Mock Trial State Competition: November 6-8, 2026 – Federal and county courthouses, Alabama Supreme Court." "Youth Legislature District 3 Meeting – December 12, 2026 – Booker T. Washington Magnet High School" */
+  "ymca-alabama-ymca-youth-and-government": {
+    body: [
+      "Alabama's Youth Legislature meets first in district meetings, then at the state conference on February 25 to 28, 2027.",
+      "The program also runs a mock trial competition, whose 2026 state round was held November 6 to 8 in federal and county courthouses and at the Alabama Supreme Court.",
+    ],
+    source: { url: "https://alyig.org/", checked: CHECKED },
+  },
+  /* "Youth in Government is a three-month leadership program" "They explore all major aspects of state government, filling roles as politicians, lobbyists, attorneys and journalists." */
+  "ymca-colorado-ymca-youth-and-government": {
+    body: ["The Denver YMCA's Youth in Government is a three-month program in which students take on the roles of politicians, lobbyists, attorneys and journalists across the main parts of state government."],
+    source: { url: "https://denverymca.org/programs/youth-programs/youth-government", checked: CHECKED },
+  },
+  /* "INYaG is an experiential learning" "the Alliance has operated the Indiana YMCA Youth and Government (INYaG) program since 2014." */
+  "ymca-indiana-ymca-youth-and-government": {
+    body: ["The Indiana Alliance of YMCAs has run Indiana YMCA Youth and Government (INYaG) since 2014."],
+    source: { url: "https://www.indianaymcas.org/youth-and-government-program", checked: CHECKED },
+  },
+  /* "KYA Kentucky Youth Assembly is a 3-day immersive model state government conference for middle and high school students." */
+  "ymca-kentucky-ymca-youth-and-government": {
+    body: ["The Kentucky YMCA's Youth and Government program centres on the Kentucky Youth Assembly, a three-day model state government conference for middle and high school students."],
+    source: { url: "https://www.kyymca.org/", checked: CHECKED },
+  },
+  /* "2026-2027 Conference Dates Youth Legislature - December 3-5, 2026 Model United Nations - March 11-13, 2027" */
+  "ymca-louisiana-ymca-youth-and-government": {
+    body: ["Louisiana Youth and Government's 2026–27 Youth Legislature was held December 3 to 5, 2026, and its Model United Nations conference is March 11 to 13, 2027."],
+    source: { url: "https://www.layouthandgovernment.org/", checked: CHECKED },
+  },
+  /* "Youth and Government Weekend, a three-day conference held in the Augusta State House." "2026 Program Calendar Date Event Saturday, August 1 Registration Opens!" "Thursday, October 22 Bill Submission Deadline" "Friday-Sunday, November 6-7-8 Youth and Government Weekend" */
+  "ymca-maine-ymca-youth-and-government": {
+    body: ["Maine's program ends with Youth and Government Weekend, a three-day conference in the State House in Augusta; in 2026 it ran November 6 to 8, after registration opened on August 1 and bills were due on October 22."],
+    source: { url: "https://www.maineyg.org/", checked: CHECKED },
+  },
+  /* "Delegates also participate in the following conferences: Training Conference: February 13, 2027 (10 am-4 pm) Pre-Legislative Conference: March 13, 2027 (10 am-4 pm) State Legislative Conference: April 24- 26, 2027 (Saturday 8:30 am - Monday 4 pm)" "A $50 deposit is due at the time of registration. Monthly payments of $140 are automatically drafted on the 1st of the month from December - April. If you need help making Youth & Government financially accessible, please contact" "Families participating in Y Youth & Government who reside in central Maryland receive a Y in Central Maryland family membership at no cost" */
+  "ymca-maryland-ymca-youth-and-government": {
+    body: [
+      "Maryland delegations meet weekly or every other week with an adult advisor, then attend a training conference on February 13, 2027, a pre-legislative conference on March 13, 2027, and the State Legislative Conference from Saturday, April 24 to Monday, April 26, 2027.",
+      "Families in central Maryland also receive a free Y in Central Maryland family membership for the length of the program.",
+    ],
+    cost: "A $50 deposit at registration, then $140 a month from December to April. The Y asks families who need help with the cost to contact it.",
+    source: { url: "https://ymaryland.org/programs/youthgovernment", checked: CHECKED },
+  },
+  /* "Middle School Conference Nov 22 to 24, 2026. High School Conference Apr 2 to 4, 2027, in Albany and the NYS Capitol." "THIS YEAR'S HIGH SCHOOL THEME IS AUTHENTICITY." */
+  "ymca-new-york-ymca-youth-and-government": {
+    body: ["New York Youth and Government's 2027 high school conference is April 2 to 4, 2027, in Albany and the New York State Capitol. This year's high school theme is authenticity."],
+    source: { url: "https://www.nysyag.org/new-york.html", checked: CHECKED },
+  },
+  /* "Youth In Government - Appleton YMCA Tues 6:30pm-8:00pm $130 Nov 1-Feb 28" "Youth in Government registration is open to students in grades 7–12 across the Fox Cities." "All delegates are required to participate in program-run fundraisers throughout the year. The money raised helps offset state fees and programming costs" */
+  "ymca-wisconsin-ymca-youth-and-government": {
+    body: ["In the Fox Cities, Youth in Government meets at the Appleton YMCA on Tuesdays from 6:30 to 8:00 p.m., November 1 to February 28, for students in grades 7 to 12. Every delegate takes part in program fundraisers that help cover state fees."],
+    cost: "$130 for the season, plus required fundraising.",
+    source: { url: "https://ymcafoxcities.org/programs/youth-in-government", checked: CHECKED },
+  },
+
+  /* ---------------- National History Day (state contests) ---------------- */
+
+  /* "NHDAZ State Competition Contest Information: Date: Saturday April 11th, 2026 Location: South Mountain Community College" "Thank you to our supporters for helping make this contest possible: The Historical League Arizona Historical Society South Mountain Community College" */
+  "national-history-day-arizona-history-day-state-contest": {
+    body: ["Arizona's most recent History Day state competition was held on Saturday, April 11, 2026, at South Mountain Community College in Phoenix, with support from the Arizona Historical Society and the Historical League."],
+    source: { url: "https://az.nhd.org/App?f=4034037a-9e77-47a6-8def-0c3a09aef609", checked: CHECKED },
+  },
+  /* "2026-27 Theme Webinar ... explore the Innovation in History theme!" "Making History Webinar Series" */
+  "national-history-day-california-history-day-state-contest": {
+    body: ["NHD California's 2026–27 projects follow the national theme, Innovation in History, and it runs webinars on the theme and on History Day research skills for students and teachers."],
+    source: { url: "https://www.nhdca.org/", checked: CHECKED },
+  },
+  /* "Welcome to the 2027 Hawaiʻi State History Day Fair The zFairs portal will close on April 09, 2027 at 5:00 PM Revised Papers ... Due April 09, 2027 at 5:00 PM Revised Websites Lock on April 09, 2027 at 5:00 PM" "Congratulations, State Fair Qualifiers!" */
+  "national-history-day-hawaii-history-day-state-contest": {
+    body: ["Students qualify for the 2027 Hawaiʻi State History Day Fair at earlier rounds. Qualifiers' revised papers and websites are due on the contest portal by 5:00 p.m. on April 9, 2027."],
+    source: { url: "https://hi1.nhd.org/App?f=cd340182-68e1-4bcd-a008-a2f5d5825a33", checked: CHECKED },
+  },
+  /* "NHDI State Contest Locations Marian University 3200 Cold Spring Road Indianapolis" "Student Account Updates Due Apr. 5, 2027 11:59 pm Project Materials Due Apr. 7, 2027 11:59 pm" "Contest Date Apr. 17, 2027" */
+  "national-history-day-indiana-history-day-state-contest": {
+    body: ["The 2027 NHD in Indiana state contest is on April 17, 2027 at Marian University in Indianapolis."],
+    howToApply: ["Student account updates are due by 11:59 p.m. on April 5, 2027, and project materials by 11:59 p.m. on April 7, 2027."],
+    source: { url: "https://in.nhd.org/App?f=26714330-2807-4d22-9995-053cf9bf9902", checked: CHECKED },
+  },
+  /* "State Contest - Orono, Maine Contest Day is May 2, 2026 at the University of Maine Important Note: Students Must Participate in the Southern, Central, or Northern Regional Contests to Qualify for the State Contest" */
+  "national-history-day-maine-history-day-state-contest": {
+    body: ["Maine students qualify for the state contest through the Southern, Central or Northern regional contest. The 2026 state contest was held on May 2, 2026, at the University of Maine in Orono."],
+    source: { url: "https://me.nhd.org/App?f=047a5fab-f8fd-4243-bc74-e81fac008f01", checked: CHECKED },
+  },
+  /* "Minnesota State History Day 2027 ... Locations Minneapolis Convention Center 1301 2nd Ave S Minneapolis" "Contest Day Apr. 24, 2027 8:00 am to 7:00 pm" "Congratulations on advancing to the Minnesota State History Day cont[est]" "must use the same login you created for the Regional/District contest" */
+  "national-history-day-minnesota-history-day-state-contest": {
+    body: ["Minnesota State History Day 2027 is on April 24, 2027, from 8:00 a.m. to 7:00 p.m. at the Minneapolis Convention Center, for students who advance from their regional or district contest."],
+    source: { url: "https://mn.nhd.org/App?f=a80d2a5c-a6aa-440a-9fa4-08f308347f4b", checked: CHECKED },
+  },
+  /* "Welcome to the State History Day Contest! When: Saturday, April 25. See contest schedule. Where: Montana State University" (April 25 fell on a Saturday in 2026) */
+  "national-history-day-montana-history-day-state-contest": {
+    body: ["Montana's most recent state History Day contest was held on Saturday, April 25, 2026, at Montana State University."],
+    source: { url: "https://mt.nhd.org/App?f=ec3c210e-fa0f-4292-b6ca-83d9fbd77451", checked: CHECKED },
+  },
+  /* "Friday, April 17, 2026 Central New Mexico Community College Smith-Brasher Hall 717 University Blvd SE, Albuquerque" "Awards ceremony - Top two winners from each category qualify to compete at the NHD National Contest" */
+  "national-history-day-new-mexico-history-day-state-contest": {
+    body: ["New Mexico's 2026 state contest was held on April 17, 2026, at Central New Mexico Community College in Albuquerque. The top two entries in each category qualify for the national contest."],
+    source: { url: "https://nm.nhd.org/App?f=ccc01aa5-c42f-4cc0-ab18-3ee5e77aad4e", checked: CHECKED },
+  },
+  /* "The 2027 Rhode Island History Day Contest will be held at CCRI's Knight Campus on Saturday, April 17, 2027. Registration Opens: Wednesday, January 6th at 9:00 a.m. Registration Closes: Friday, March 19th at 11:59 p.m." */
+  "national-history-day-rhode-island-history-day-state-contest": {
+    body: ["The 2027 Rhode Island History Day contest is on Saturday, April 17, 2027 at the Community College of Rhode Island's Knight Campus."],
+    howToApply: ["Registration opens at 9:00 a.m. on January 6, 2027 and closes at 11:59 p.m. on March 19, 2027."],
+    source: { url: "https://ri.nhd.org/App?f=d74d80a2-f957-4a94-af1b-d05263b93702", checked: CHECKED },
+  },
+  /* "Welcome to the National History Day in South Dakota 2027 State Contest! Date: Wednesday, April 7, 2027 Time: 8:00 AM - 5:00 PM ... Location: University Student Union at South Dakota State University in Brookings, SD STUDENTS AND TEACHERS: Registration is currently CLOSED UNTIL AFTER REGIONAL CONTESTS." */
+  "national-history-day-south-dakota-history-day-state-contest": {
+    body: ["The 2027 NHD in South Dakota state contest is on Wednesday, April 7, 2027, at the University Student Union at South Dakota State University in Brookings. State registration opens after the regional contests."],
+    source: { url: "https://sd.nhd.org/App?f=0f11f5a1-da9e-4bc7-ba62-7d908faacaa5", checked: CHECKED },
+  },
+  /* "Wyoming History Day State Competition: Monday, April 20, 2026, at 8:00 AM at the University of Wyoming, Union building" */
+  "national-history-day-wyoming-history-day-state-contest": {
+    body: ["Wyoming's 2026 History Day state competition was held on Monday, April 20, 2026, in the University of Wyoming's Union building."],
+    source: { url: "https://wy.nhd.org/App?f=46492ee6-a880-4fcb-a40b-ef26b525aeb2", checked: CHECKED },
+  },
+
+  /* ---------------- World Food Prize Youth Institutes (read via Firecrawl; the site refuses plain fetches) ---------------- */
+
+  /* "Date: April 7, 2027 Venue: Memorial Union, Iowa State University Registration & Paper Submission Deadline: March 24, 2027 ... Eligibility: Eighth through twelfth grade students ... There is no registration cost to participate in the Institute and meals will be provided during the event. However, both student and teacher/mentor participants must organize their own transportation to and from the event in Ames, Iowa. | Over 4,000 Iowa high school students from across the state have participated in the Iowa Youth Institute. ... At the 2026 Iowa Youth Institute, more than 350 students attended ... $1,000 Scholarship to Iowa State University for all participants in the Iowa Youth Institute. Students earn the scholarship for each year they participate in the Iowa Youth Institute in high school, up to $4,000" */
+  "world-food-prize-foundation-iowa-youth-institute": {
+    body: ["The 2027 Iowa Youth Institute is on April 7, 2027 at the Memorial Union at Iowa State University in Ames. It is open to students in grades 8 to 12.", "More than 4,000 Iowa high school students have taken part, and more than 350 attended in 2026. Participants earn a $1,000 scholarship to Iowa State University's College of Agriculture and Life Sciences for each year they take part, up to $4,000."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Ames.",
+    howToApply: ["Registration and papers are due March 24, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/iowa/", checked: CHECKED },
+  },
+  /* "Date: April 21, 2027 Venue: Texas A&M University Registration & Paper Deadline: April 6, 2027 ... transportation to and from the event in College Station, Texas." */
+  "world-food-prize-foundation-texas-youth-institute": {
+    body: ["The 2027 Texas Youth Institute is on April 21, 2027 at Texas A&M University in College Station."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to College Station.",
+    howToApply: ["Registration and papers are due April 6, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/texas/", checked: CHECKED },
+  },
+  /* "Date: June 18, 2027 Venue: Henderson Hall, Tuskegee University Student Registration Deadline: June 4, 2027 Paper Submission Deadline: June 15, 2027" */
+  "world-food-prize-foundation-alabama-youth-institute": {
+    body: ["The 2027 Alabama Youth Institute is on June 18, 2027 at Henderson Hall at Tuskegee University in Tuskegee."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Tuskegee.",
+    howToApply: ["Students register by June 4, 2027 and submit papers by June 15, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/alabama/", checked: CHECKED },
+  },
+  /* "Date: March 31, 2027 Venue: University of Arkansas Registration Open: February 9, 2027 Registration & Paper Submission Deadline: March 19, 2027 ... the event in Fayetteville, Arkansas." */
+  "world-food-prize-foundation-arkansas-youth-institute": {
+    body: ["The 2027 Arkansas Youth Institute is on March 31, 2027 at the University of Arkansas in Fayetteville."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Fayetteville.",
+    howToApply: ["Registration opens February 9, 2027; registration and papers are due March 19, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/arkansas/", checked: CHECKED },
+  },
+  /* "Date: April 13, 2027 Venue: Colorado State University Spur campus in Denver Registration Deadline: March 16, 2027 Paper Submission Deadline: March 30, 2027 | Earn a scholarship to Colorado State University's College of Agricultural Sciences" */
+  "world-food-prize-foundation-colorado-grow-youth-institute": {
+    body: ["The 2027 Colorado GROW Youth Institute is on April 13, 2027 at Colorado State University's Spur campus in Denver.", "Participants can earn a scholarship to Colorado State University's College of Agricultural Sciences."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Denver.",
+    howToApply: ["Students register by March 16, 2027 and submit papers by March 30, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/colorado/", checked: CHECKED },
+  },
+  /* "Date: July 11-16, 2027 & July 18-23, 2027 Venue: University of Florida Application Deadline: TBD ... Applications include a response to an essay prompt, letter of recommendation, high school transcript, and applicant information. ... There is a $550 registration fee to participate in the Institute. Meals will be provided during the event. ... Eleventh and twelfth grade students are eligible" */
+  "world-food-prize-foundation-florida-youth-institute": {
+    body: ["The Florida Youth Institute runs in two sessions, July 11 to 16 and July 18 to 23, 2027, at the University of Florida in Gainesville, for students in grades 11 and 12."],
+    cost: "A $550 registration fee; meals are provided, and students arrange their own transport to Gainesville.",
+    howToApply: ["Application dates have not been announced. Applications include an essay response, a letter of recommendation and a transcript."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/florida/", checked: CHECKED },
+  },
+  /* "Date: June 24-25, 2027 Venue: University of Georgia Registration Opens: November 2, 2026 Registration Deadline: May 7, 2027 Paper Due Date: May 14, 2027" */
+  "world-food-prize-foundation-georgia-youth-institute": {
+    body: ["The 2027 Georgia Youth Institute is on June 24 to 25, 2027 at the University of Georgia in Athens."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Athens.",
+    howToApply: ["Registration opened November 2, 2026 and closes May 7, 2027; papers are due May 14, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/georgia/", checked: CHECKED },
+  },
+  /* "Date: May 12, 2027 Venue: University of Illinois Chicago Registration & Paper Submission Deadline: March 30, 2027" */
+  "world-food-prize-foundation-illinois-youth-institute": {
+    body: ["The 2027 Illinois Youth Institute is on May 12, 2027 at the University of Illinois Chicago in Chicago."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Chicago.",
+    howToApply: ["Registration and papers are due March 30, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/illinois/", checked: CHECKED },
+  },
+  /* "Date: March 5, 2027 Venue: Kansas State University Registration & Paper Deadline: February 22, 2027 ... Earn a $500 scholarship to Kansas State University's College of Agriculture" */
+  "world-food-prize-foundation-kansas-youth-institute": {
+    body: ["The 2027 Kansas Youth Institute is on March 5, 2027 at Kansas State University in Manhattan.", "Participants earn a $500 scholarship to Kansas State University's College of Agriculture."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Manhattan.",
+    howToApply: ["Registration and papers are due February 22, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/kansas/", checked: CHECKED },
+  },
+  /* "Date: April 9, 2027 Venue: University of Maryland Eastern Shore Registration & Paper Submission Deadline: March 4, 2027 ... the event in Princess Anne, Maryland." */
+  "world-food-prize-foundation-maryland-youth-institute": {
+    body: ["The 2027 Maryland Youth Institute is on April 9, 2027 at the University of Maryland Eastern Shore in Princess Anne."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Princess Anne.",
+    howToApply: ["Registration and papers are due March 4, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/maryland/", checked: CHECKED },
+  },
+  /* "Date: May 13, 2027 Venue: Michigan State University Registration & Paper Submission Deadline: March 15, 2027 ... Eligibility: Seventh through twelfth grade students are eligible" */
+  "world-food-prize-foundation-michigan-youth-institute": {
+    body: ["The 2027 Michigan Youth Institute is on May 13, 2027 at Michigan State University in East Lansing. It is open to students in grades 7 to 12."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to East Lansing.",
+    howToApply: ["Registration and papers are due March 15, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/michigan/", checked: CHECKED },
+  },
+  /* "Date: May 14, 2027 Venue: University of Minnesota Twin Cities Registration Deadline: March 26, 2027 Paper Submission Deadline: April 5, 2027" */
+  "world-food-prize-foundation-minnesota-youth-institutes": {
+    body: ["The 2027 Minnesota Youth Institute is on May 14, 2027 at the University of Minnesota Twin Cities in Minneapolis."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Minneapolis.",
+    howToApply: ["Students register by March 26, 2027 and submit papers by April 5, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/minnesota/", checked: CHECKED },
+  },
+  /* "Date: February 19, 2027 Venue: Mississippi State University Registration & Paper Submission Deadline: January 29, 2027 ... Become eligible to be selected for a scholarship to MSU's College of Agriculture and Life Sciences (CALS)" */
+  "world-food-prize-foundation-mississippi-youth-institute": {
+    body: ["The 2027 Mississippi Youth Institute is on February 19, 2027 at Mississippi State University in Starkville.", "Participants can be selected for a scholarship to Mississippi State's College of Agriculture and Life Sciences."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Starkville.",
+    howToApply: ["Registration and papers are due January 29, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/mississippi/", checked: CHECKED },
+  },
+  /* "Date: March 11, 2027 Venue: University of Missouri Registration Deadline: February 18, 2027 – 11:59 pm CT Paper Submission Deadline: March 1, 2027 – 11:59 pm CT" */
+  "world-food-prize-foundation-missouri-youth-institute": {
+    body: ["The 2027 Missouri Youth Institute is on March 11, 2027 at the University of Missouri in Columbia."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Columbia.",
+    howToApply: ["Students register by 11:59 p.m. CT on February 18, 2027 and submit papers by 11:59 p.m. CT on March 1, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/missouri/", checked: CHECKED },
+  },
+  /* "Date: February 8, 2027 Venue: University of Nebraska-Lincoln | Lincoln, NE Registration & Paper Deadline: January 31, 2027 ... Earn a $500 scholarship to the University of Nebraska-Lincoln in the College of Agricultural Sciences and Natural Resources (CASNR); Become eligible for the $2,000 Maunder-Borlaug Scholarship" */
+  "world-food-prize-foundation-nebraska-youth-institute": {
+    body: ["The 2027 Nebraska Youth Institute is on February 8, 2027 at the University of Nebraska-Lincoln in Lincoln.", "Participants earn a $500 scholarship to UNL's College of Agricultural Sciences and Natural Resources and can be considered for its $2,000 Maunder-Borlaug Scholarship."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Lincoln.",
+    howToApply: ["Registration and papers are due January 31, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/nebraska/", checked: CHECKED },
+  },
+  /* "Date: March 5, 2027 Venue: Rutgers University Registration & Paper Submission Deadline: February 5, 2027 ... the event in New Brunswick, New Jersey." */
+  "world-food-prize-foundation-new-jersey-youth-institute": {
+    body: ["The 2027 New Jersey Youth Institute is on March 5, 2027 at Rutgers University in New Brunswick."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to New Brunswick.",
+    howToApply: ["Registration and papers are due February 5, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/new-jersey/", checked: CHECKED },
+  },
+  /* "Date: April 16, 2027 Venue: Cornell University Student Registration Deadline: February 8, 2027 Paper Submission Deadline: March 1, 2027 Note: If registration exceeds capacity, student participation will be based on a selection process, prioritizing regional diversity across the state of New York, upper grade levels, and underrepresented areas. Juniors and seniors will be prioritized" */
+  "world-food-prize-foundation-new-york-youth-institute": {
+    body: ["The 2027 New York Youth Institute is on April 16, 2027 at Cornell University in Ithaca.", "If more students register than there is room for, places go first to juniors and seniors and to students from under-represented parts of the state."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Ithaca.",
+    howToApply: ["Students register by February 8, 2027 and submit papers by March 1, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/new-york/", checked: CHECKED },
+  },
+  /* "Date: April 16, 2027 Venue: The Ohio State University Registration Deadline: April 1, 2027 Paper Deadline: April 5, 2027" */
+  "world-food-prize-foundation-ohio-youth-institute": {
+    body: ["The 2027 Ohio Youth Institute is on April 16, 2027 at The Ohio State University in Columbus."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Columbus.",
+    howToApply: ["Students register by April 1, 2027 and submit papers by April 5, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/ohio/", checked: CHECKED },
+  },
+  /* "Date: Students are able to choose from one of two sessions offered in the summer. Venue: The Pennsylvania State University ... Session One: TBD Session Two: TBD ... the event in University Park, Pennsylvania." */
+  "world-food-prize-foundation-pennsylvania-youth-institute": {
+    body: ["The Pennsylvania Youth Institute is held at Penn State in University Park; students choose one of two summer sessions, whose 2027 dates have not been announced."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to University Park.",
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/pennsylvania/", checked: CHECKED },
+  },
+  /* "Date: May 19, 2027 Venue: University of Wisconsin-Madison Registration & Paper Submission Deadline: May 5, 2027" */
+  "world-food-prize-foundation-wisconsin-youth-institute": {
+    body: ["The 2027 Wisconsin Youth Institute is on May 19, 2027 at the University of Wisconsin-Madison in Madison."],
+    cost: "No registration fee, and meals are provided; students and their teacher or mentor arrange their own transport to Madison.",
+    howToApply: ["Registration and papers are due May 5, 2027."],
+    source: { url: "https://www.worldfoodprize.org/youth-programs/youth-institutes/wisconsin/", checked: CHECKED },
   },
 };
