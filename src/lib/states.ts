@@ -15,7 +15,9 @@ export const STATE_NAMES = [
   "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming",
 ] as const;
 
-const MIN_LISTINGS = 40;
+// 15: every state but New York (which has its own NYC hub) clears it; each page
+// lists at least 15 real programs with at-a-glance numbers and FAQs.
+const MIN_LISTINGS = 15;
 const SKIP = new Set(["New York"]);
 
 export interface StateHub {
