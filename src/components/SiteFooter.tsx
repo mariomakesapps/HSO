@@ -36,6 +36,7 @@ export function SiteFooter() {
           <li><Link to="/deadlines" className="hover:text-coral">Deadlines closing soon</Link></li>
           <li><Link to="/nyc-programs-for-high-school-students" className="hover:text-coral">NYC programs</Link></li>
           <li><Link to="/remote" className="hover:text-coral">Remote &amp; nationwide</Link></li>
+          <li><Link to="/states" className="hover:text-coral">Programs by state</Link></li>
         </FooterColumn>
         <FooterColumn title="Guides">
           {GUIDE_LINKS.map((g) => (
