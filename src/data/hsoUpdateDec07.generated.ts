@@ -43,4 +43,24 @@ export const DEC07_FIXES: Record<string, Partial<Opportunity>> = {
     grades: [11, 12],
     blurb: "World Food Prize Foundation Youth Institute at the University of Florida in Gainesville for students in grades 11 and 12, run as two six-day sessions in July. Students apply with an essay, a recommendation and a transcript, research a global food-security problem and present it to agriculture experts, and can then be invited to the Global Youth Institute in Des Moines. The registration fee is $550.",
   },
+  // https://www.ksgirlsstate.org/registration1 | "There is no application process to attend." "Delegate Participation Fee: $50 – Paid directly by the delegate/family to ALA Sunflower Girls State. TOTAL TO ATTEND: $500"
+  "american-legion-auxiliary-department-of-kansas-sunflower-girls-s": {
+    cost: "Paid",
+    blurb: "Week-long residential citizenship program run by the American Legion Auxiliary Department of Kansas at the University of Kansas. Delegates build a mock state government, campaign for office and debate legislation, and two go on to ALA Girls Nation. There is no application: students register, often with a local Auxiliary unit covering most of the $500 cost.",
+  },
+  // https://www.evergreengirlsstate.com/application/ | "Sponsoring Units will pay the $320 reservation fee while the applicant will be required to pay the $210 registration fee." "Independent Enrollment: Applicants pay the full $530"
+  "american-legion-auxiliary-department-of-washington-evergreen-gir": {
+    cost: "Paid",
+    blurb: "Week-long residential citizenship program run by the American Legion Auxiliary Department of Washington at Central Washington University. Delegates build a mock state government, campaign for office and debate legislation, and two go on to ALA Girls Nation. High school juniors are usually sponsored by a local Auxiliary unit and pay $210 of the $530 cost.",
+  },
+  // https://www.nhboysstate.org/2026-session | "The only costs that an individual student must bear ... are his non-refundable $25.00 application fee, transportation to and from Saint Anselm College, and any desired incidentals"
+  "the-american-legion-department-of-new-hampshire-new-hampshire-bo": {
+    cost: "Paid",
+    blurb: "Week-long residential program in how state government works, run by The American Legion Department of New Hampshire at Saint Anselm College. Delegates build a mock state, elect officials and debate bills. Students apply with a $25 fee, and community sponsors and Legion posts pay the $395 tuition.",
+  },
+  // https://www.wyoboysstate.org/upcoming-session/prospective-delegates/ | "The cost of attendance at Wyoming Boys' State is $400 and may be sponsored by local American Legion Posts of private sponsors."
+  "the-american-legion-department-of-wyoming-wyoming-boys-state": {
+    cost: "Paid",
+    blurb: "Week-long residential program in how state government works, run by The American Legion Department of Wyoming at the University of Wyoming. Up to 100 high school juniors build a mock state, elect officials and debate bills. The $400 cost may be covered by a local Legion post or a private sponsor.",
+  },
 };

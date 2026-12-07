@@ -164,11 +164,12 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
     howToApply: ["The 2027 application is listed as coming soon."],
     source: { url: "https://aljbs.org/", checked: CHECKED },
   },
-  /* "The 2026 New Mexico Staters Program is taking place May 31 to June 5 at Eastern New Mexico University." */
+  /* https://www.gonmstaters.org/ | "Register for the 2027 American Legion & American Legion Auxiliary New Mexico Staters program. June 6 - June 11, 2027" "Session Dates 2027 American Legion & American Legion Auxiliary New Mexico Staters Sunday, June 6 - Friday, June 11, 2027 Session Location NM Staters is held at the Eastern New Mexico University Campus in Portales, New Mexico." */
   "the-american-legion-department-of-new-mexico-new-mexico-boys-sta": {
-    body: ["The 2026 session, run as the New Mexico Staters Program, took place May 31 to June 5, 2026, at Eastern New Mexico University."],
-    source: { url: "https://www.nmboysstate.org/", checked: CHECKED },
+    body: ["New Mexico's Boys State now runs together with Girls State as the New Mexico Staters program. The 2027 session is Sunday, June 6 to Friday, June 11, 2027, at Eastern New Mexico University in Portales."],
+    source: { url: "https://www.gonmstaters.org/", checked: CHECKED },
   },
+
   /* "The 2027 Application is now live." "The first session of what is now American Legion Boys State was held at the fairgrounds in Springfield, Illinois in 1935. North Carolina was the eighth American Legion Department to sponsor a Boys State program, the first session being held in 1938." */
   "the-american-legion-department-of-north-carolina-tar-heel-boys-s": {
     body: ["North Carolina was the eighth American Legion department to sponsor a Boys State program; Tar Heel Boys State's first session was held in 1938."],
@@ -1616,5 +1617,653 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
   "virginia-law-related-education-institute-district-of-columbia-hi": {
     body: ["Washington, D.C. high schools compete in the joint Virginia and D.C. mock trial program, which merged with the Virginia Museum of History & Culture's civics programs in September 2026; D.C. teams register for 2026–27 on the museum's site."],
     source: { url: "https://www.govlre.org/mock-trial", checked: CHECKED },
+  },
+
+  /* ---------------- Second pass (2026-12-07): chapters whose details are on inner pages of their own site ---------------- */
+
+  /* https://www.cagirlsstate.org/ | "The ONLY ALA Girls State Program in California" "Our 84th session: June 21-26, 2027" (delegates page) "Selected 2027 Delegates, 1st Alternates, and 2nd Alternates (Available February 2027)" "Department (Statewide) Alternate Applicants (for students who attend a school not yet been sponsored by an ALA Unit) (Available April 2027)" */
+  "american-legion-auxiliary-department-of-california-california-gi": {
+    body: ["The 84th session of ALA California Girls State is June 21 to 26, 2027. The list of selected delegates and alternates is posted in February 2027, and students whose school has no sponsoring Auxiliary unit can apply as statewide alternates from April 2027."],
+    source: { url: "https://www.cagirlsstate.org/delegates-alternates", checked: CHECKED },
+  },
+  /* https://californiaboysandgirlsstate.org/ | "Days Left Until California Boys & Girls State ... 194 days until June 19, 2027." */
+  "the-american-legion-department-of-california-california-boys-and": {
+    body: ["The American Legion's California Boys & Girls State is a combined program for boys and girls. The 2027 session begins on June 19, 2027."],
+    source: { url: "https://californiaboysandgirlsstate.org/", checked: CHECKED },
+  },
+  /* https://dcboysstate.com/ | "Countdown to DC Boys and Girls State, June 27 - July 2 2026" */
+  "american-legion-auxiliary-department-of-district-of-columbia-dis": {
+    body: ["Washington, D.C. runs Boys State and Girls State together as D.C. Boys and Girls State; the 2026 session ran June 27 to July 2, 2026."],
+    source: { url: "https://dcboysstate.com/", checked: CHECKED },
+  },
+  /* https://alafl.org/girls-state/ | "Important Dates for Girls Program Dates 2027 Florida Girls State will take place from June 3, 2027 to June 11, 2027." */
+  "american-legion-auxiliary-department-of-florida-florida-girls-st": {
+    body: ["The 2027 Florida Girls State runs from June 3 to June 11, 2027."],
+    source: { url: "https://alafl.org/girls-state/", checked: CHECKED },
+  },
+  /* https://www.ksgirlsstate.org/registration1 | "2027 Session Information: ALA Sunflower Girls State will be held at The University of Kansas in Lawrence, Kansas from June 6 - June 11, 2027 Registration deadline is May 1, 2027 There is no application process to attend. We recommend getting connected to your local ALA Unit regarding sponsorship. Registration Fee: $450 – Includes housing and meals ... Some sponsors may choose to cover all or part of the $450 Registration Fee on behalf of a participant. This fee is separate from the $50 Delegate Participation Fee. Delegate Participation Fee: $50 – Paid directly by the delegate/family to ALA Sunflower Girls State. TOTAL TO ATTEND: $500" */
+  "american-legion-auxiliary-department-of-kansas-sunflower-girls-s": {
+    body: ["ALA Sunflower Girls State 2027 is June 6 to 11, 2027, at the University of Kansas in Lawrence. There is no application process: students register, ideally with a local Auxiliary unit as sponsor."],
+    cost: "$500 in all: a $450 registration fee for housing and meals, which some sponsors cover in full or in part, and a $50 participation fee the delegate's family pays directly.",
+    howToApply: ["Registration closes May 1, 2027."],
+    source: { url: "https://www.ksgirlsstate.org/registration1", checked: CHECKED },
+  },
+  /* https://www.lagirlsstate.com/ | "Louisiana Girls State June 20-26, 2027 Southeastern Louisiana University Hammond, LA" (about) "Registration will open on February 1, 2027!" "Louisiana Girls State began in 1940 and held its first full session in 1941." "In 2025, Louisiana Girls State found its newest home, Southeastern Louisiana University in Hammond" */
+  "american-legion-auxiliary-department-of-louisiana-louisiana-girl": {
+    body: ["Louisiana Girls State 2027 runs Sunday, June 20 to Saturday, June 26, 2027, at Southeastern Louisiana University in Hammond, its home since 2025. The program began in 1940 and held its first full session in 1941."],
+    howToApply: ["Registration opens February 1, 2027."],
+    source: { url: "https://www.lagirlsstate.com/", checked: CHECKED },
+  },
+  /* https://www.massgirlsstate.org/ | "Stonehill College 320 Washington St N. Easton MA June 13th - June 19th 2026 Massachusetts Girls State" */
+  "american-legion-auxiliary-department-of-massachusetts-massachuse": {
+    body: ["Massachusetts Girls State's 2026 session ran June 13 to 19, 2026, at Stonehill College in North Easton."],
+    source: { url: "https://www.massgirlsstate.org/", checked: CHECKED },
+  },
+  /* https://www.alamagnoliagirlsstate.com/ | "The 2027 program will be held June 13-18 at the University of Mississippi. APPLICATIONS OPEN JANUARY 1, 2027! ALL APPLICATIONS DUE MAY 1, 2027!" (registration) "If selected, must attend an Orientation Session held in April and May 2027" */
+  "american-legion-auxiliary-department-of-mississippi-magnolia-gir": {
+    body: ["ALA Magnolia Girls State 2027 is June 13 to 18, 2027, at the University of Mississippi. Selected delegates must also attend an orientation session in April or May 2027."],
+    howToApply: ["Applications open January 1, 2027 and are due May 1, 2027."],
+    source: { url: "https://www.alamagnoliagirlsstate.com/", checked: CHECKED },
+  },
+  /* https://girlsstate.net/nebraska/wp/ | "ANNOUNCEMENT: Cornhusker Girls State will be held May 31-June 6, 2026." */
+  "american-legion-auxiliary-department-of-nebraska-cornhusker-girl": {
+    body: ["Cornhusker Girls State's 2026 session ran May 31 to June 6, 2026."],
+    source: { url: "https://girlsstate.net/nebraska/wp/", checked: CHECKED },
+  },
+  /* https://www.alajgs.org/ | "The 2026 session of ALA Jersey Girls State will be held at Centenary University from Sun, June 21st - Thurs, June 25th." "Enrollment is limited to 200 students for the 2026 session. Therefore, Auxiliary units and other organizations desiring to sponsor citizens should make plans early" */
+  "american-legion-auxiliary-department-of-new-jersey-american-legi": {
+    body: ["ALA Jersey Girls State's 2026 session ran Sunday, June 21 to Thursday, June 25, 2026, at Centenary University. Enrollment was limited to 200 students, so sponsoring units are asked to plan early."],
+    source: { url: "https://www.alajgs.org/", checked: CHECKED },
+  },
+  /* https://www.gonmstaters.org/alanmgs | "The American Legion Auxiliary Department of New Mexico organized the first session of ALA NM Girls State May 23-28, 1948 on the campus of Highlands University in Las Vegas, New Mexico. 125 young women from across the state attended" "Session Dates 2027 American Legion & American Legion Auxiliary New Mexico Staters Sunday, June 6 - Friday, June 11, 2027 Session Location NM Staters is held at the Eastern New Mexico University Campus in Portales" */
+  "american-legion-auxiliary-department-of-new-mexico-new-mexico-gi": {
+    body: [
+      "New Mexico Girls State now runs together with Boys State as the New Mexico Staters program. The 2027 session is Sunday, June 6 to Friday, June 11, 2027, at Eastern New Mexico University in Portales.",
+      "The first ALA New Mexico Girls State was held May 23 to 28, 1948, at Highlands University in Las Vegas, New Mexico, with 125 young women.",
+    ],
+    source: { url: "https://www.gonmstaters.org/alanmgs", checked: CHECKED },
+  },
+  /* https://www.alathgs.com/2026-program-information | "Session Dates: TBD June 2027 Held on the campus of Campbell University." (information) "Online registration opens January, 2027 Units and Posts will submit the Unit Endorsement Form and all monies ($400 per participant) are due to Department Headquarters by May 2027" "If selected, citizen must attend a virtual orientation session to be held in May 2027." */
+  "american-legion-auxiliary-department-of-north-carolina-tar-heel": {
+    body: ["ALA Tar Heel Girls State 2027 is held in June 2027 (exact dates to be announced) on the campus of Campbell University. Selected citizens also attend a virtual orientation in May 2027."],
+    cost: "$400 per participant, paid by the sponsoring Auxiliary unit or Legion post.",
+    howToApply: ["Online registration opens in January 2027; the delegate then contacts her local unit or post, which sends its endorsement and fee by May 2027."],
+    source: { url: "https://www.alathgs.com/2026-program-information", checked: CHECKED },
+  },
+  /* https://ndgirlsstate.org/ | "North Dakota American Legion Auxiliary Flickertail Girls State June 13-19, 2027 - University of North Dakota" (fees) "The registration fee to attend North Dakota ALA Flickertail Girls State is $325. Registration fees are paid for by the American Legion Auxiliary unit sponsoring the attendee. The fee covers meals, lodging, pertinent textbook" (registration) "Need a sponsor? No problem. We can help you find one. Note: The registration deadline is May 15, 2027." */
+  "american-legion-auxiliary-department-of-north-dakota-north-dakot": {
+    body: ["ALA Flickertail Girls State 2027 is June 13 to 19, 2027, at the University of North Dakota. Students without a sponsor can ask the program to help find one."],
+    cost: "The $325 registration fee, covering meals and lodging, is paid by the sponsoring Auxiliary unit.",
+    howToApply: ["Registration closes May 15, 2027."],
+    source: { url: "https://ndgirlsstate.org/registration/fees-and-expenses/", checked: CHECKED },
+  },
+  /* https://www.palmettogirlsstate.net/ | "The 80th Session of ALA PGS will be held June 6-12th on the campus of Presbyterian College in Clinton, SC. All Girls State attendees chosen through a selection process are sponsored by an ALA unit in the schools area." "Applications will be available in February 2027." (delegates) "Registration will be held on the morning of June 6 from 8:30 AM – 11:00 AM in Springs Student Center." */
+  "american-legion-auxiliary-department-of-south-carolina-palmetto": {
+    body: ["The 80th session of ALA Palmetto Girls State is June 6 to 12, 2027, at Presbyterian College in Clinton, starting with registration from 8:30 to 11:00 a.m. on June 6. Every delegate is chosen through a selection process and sponsored by an Auxiliary unit near her school."],
+    howToApply: ["Applications are available from February 2027; ask your school counselor about the selection process."],
+    source: { url: "https://www.palmettogirlsstate.net/", checked: CHECKED },
+  },
+  /* https://alavgs.org/ | "Save the date for our 81st session of ALA VGS on May 30 - June 5, 2027!" */
+  "american-legion-auxiliary-department-of-tennessee-tennessee-girl": {
+    body: ["The 81st session of ALA Volunteer Girls State, Tennessee's Girls State, is May 30 to June 5, 2027."],
+    source: { url: "https://alavgs.org/", checked: CHECKED },
+  },
+  /* https://www.alagmgs.com/about/history-of-alagmgs | "Mrs. Irene Crowley, of Rutland, was elected the first Director of the 1941 Girls State session. It was held at Vermont Junior College in Montpelier from June 15 to June 22, 1941" "Over 12,000 delegates have had the privilege of attending ALAGMGS" */
+  "american-legion-auxiliary-department-of-vermont-green-mountain-g": {
+    body: ["ALA Green Mountain Girls State, Vermont's Girls State, first met at Vermont Junior College in Montpelier in June 1941, and more than 12,000 delegates have attended since."],
+    source: { url: "https://www.alagmgs.com/about/history-of-alagmgs", checked: CHECKED },
+  },
+  /* https://www.evergreengirlsstate.com/ | "American Legion Auxiliary Evergreen Girls State June 20 - 25, 2027 Central Washington University, Ellensburg" (application) "Independent Enrollment: Applicants pay the full $530 ($320.00 reservation fee and $210.00 registration fee) cost to attend. Sponsored Enrollment: Applicants will be interviewed and sponsored by a local American Legion Auxiliary Unit. Sponsoring Units will pay the $320 reservation fee while the applicant will be required to pay the $210 registration fee." "Full Financial Aid: ... Sponsoring Units will pay the full $530.00 fee" (quick facts) "Basic Qualifications: Current high school junior Resident of Washington state" */
+  "american-legion-auxiliary-department-of-washington-evergreen-gir": {
+    body: ["ALA Evergreen Girls State 2027 is June 20 to 25, 2027, at Central Washington University in Ellensburg, for high school juniors who live in Washington."],
+    cost: "$530 in all. With the default sponsored enrollment the local Auxiliary unit pays $320 and the student $210; students can also enroll independently and pay the full $530, or apply for full financial aid, where the unit pays everything.",
+    source: { url: "https://www.evergreengirlsstate.com/", checked: CHECKED },
+  },
+  /* https://wvgirlsstate.org/ | "2027 American Legion Auxiliary WV Rhododendron Girls State June 6 – June 12, 2027 Davis & Elkins College | Elkins, WV" */
+  "american-legion-auxiliary-department-of-west-virginia-rhododendr": {
+    body: ["ALA Rhododendron Girls State, West Virginia's Girls State, runs June 6 to 12, 2027, at Davis & Elkins College in Elkins."],
+    source: { url: "https://wvgirlsstate.org/", checked: CHECKED },
+  },
+  /* https://www.alabgs.org/ | "June 20-25, 2027 University of Wisconsin - Oshkosh" "Individuals interested in becoming a delegate should speak to their high school counselor." (scholarships) "American Legion Auxiliary Badger Girls State Scholarship(s) in the amount of $500 each are offered to Citizens of the most recent American Legion Auxiliary Badger Girls State Session" */
+  "american-legion-auxiliary-department-of-wisconsin-wisconsin-girl": {
+    body: ["ALA Badger Girls State 2027 is June 20 to 25, 2027, at the University of Wisconsin–Oshkosh. Citizens of each session can apply for the program's $500 scholarships."],
+    howToApply: ["Students interested in being a delegate should speak to their high school counselor."],
+    source: { url: "https://www.alabgs.org/", checked: CHECKED },
+  },
+  /* https://www.nhboysstate.org/2026-session | "The 79ᵗʰ Annual Session of New Hampshire Boys State will take place from Sunday, June 21 - Friday, June 26, 2026 at Saint Anselm College in Manchester" "A student is eligible to apply to Boys State if he: Attends a New Hampshire high school, or is a resident of the State of New Hampshire; Maintains a scholastic average of 80 or better" "The only costs that an individual student must bear for American Legion New Hampshire Boys State are his non-refundable $25.00 application fee, transportation to and from Saint Anselm College, and any desired incidentals during the week. Community sponsors and American Legion posts pay the remaining $395.00 tuition" (about) "the Boys State program is able to award more than $7,000 in scholarships and awards" */
+  "the-american-legion-department-of-new-hampshire-new-hampshire-bo": {
+    body: ["New Hampshire Boys State's 79th session ran Sunday, June 21 to Friday, June 26, 2026, at Saint Anselm College in Manchester. The program awards more than $7,000 in scholarships and awards each year."],
+    eligibility: "Boys who attend a New Hampshire high school or live in New Hampshire, with a scholastic average of 80 or better.",
+    cost: "A non-refundable $25 application fee, plus travel to Saint Anselm College; community sponsors and Legion posts pay the remaining $395 tuition.",
+    source: { url: "https://www.nhboysstate.org/2026-session", checked: CHECKED },
+  },
+  /* https://www.texasboysstate.com/what-to-expect | "Program Dates Program Start: Sunday, June 7th, 2026 Registration will be from 12:30 PM to 4:00 PM (expect to be at the program no later than 2:00 PM) Program End: Friday, June 12th, 2026" */
+  "the-american-legion-department-of-texas-texas-boys-state": {
+    body: ["Texas Boys State's 2026 session ran Sunday, June 7 to Friday, June 12, 2026, with registration on the first afternoon."],
+    source: { url: "https://www.texasboysstate.com/what-to-expect", checked: CHECKED },
+  },
+  /* https://www.wyoboysstate.org/upcoming-session/prospective-delegates/ | "the 2026 Wyoming Boys' State session to be held at the University of Wyoming's College of Business in Laramie, June 7-13, 2026" "The cost of attendance at Wyoming Boys' State is $400 and may be sponsored by local American Legion Posts of private sponsors." (recruiting) "The delegation consists of up to 100 of Wyoming's top high school juniors" */
+  "the-american-legion-department-of-wyoming-wyoming-boys-state": {
+    body: ["Wyoming Boys' State's 2026 session ran June 7 to 13, 2026, at the University of Wyoming's College of Business in Laramie, for up to 100 high school juniors."],
+    cost: "$400, which local American Legion posts or private sponsors may cover.",
+    source: { url: "https://www.wyoboysstate.org/upcoming-session/prospective-delegates/", checked: CHECKED },
+  },
+
+  /* National History Day state contests, second pass (each contest's own registration site) */
+
+  /* https://al.nhd.org/App?f=c06ad0e5-6033-4460-a989-9bad12fea43e | "Participant Registration Begins: Monday, November 2, 2026, at 8:00 AM Participant Registration Ends: Friday, March 6, 2027, at 11:59 PM Judging Starts: Tuesday, March 16, 2027, at 9:00 AM Contest Starts: Thursday, April 1, 2027, at 8:00 AM" */
+  "national-history-day-alabama-history-day-state-contest": {
+    body: ["Alabama History Day's 2027 state contest is on Thursday, April 1, 2027, with judging beginning March 16."],
+    howToApply: ["Participant registration runs from November 2, 2026 to 11:59 p.m. on March 6, 2027."],
+    source: { url: "https://al.nhd.org/App?f=c06ad0e5-6033-4460-a989-9bad12fea43e", checked: CHECKED },
+  },
+  /* https://ak.nhd.org/App?f=6957be68-6b7d-42d1-9e1e-dc9c967f99a9 | "2027 Contest Dates Registration: March 1-March 26, 2027 at 5 p.m. Judging: April 5-10, 2[027] ... [An]nounced: April 12, 2027." */
+  "national-history-day-alaska-history-day-state-contest": {
+    body: ["Alaska History Day 2027 projects are judged April 5 to 10, 2027, and results are announced on April 12, 2027."],
+    howToApply: ["Registration runs March 1 to March 26, 2027, closing at 5 p.m."],
+    source: { url: "https://ak.nhd.org/App?f=6957be68-6b7d-42d1-9e1e-dc9c967f99a9", checked: CHECKED },
+  },
+  /* https://ar.nhd.org/App?f=d288105c-9f75-481a-a7a0-1e74b6393afc | "Student Registration Confirmation Deadline: Monday, March 29, 2027 by 9:00 pm. Revised Entries Due (and Website Lockout): Monday, April 5, 2027 by 9:00 pm. State Contest: Saturday, April 17, 2027 at the University of Central Arkansas in Conway, AR. Award Ceremony: Saturday, April 17, 2027 at 3:30 pm" */
+  "national-history-day-arkansas-history-day-state-contest": {
+    body: ["NHD Arkansas's 2027 state contest is on Saturday, April 17, 2027, at the University of Central Arkansas in Conway, with the award ceremony at 3:30 p.m."],
+    howToApply: ["Students confirm their registration by 9:00 p.m. on March 29, 2027, and revised entries are due by 9:00 p.m. on April 5, 2027."],
+    source: { url: "https://ar.nhd.org/App?f=d288105c-9f75-481a-a7a0-1e74b6393afc", checked: CHECKED },
+  },
+  /* https://co.nhd.org/App?f=b6ff1b33-d19c-4971-8924-f935cd224a2d | "STATE CONTEST April 24, 2027 ... Fee: $35 per student Fee Deadline: April 2, 2027 with registration at 5pm Registration Deadline: April 2, 2027 at 5:00pm ... Website, Documentary & Paper Submission Deadline ...: April 8, 2027 at 5:00 pm Campus Map: Map of CU Denver-NHDC State Contest.pdf Contest Date: April 24, 2027 from 8:00am to 6:00pm" */
+  "national-history-day-colorado-history-day-state-contest": {
+    body: ["National History Day in Colorado's 2027 state contest is on April 24, 2027, from 8:00 a.m. to 6:00 p.m. at CU Denver."],
+    cost: "$35 per student, due with registration.",
+    howToApply: ["Registration and the fee are due by 5:00 p.m. on April 2, 2027; papers, websites and documentaries by 5:00 p.m. on April 8."],
+    source: { url: "https://co.nhd.org/App?f=b6ff1b33-d19c-4971-8924-f935cd224a2d", checked: CHECKED },
+  },
+  /* https://ct.nhd.org/App?f=366125eb-8a9d-46a3-8204-8e883bd320e0 | "The Connecticut History Day State Contest will be held Saturday May 1, 2027 at Central Connecticut State University." */
+  "national-history-day-connecticut-history-day-state-contest": {
+    body: ["The 2027 Connecticut History Day state contest is on Saturday, May 1, 2027, at Central Connecticut State University."],
+    source: { url: "https://ct.nhd.org/App?f=366125eb-8a9d-46a3-8204-8e883bd320e0", checked: CHECKED },
+  },
+  /* https://de.nhd.org/app/page/participant-info?f=cdf96e7d-a806-4dc4-a691-82b3a443139e | "Delaware History Day April TBD, 2027! LOCATION TBD The 2027 National History Day in Delaware State Contest will take place IN PERSON Attendance at the state contest is MANDATORY in order for your project to be judged. ... You can pay the $15.00 registration fee" */
+  "national-history-day-delaware-history-day-state-contest": {
+    body: ["Delaware's 2027 state contest is held in person in April 2027 (date and place to be announced), and students must attend for their project to be judged."],
+    cost: "A $15 registration fee.",
+    source: { url: "https://de.nhd.org/app/page/participant-info?f=cdf96e7d-a806-4dc4-a691-82b3a443139e", checked: CHECKED },
+  },
+  /* https://dc.nhd.org/App?f=e721f829-3893-4d44-995a-c177a32dcb5d | "Save the date for DC History Day! Saturday, April 3rd, 2027 Myrtilla Miner Building at Howard University" */
+  "national-history-day-district-of-columbia-history-day-state-cont": {
+    body: ["DC History Day 2027 is on Saturday, April 3, 2027, in the Myrtilla Miner Building at Howard University."],
+    source: { url: "https://dc.nhd.org/App?f=e721f829-3893-4d44-995a-c177a32dcb5d", checked: CHECKED },
+  },
+  /* https://ga.nhd.org/App?f=df198084-32d7-4162-8ee7-a245be06a31a | "The 2027 National History Day Georgia State Contest will take place on April 17, 2027, at LaGrange College in LaGrange, GA. ... REGISTRATION FEE: $12.00 per student" */
+  "national-history-day-georgia-history-day-state-contest": {
+    body: ["The 2027 National History Day Georgia state contest is on Saturday, April 17, 2027, at LaGrange College in LaGrange."],
+    cost: "$12 per student.",
+    source: { url: "https://ga.nhd.org/App?f=df198084-32d7-4162-8ee7-a245be06a31a", checked: CHECKED },
+  },
+  /* https://id.nhd.org/app/page/studenthome?f=dfb4c71a-d3c1-400b-94ac-686b51904b48 | "you are now qualified to participate in the National History Day In Idaho State Contest. ... Registration will close promptly on: Tuesday, March 9, 2027 at 3:00 PM MT. ... Projects MUST be submitted online by Monday, March 15, 2027 at 5:00 PM MT. ... The $15 registration fee (per student) must be paid by the registration deadline." */
+  "national-history-day-idaho-history-day-state-contest": {
+    body: ["Students qualify for the NHD in Idaho state contest at earlier rounds and then submit their projects online."],
+    cost: "A $15 registration fee per student, due by the registration deadline.",
+    howToApply: ["Registration closes at 3:00 p.m. MT on March 9, 2027.", "Projects and their written materials are due online by 5:00 p.m. MT on March 15, 2027."],
+    source: { url: "https://id.nhd.org/app/page/studenthome?f=dfb4c71a-d3c1-400b-94ac-686b51904b48", checked: CHECKED },
+  },
+  /* https://ia.nhd.org/App?f=3e30e779-9c9d-48b0-a65a-6a4a38d42b40 | "Contest Information Date: Monday, April 26, 2027 Time: Check-in begins at 7 a.m. Preliminary round judging begins at 9 a.m. Location: Scheman Building, 1805 Center Dr, Ames, IA 50011 Entry Fee: $20." */
+  "national-history-day-iowa-history-day-state-contest": {
+    body: ["The 2027 NHD in Iowa state contest is on Monday, April 26, 2027, at the Scheman Building in Ames, with check-in from 7 a.m. and preliminary judging from 9 a.m."],
+    cost: "A $20 entry fee.",
+    source: { url: "https://ia.nhd.org/App?f=3e30e779-9c9d-48b0-a65a-6a4a38d42b40", checked: CHECKED },
+  },
+  /* https://ks.nhd.org/App?f=cc66d1f7-fa35-4b14-b9ee-e0941df10eed | "Kansas History Day STATE Contest In-person contest will be April 18, 2026 at Seaman Middle School, 5530 NW Topeka Blvd, Topeka, KS ... Winners were advanced from District contest ... The registration fee is $35 per student fee." */
+  "national-history-day-kansas-history-day-state-contest": {
+    body: ["Kansas History Day's state contest, for winners of the district contests, was held in person on April 18, 2026, at Seaman Middle School in Topeka."],
+    cost: "$35 per student.",
+    source: { url: "https://ks.nhd.org/App?f=cc66d1f7-fa35-4b14-b9ee-e0941df10eed", checked: CHECKED },
+  },
+  /* https://la.nhd.org/App?f=a9281460-74c3-4c66-b1f3-4c258a997afc | "Contest Date: Saturday, April 10, 2027 Welcome to the State Competition of Louisiana History Day!" */
+  "national-history-day-louisiana-history-day-state-contest": {
+    body: ["Louisiana History Day's 2027 state competition is on Saturday, April 10, 2027."],
+    source: { url: "https://la.nhd.org/App?f=a9281460-74c3-4c66-b1f3-4c258a997afc", checked: CHECKED },
+  },
+  /* https://md.nhd.org/App?f=216079b4-78b6-406b-afa3-d47a6666587d | "District Contests are held in February and March. ... State Contest: MHD will be held in person at UMBC on May 8, 2027" */
+  "national-history-day-maryland-history-day-state-contest": {
+    body: ["Maryland History Day district contests are held in February and March, and the 2027 state contest is in person at UMBC on May 8, 2027."],
+    source: { url: "https://md.nhd.org/App?f=216079b4-78b6-406b-afa3-d47a6666587d", checked: CHECKED },
+  },
+  /* https://ma.nhd.org/App?f=4785ebfc-a77d-4fbe-b33b-2023e8e1cae6 | "2026 Mass History Day State Contest Winchester High School Saturday, April 11, 2026 ... In-person participation is required. ... Registration fee is $10. Is the registration fee a barrier for any students? You can request a fee waiver coupon here." */
+  "national-history-day-massachusetts-history-day-state-contest": {
+    body: ["Massachusetts History Day's 2026 state contest was held on Saturday, April 11, 2026, at Winchester High School; in-person participation is required."],
+    cost: "A $10 registration fee, which students can ask to have waived.",
+    source: { url: "https://ma.nhd.org/App?f=4785ebfc-a77d-4fbe-b33b-2023e8e1cae6", checked: CHECKED },
+  },
+  /* https://mi.nhd.org/App?f=02d481a6-4937-4748-be6d-421e97efa392 | "Welcome to the Michigan History Day® 2027 State Finals contest! The State Finals will be April 24, 2027 at Saginaw Valley State University!" */
+  "national-history-day-michigan-history-day-state-contest": {
+    body: ["The Michigan History Day 2027 State Finals are on April 24, 2027, at Saginaw Valley State University."],
+    source: { url: "https://mi.nhd.org/App?f=02d481a6-4937-4748-be6d-421e97efa392", checked: CHECKED },
+  },
+  /* https://ms.nhd.org/App?f=3845b164-d5ba-4bf9-8ec5-41df0798ef58 | "Where: Two Mississippi Museums, 222 North St., Jackson, MS, 39201 When: April 10, 2026 Registration Fee: $15 per student* *Registration fees can be paid money order or purchase order, made out to the Mississippi Department of Archives and History." */
+  "national-history-day-mississippi-history-day-state-contest": {
+    body: ["Mississippi History Day's 2026 state contest was held on April 10, 2026, at the Two Mississippi Museums in Jackson."],
+    cost: "$15 per student, payable to the Mississippi Department of Archives and History.",
+    source: { url: "https://ms.nhd.org/App?f=3845b164-d5ba-4bf9-8ec5-41df0798ef58", checked: CHECKED },
+  },
+  /* https://mo.nhd.org/App?f=5bdea8b0-e8b8-4675-ae44-ec26f6187f11 | "The State Historical Society of Missouri is hosting the 2027 Missouri History Day state contest as an in-person event this year. The contest will be on Saturday, April 24, 2027 at the University of Missouri-Columbia. ... The registration fee is $25/per student ... All students who are linked to a project must complete registration." */
+  "national-history-day-missouri-history-day-state-contest": {
+    body: ["The State Historical Society of Missouri hosts the 2027 Missouri History Day state contest in person on Saturday, April 24, 2027, at the University of Missouri in Columbia."],
+    cost: "$25 per student; every member of a group project registers and pays.",
+    source: { url: "https://mo.nhd.org/App?f=5bdea8b0-e8b8-4675-ae44-ec26f6187f11", checked: CHECKED },
+  },
+  /* https://ne.nhd.org/App?f=608ec1a4-ed22-4db2-adee-8157633c2c54 | "Contest Date: Saturday, April 17, 2027 Location: Nebraska Wesleyan University Address: 5000 Saint Paul Avenue, Lincoln, NE 68504 Important Deadlines Registration Deadline: Friday, March 26, 2027 Registration Fee ($15) Deadline: Friday, March 26, 2027 ... Submission Deadline: Friday, April 16, 2027" */
+  "national-history-day-nebraska-history-day-state-contest": {
+    body: ["NHD Nebraska's 2027 state contest is on Saturday, April 17, 2027, at Nebraska Wesleyan University in Lincoln."],
+    cost: "A $15 registration fee.",
+    howToApply: ["Registration and the fee are due March 26, 2027, and project submissions by April 16, 2027."],
+    source: { url: "https://ne.nhd.org/App?f=608ec1a4-ed22-4db2-adee-8157633c2c54", checked: CHECKED },
+  },
+  /* https://ny.nhd.org/app/page/student_home?f=84899355-4910-4e9a-87a6-b41145912a42 | "zFairs Registration Locks: April 4, 2027 @ 8:00 PM **Please note that website, paper, and documentary projects will lock on April 4, 2027 at 8 PM to allow time for online judging. ... You DO NOT need to re-register for the State Contest. Your regional coordinator will advance your project ... Registration Fee: $35 ... New York State History Day Contest at SUNY Oneonta: April 18, 2027" */
+  "national-history-day-new-york-history-day-state-contest": {
+    body: ["New York State History Day 2027 is on April 18, 2027, at SUNY Oneonta. Regional coordinators advance winning entries, so students do not register again."],
+    cost: "A $35 registration fee.",
+    howToApply: ["Website, paper and documentary entries lock for online judging at 8:00 p.m. on April 4, 2027."],
+    source: { url: "https://ny.nhd.org/app/page/student_home?f=84899355-4910-4e9a-87a6-b41145912a42", checked: CHECKED },
+  },
+  /* https://nc.nhd.org/App?f=05c11aea-bb16-4368-aeb1-1460c60dbd08 | "qualify at their assigned regional contest. ... Contest Registration & Project Submission Deadline: Wednesday, April 14th, 2027 at 11:59 p.m. ... Contest Date: Saturday, May 1, 2027, 8:00 a.m. - 5:00 p.m. Contest Location: UNC Greensboro, Elliott University Center ... Contest Registration Fee: $20 per student" */
+  "national-history-day-north-carolina-history-day-state-contest": {
+    body: ["North Carolina History Day's 2027 state contest is on Saturday, May 1, 2027, from 8:00 a.m. to 5:00 p.m. at UNC Greensboro's Elliott University Center, for students who qualify at their regional contest."],
+    cost: "$20 per student.",
+    howToApply: ["Contest registration and project submissions are due by 11:59 p.m. on April 14, 2027."],
+    source: { url: "https://nc.nhd.org/App?f=05c11aea-bb16-4368-aeb1-1460c60dbd08", checked: CHECKED },
+  },
+  /* https://oh.nhd.org/App?f=03e3698f-951f-49c2-b00f-641117ebe830 | "Contest Date: Saturday, April 17, 2027 Contest Location: Capital University | 2360 E Mound St, Bexley, OH 43209 Registration Closes: Friday, March 26, 2027 Registration Fee: $23.00 Written Materials (Title Page, Process Paper & Annotated Bibliography) & Paper & Website Submission Deadline: Tuesday, March 30, 2027" */
+  "national-history-day-ohio-history-day-state-contest": {
+    body: ["Ohio History Day's 2027 state contest is on Saturday, April 17, 2027, at Capital University in Bexley."],
+    cost: "A $23 registration fee.",
+    howToApply: ["Registration closes March 26, 2027; written materials, papers and websites are due March 30, 2027."],
+    source: { url: "https://oh.nhd.org/App?f=03e3698f-951f-49c2-b00f-641117ebe830", checked: CHECKED },
+  },
+  /* https://or.nhd.org/App?f=b0c8ffca-832f-4927-a8d6-cac8270039a9 | "Black History in Oregon, Asian History in Oregon, Latinidad History in Oregon, and Indigenous History in Oregon. Each winning project will be awarded a $100 prize per student. Educators whose students win any of the special prizes will be awarded a $50 prize." */
+  "national-history-day-oregon-history-day-state-contest": {
+    body: ["Oregon History Day awards special prizes for projects on Black, Asian, Latinidad and Indigenous history in Oregon: $100 for each student on a winning project and $50 for their educator."],
+    source: { url: "https://or.nhd.org/App?f=b0c8ffca-832f-4927-a8d6-cac8270039a9", checked: CHECKED },
+  },
+  /* https://pa1.nhd.org/App?f=241f5264-6d7c-4164-beee-2cd3201e56aa | "Registration Starts Tuesday March 9, 2027!! Registration Ends Tuesday April 10, 2027 at 11 pm!! All Websites and Paper Entries must be uploaded by that time!!" */
+  "national-history-day-pennsylvania-history-day-state-contest": {
+    body: ["Registration for Pennsylvania's 2027 History Day state finals runs from March 9 to April 10, 2027."],
+    howToApply: ["Register, and upload website and paper entries, by 11 p.m. on April 10, 2027."],
+    source: { url: "https://pa1.nhd.org/App?f=241f5264-6d7c-4164-beee-2cd3201e56aa", checked: CHECKED },
+  },
+  /* https://sc.nhd.org/App?f=c54b938b-1768-4eae-8627-507f7c14d3e6 | "South Carolina State Contest, 2027 Serving the winners of the 5 regional contests The SC NHD contest will be held Saturday, April 17, 2027 at Coastal Carolina University in Conway. ... Gilman Montgomery French Scholarship, 2027: Students are encouraged to submit their NHD project to the Society of Mayflower Descendants ... Junior division projects can win a $500 scholarship, and Senior division a $1,000 scholarship. ... State competition registration begins Saturday, March 6, 2027 and closes Monday, April 12, 2027" */
+  "national-history-day-south-carolina-history-day-state-contest": {
+    body: ["South Carolina's 2027 state contest, for the winners of its 5 regional contests, is on Saturday, April 17, 2027, at Coastal Carolina University in Conway. Students can also submit their project for the Gilman Montgomery French Scholarship: $500 in the junior division and $1,000 in the senior division."],
+    howToApply: ["State registration runs from March 6 to April 12, 2027."],
+    source: { url: "https://sc.nhd.org/App?f=c54b938b-1768-4eae-8627-507f7c14d3e6", checked: CHECKED },
+  },
+  /* https://tn.nhd.org/App?f=bf5cf607-5ee2-42fd-bd7b-5ed6deaa2aad | "Sat., Apr. 18, 2026 Location: Nashville, TN ... Cost: $20 per student" */
+  "national-history-day-tennessee-history-day-state-contest": {
+    body: ["Tennessee History Day's 2026 state contest was held on Saturday, April 18, 2026, in Nashville."],
+    cost: "$20 per student.",
+    source: { url: "https://tn.nhd.org/App?f=bf5cf607-5ee2-42fd-bd7b-5ed6deaa2aad", checked: CHECKED },
+  },
+  /* https://tx.nhd.org/App?f=07cef2ca-47fe-4dd4-9bd6-350fc2acfd74 | "Date of State Contest: Saturday, April 10, 2027 Use your login information from your regional contest to log in to the state contest." */
+  "national-history-day-texas-history-day-state-contest": {
+    body: ["Texas History Day's 2027 state contest is on Saturday, April 10, 2027; students log in with the account from their regional contest."],
+    source: { url: "https://tx.nhd.org/App?f=07cef2ca-47fe-4dd4-9bd6-350fc2acfd74", checked: CHECKED },
+  },
+  /* https://vt.nhd.org/App?f=72f57826-8fec-49b7-8f55-630f7177ae9b | "Vermont History Day Saturday, April 3, 2027 at St. Michael's College, Colchester, VT. ... Registration is $3 per student, thanks to a generous donor contribution to Vermont History Day. ... As of October 1, 2026, the use of generative AI to create an NHD® project during the 2026-2027 school year is strictly prohibited and may result in disqualification." */
+  "national-history-day-vermont-history-day-state-contest": {
+    body: ["Vermont History Day 2027 is on Saturday, April 3, 2027, from 8:00 a.m. to 5:00 p.m. at St. Michael's College in Colchester. Using generative AI to create a project is prohibited this year and can lead to disqualification."],
+    cost: "$3 per student, kept low by a donor's contribution.",
+    source: { url: "https://vt.nhd.org/App?f=72f57826-8fec-49b7-8f55-630f7177ae9b", checked: CHECKED },
+  },
+  /* https://wa.nhd.org/App?f=6612e686-89c9-4ff7-9a39-fd40f7a1a87d | "Contest Date: Saturday, April 25, 2026 Contest Location: Lake Washington High School 12033 NE 80th St, Kirkland, WA 98033" */
+  "national-history-day-washington-history-day-state-contest": {
+    body: ["Washington's 2026 History Day state contest was held on Saturday, April 25, 2026, at Lake Washington High School in Kirkland."],
+    source: { url: "https://wa.nhd.org/App?f=6612e686-89c9-4ff7-9a39-fd40f7a1a87d", checked: CHECKED },
+  },
+
+  /* Science Olympiad and Poetry Out Loud, second pass (inner pages of each state's own site) */
+
+  /* https://www.ctscioly.org/menu/ct-state-tournament | "C Division Tournament Results April 25, 2026 at UCONN Storrs" */
+  "science-olympiad-connecticut-science-olympiad": {
+    body: ["Connecticut's 2026 Division C state tournament was held on April 25, 2026, at UConn in Storrs."],
+    source: { url: "https://www.ctscioly.org/menu/ct-state-tournament", checked: CHECKED },
+  },
+  /* https://scilympiad.com/fl/Info/Tournaments | "Southern Regional at University of Miami 7 0 2 1000 7 Feb 13, 2027 University of Miami" "Eastern Regional at Stetson University 7 0 5 1000 7 Feb 20, 2027 Stetson University" "Northern Regional at The University of Florida 7 0 7 1000 7 Feb 27, 2027" (https://scilympiad.com/fl/Reg) "Division B/C- $345 registration fee; Discounts are applied as follows: - Early Registration (by Sept. 30) paid with Credit Card- $260 per team" */
+  "science-olympiad-florida-science-olympiad": {
+    body: ["Florida's 2027 regional tournaments include the Southern Regional at the University of Miami on February 13, the Eastern Regional at Stetson University on February 20 and the Northern Regional at the University of Florida on February 27, 2027."],
+    cost: "$345 per team, less for early or on-time registration: as little as $260 a team when registered by September 30 and paid by card.",
+    source: { url: "https://scilympiad.com/fl/Info/Tournaments", checked: CHECKED },
+  },
+  /* https://www.georgiascioly.org/home/about | "In 1985, Georgia was one of 17 states to participate in the first national Science Olympiad tournament, held at Michigan State University." */
+  "science-olympiad-georgia-science-olympiad": {
+    body: ["In 1985 Georgia was one of 17 states at the first national Science Olympiad tournament, held at Michigan State University."],
+    source: { url: "https://www.georgiascioly.org/home/about", checked: CHECKED },
+  },
+  /* https://www.hsso.org/middle-high-school | "Division B and Division C State Finals will be an in-person tournament tentatively planned for Early March at the University of Hawaii at Manoa." "If registering prior to November 13, 2026: 1st team registration fee: FREE! 2nd team registration fee: FREE! Additional team registrations: $150/each" */
+  "science-olympiad-hawaii-state-science-olympiad": {
+    body: ["Hawaii's 2027 Division B and C State Finals are an in-person tournament planned for early March 2027 at the University of Hawaii at Manoa."],
+    cost: "A school's first two teams are free if registered before November 13, 2026; additional teams are $150 each.",
+    source: { url: "https://www.hsso.org/middle-high-school", checked: CHECKED },
+  },
+  /* https://idahoscioly.org/events/ | "There will be a regional competition in the spring at Idaho State University in Pocatello, ID on April 10th, 2027." "The Idaho Science Olympiad will hold the state competition on April 17th, 2027 at Boise State University near downtown Boise." */
+  "science-olympiad-idaho-science-olympiad": {
+    body: ["Idaho Science Olympiad holds a regional at Idaho State University in Pocatello on April 10, 2027, and the state competition on April 17, 2027, at Boise State University."],
+    source: { url: "https://idahoscioly.org/events/", checked: CHECKED },
+  },
+  /* https://indianascienceolympiad.org/state-tournament/ | "Indiana State Tournament Indiana University Bloomington Saturday, April 17, 2027 The Indiana Science Olympiad State Tournament brings together qualifying teams from across Indiana" */
+  "science-olympiad-indiana-science-olympiad": {
+    body: ["The 2027 Indiana Science Olympiad State Tournament is on Saturday, April 17, 2027, at Indiana University Bloomington, for teams that qualify at regional tournaments."],
+    source: { url: "https://indianascienceolympiad.org/state-tournament/", checked: CHECKED },
+  },
+  /* https://miscioly.org/state-tournament | "The 2027 Michigan Science Olympiad State Tournament will be held on April 24th, 2027 at Western Michigan University in Kalamazoo, Michigan. Top teams from each Regional tournament will advance to the State Tournament." */
+  "science-olympiad-michigan-science-olympiad": {
+    body: ["The 2027 Michigan Science Olympiad State Tournament is on April 24, 2027, at Western Michigan University in Kalamazoo. Top teams from each regional tournament advance to it."],
+    source: { url: "https://miscioly.org/state-tournament", checked: CHECKED },
+  },
+  /* https://cwerner14.wixsite.com/minnesotaso/about-1 | "op 30 teams from the regional tournaments around the state compete at the state tournament. Both the middle and high school state tournaments will be held at Bethel University in Arden Hills, MN." "For Divisions B & C, the registration fee of $250 for the first team (15 students per school) covers both the national and state fees." "You may enroll additional teams for $200 per team." */
+  "science-olympiad-minnesota-science-olympiad": {
+    body: ["The top 30 teams from Minnesota's regional tournaments compete at the state tournament at Bethel University in Arden Hills, and the top team in each division goes to nationals."],
+    cost: "$250 for a school's first team of up to 15 students, covering national and state fees, and $200 for each additional team.",
+    source: { url: "https://cwerner14.wixsite.com/minnesotaso/about-1", checked: CHECKED },
+  },
+  /* https://msscioly.wixsite.com/scioly/state-tournament | "2027 State Tournament Host: University of Southern Mississippi Location: Hattiesburg, MS Date: April 2, 2027" "Mississippi schools are allowed to register and send as many teams as they wish to a regional tournament. However, only one team per school can adv[ance]" (team registration) "Registration is due by December 15. Registering between December 16-31 will incur a $10 fee for late registration. The registration fee is $135 per team. Schools new to MSO will pay only $90 per team." */
+  "science-olympiad-mississippi-science-olympiad": {
+    body: ["The 2027 Mississippi Science Olympiad State Tournament is on April 2, 2027, at the University of Southern Mississippi in Hattiesburg. Schools can send any number of teams to a regional, but only one team per school advances to the state tournament."],
+    cost: "$135 per team, $90 for schools new to the program; registration is due by December 15, with a $10 late fee until December 31.",
+    source: { url: "https://msscioly.wixsite.com/scioly/state-tournament", checked: CHECKED },
+  },
+  /* https://sites.google.com/site/nhscienceolympiad/ | "2027 NH State Competition April 3, 2027 @ Saint Anselm College 2027 Rules are available!! Registration for the NH State Competition NOW OPEN!!" (scholarships page) "These grants, ranging from $2,000 to $4,000 a year and renewable annually, should be applied for after submitting an application to Saint Anselm College." */
+  "science-olympiad-new-hampshire-science-olympiad": {
+    body: ["The 2027 New Hampshire State Competition is on April 3, 2027, at Saint Anselm College, and registration is open. Saint Anselm also offers renewable grants of $2,000 to $4,000 a year to applicants who have competed in Science Olympiad."],
+    source: { url: "https://sites.google.com/site/nhscienceolympiad/", checked: CHECKED },
+  },
+  /* https://ncscienceolympiad.ncsu.edu/about-us/ | "The first recorded Science Olympiad was held on Saturday, November 23, 1974 at St. Andrews Presbyterian College in Laurinburg, North Carolina." */
+  "science-olympiad-north-carolina-science-olympiad": {
+    body: ["Science Olympiad began in North Carolina: the first recorded Science Olympiad was held on November 23, 1974, at St. Andrews Presbyterian College in Laurinburg. North Carolina Science Olympiad is now based at NC State University."],
+    source: { url: "https://ncscienceolympiad.ncsu.edu/about-us/", checked: CHECKED },
+  },
+  /* https://ohso.osu.edu/ | "2026-2027 registration is OPEN and will close December 17, 2026 at 8:00PM." "State Tournament Saturday, April 17, 2027 Hosted by The Ohio State University" */
+  "science-olympiad-ohio-science-olympiad": {
+    body: ["The 2027 Ohio Science Olympiad State Tournament is on Saturday, April 17, 2027, hosted by The Ohio State University."],
+    howToApply: ["Season registration closes at 8:00 p.m. on December 17, 2026."],
+    source: { url: "https://ohso.osu.edu/", checked: CHECKED },
+  },
+  /* https://www.pascioly.org/TeamRegistration | "Returning Primary Team: $320 Invitational Only Team: $95 General Policy A team cannot participate in any Science Olympiad tournament anywhere until it is properly registered." */
+  "science-olympiad-pennsylvania-science-olympiad": {
+    body: ["Every team must be registered with Pennsylvania Science Olympiad before it competes in any tournament; teams can also register for invitationals only."],
+    cost: "$320 for a returning primary team; $95 for an invitational-only team.",
+    source: { url: "https://www.pascioly.org/TeamRegistration", checked: CHECKED },
+  },
+  /* https://www.suu.edu/scienceolympiad/ | "Utah State Science Olympiad Competition, Saturday, March 28, 2026" (page on suu.edu) */
+  "science-olympiad-utah-science-olympiad": {
+    body: ["Utah Science Olympiad is run from Southern Utah University in Cedar City; its most recent state competition was on Saturday, March 28, 2026."],
+    source: { url: "https://www.suu.edu/scienceolympiad/", checked: CHECKED },
+  },
+  /* https://www.njpol.org/about-state-finals | "These students advance from their respective regional contests and will compete at the Count Basie Center for the Arts on March 2, 2027. Each participating student must prepare a total of three poems from the approved Poetry Out Loud Anthology, reciting one poem per round from memory." (regional page) "New Jersey Poetry Out Loud is a project of the New Jersey State Council on the Arts and the Count Basie Center for the Arts." (2026) "at Count Basie Center for the Arts in Red Bank, NJ" */
+  "new-jersey-state-council-on-the-arts-poetry-out-loud-new-jersey": {
+    body: ["New Jersey Poetry Out Loud, run by the New Jersey State Council on the Arts and the Count Basie Center for the Arts, holds its 2027 State Finals on March 2, 2027, at the Count Basie Center for the Arts in Red Bank. Finalists advance from regional contests and recite three poems, one per round."],
+    source: { url: "https://www.njpol.org/about-state-finals", checked: CHECKED },
+  },
+  /* https://wyoarts.state.wy.us/programs/poetry-out-loud/ | "the state competition held in Cheyenne." "State Champion: $200 and $500 for their school to purchase literary materials" "named the 2026 Wyoming Poetry Out Loud State Champion at the state finals held March 2, 2026, at The Lincoln in Cheyenne." */
+  "wyoming-arts-council-poetry-out-loud-wyoming": {
+    body: ["Wyoming's state Poetry Out Loud competition is held in Cheyenne; the 2026 state finals were on March 2, 2026, at The Lincoln. The state champion receives $200 and their school $500 for literary materials."],
+    source: { url: "https://wyoarts.state.wy.us/programs/poetry-out-loud/", checked: CHECKED },
+  },
+
+  /* FFA state associations, second pass (inner pages of each association's site) */
+
+  /* https://www.alaskaffa.org/applications | "Ag West Washington Leadership Scholarship - in partnership with AgWest, this $2,500 scholarship is awarded to one FFA member in their sophomore or junior year of high school to cover expenses to attend WLC in Washington D.C." "Applications are due March 8, 2027." "Tribal Agriculture Fellowship WLC Scholarship - TAF is partnering with FFA to sponsor Native high school students to attend the Washington Leadership Conference" "Application deadline is January 10, 2027." */
+  "national-ffa-organization-alaska-ffa-association": {
+    body: ["Alaska FFA members can apply for the AgWest Washington Leadership Scholarship, $2,500 for one sophomore or junior to attend the Washington Leadership Conference (due March 8, 2027), and for Tribal Agriculture Fellowship sponsorship to the conference for Native students (due January 10, 2027)."],
+    source: { url: "https://www.alaskaffa.org/applications", checked: CHECKED },
+  },
+  /* https://www.azffa.org/events | "PINNACLE CONFERENCE Date: January 22-23, 2027 SPRING CONFERENCE Dates: February 26-27, 2027 STATE LEADERSHIP CONFERENCE Dates: June 10-12, 2027 STATE LEADERSHIP CAMP Dates: June 21-26, 2027" */
+  "national-ffa-organization-arizona-ffa-association": {
+    body: ["Arizona FFA's 2026–27 year includes the Pinnacle Conference on January 22 to 23 and the Spring Conference on February 26 to 27, 2027, then the State Leadership Conference on June 10 to 12 and State Leadership Camp on June 21 to 26, 2027."],
+    source: { url: "https://www.azffa.org/events", checked: CHECKED },
+  },
+  /* https://www.calaged.org/event_type/state_convention/information | "2027 STATE CONFERENCE INFORMATION ONTARIO, CA - MARCH 20 - 23, 2027" (state convention page) "Over 7,000 high school students, advisors and guests attend the largest annual statewide Career Technical Student Organization (CTSO) conference in California" */
+  "national-ffa-organization-california-ffa-association": {
+    body: ["California's State FFA Leadership Conference is held in Ontario; the 2027 conference is March 20 to 23, 2027. More than 7,000 students, advisors and guests attend, making it the largest annual statewide career and technical student organization conference in California."],
+    source: { url: "https://www.calaged.org/event_type/state_convention/information", checked: CHECKED },
+  },
+  /* https://www.georgiaffa.org/Conferences | "The 2027 State FFA Convention is schedule for April 21-24, 2027 in Macon, Georgia." "Greenhand Jamboree and Success Conference will happen in conjunction on February 26-27, 2027 at the Georgia FFA/FCCLA Center in Covington, GA" "Summer Leadership Camp is a week-long event for Georgia FFA and FCCLA members and is held at the Georgia FFA-FCCLA Center in Covington each year." */
+  "national-ffa-organization-georgia-ffa-association": {
+    body: ["The 2027 Georgia State FFA Convention is April 21 to 24, 2027, in Macon. Greenhand Jamboree and the Success Conference run together on February 26 to 27, 2027, at the Georgia FFA-FCCLA Center in Covington, which also hosts the week-long Summer Leadership Camp."],
+    source: { url: "https://www.georgiaffa.org/Conferences", checked: CHECKED },
+  },
+  /* https://www.idahoffa.org/programs | "GEM STATE LEADERSHIP CONFERENCE (GSL) Open to All Members | Held in January 25th-26th, 2027 | Boise, Idaho GSL is a statewide leadership experience designed for all members. With sessions tailored for both underclassmen and upperclassmen" */
+  "national-ffa-organization-idaho-ffa-association": {
+    body: ["Idaho FFA's Gem State Leadership Conference, open to all members, is January 25 to 26, 2027, in Boise, with sessions for both underclassmen and upperclassmen."],
+    source: { url: "https://www.idahoffa.org/programs", checked: CHECKED },
+  },
+  /* https://www.ilaged.org/page/chapter-events | "March 5th, 2027-Women Changing the Face of Agriculture This event will be held at Joliet Jr. College." "March 12th,2027-Women Changing the Face of Agriculture This event will be held at John Wood College." "March 18th, 2027-Women Changing the Face of Agriculture This event will be held at SIUC." "March 20th, 2027-Lake Land College Livestock Judging Contest" "March 27th, 2027-JJC Livestock Judging Contest" */
+  "national-ffa-organization-illinois-ffa-association": {
+    body: ["Illinois FFA chapter events in spring 2027 include Women Changing the Face of Agriculture at Joliet Junior College (March 5), John Wood College (March 12) and SIU Carbondale (March 18), and livestock judging contests at Lake Land College (March 20) and Joliet Junior College (March 27)."],
+    source: { url: "https://www.ilaged.org/page/chapter-events", checked: CHECKED },
+  },
+  /* https://la-ffa.org/what-we-do/conferences-events.html | "CAPITOL DAY Louisiana FFA members are given the opportunity to see state government in action on Capitol Day, a one-day event each year held at the state capitol in Baton Rouge. LEADERSHIP CAMP Take your leadership skills to the next level by attending your Area Leadership Camp." */
+  "national-ffa-organization-louisiana-ffa-association": {
+    body: ["Louisiana FFA members see state government in action at Capitol Day, held each year at the state capitol in Baton Rouge, and build leadership skills at Area Leadership Camps."],
+    source: { url: "https://la-ffa.org/what-we-do/conferences-events.html", checked: CHECKED },
+  },
+  /* https://www.nmffa.org/career-development-events.html | "2027 State Career Development Events April 6-9, 2027 NMSU Campus-Pan American Center 2027 CDE Invitational Events Carrizozo Invitational - February 20, 2027" "Eastern NM University Invitational - March 23, 2027 Register Now Registration due March 31, 2027" */
+  "national-ffa-organization-new-mexico-ffa-association": {
+    body: ["New Mexico's 2027 State Career Development Events are April 6 to 9, 2027, at New Mexico State University's Pan American Center, after invitationals around the state from February 20 to March 23."],
+    howToApply: ["Registration for the state events is due March 31, 2027."],
+    source: { url: "https://www.nmffa.org/career-development-events.html", checked: CHECKED },
+  },
+  /* https://ohioffa.org/about/ffa-center/ | "Nearly 1,000 "Friends of FFA" – businesses, companies, groups and individuals made the Ohio FFA Center possible. No public tax money was used for this facility. FFA members played a big role by voting a 6-year dues increase to provide over $100,000." "Total income was nearly $650,000." */
+  "national-ffa-organization-ohio-ffa-association": {
+    body: ["The Ohio FFA Center was built without public tax money: nearly 1,000 businesses, groups and individuals and Ohio FFA members, who voted a six-year dues increase, raised close to $650,000."],
+    source: { url: "https://ohioffa.org/about/ffa-center/", checked: CHECKED },
+  },
+  /* https://www.okffa.org/programs | "2026 PSO STEM After School Grants A total of $40,500 has been awarded" "Oklahoma FFA Chapters that will be active in the 2026-2027 school year are eligible to apply for up to $2,500 of grant aid, sponsored by the Public Service Company of Oklahoma Foundation." */
+  "national-ffa-organization-oklahoma-ffa-association": {
+    body: ["Oklahoma FFA chapters can apply for sponsored grants, such as Public Service Company of Oklahoma Foundation STEM grants of up to $2,500 a chapter ($40,500 awarded in 2026)."],
+    source: { url: "https://www.okffa.org/programs", checked: CHECKED },
+  },
+  /* https://oregonffa.com/cde/ | "12 State Soils Judging CDE – Coquille (8am Start)" (October 2026) "21 State Food Science – Oregon State University" (November 2026) "February 2027 Sign up here to Judge at Sectionals or State Convention" */
+  "national-ffa-organization-oregon-ffa-association": {
+    body: ["Oregon FFA runs state career development events through the year, including State Soils Judging in Coquille (October 12, 2026) and State Food Science at Oregon State University (November 21, 2026), with sectionals in February 2027."],
+    source: { url: "https://oregonffa.com/cde/", checked: CHECKED },
+  },
+  /* https://www.sdaged.org/copy-of-events-1 | "2027: April 18-20, 2027, First Bank & Trust Arena, SDSU, Brookings, SD" */
+  "national-ffa-organization-south-dakota-ffa-association": {
+    body: ["The 2027 South Dakota State FFA Convention is April 18 to 20, 2027, at the First Bank & Trust Arena at South Dakota State University in Brookings."],
+    source: { url: "https://www.sdaged.org/copy-of-events-1", checked: CHECKED },
+  },
+  /* https://www.texasffa.org/programs | "The Texas FFA is excited to announce two opportunities to attend Day in the Capital: A Legislative Lead Experience in Austin on February 25 or 26, 2027. Registration opens January 4, 2027 on the roster." "The State Leadership Conference is a required four-day leadership training event for all Texas FFA area officers, facilitated by the Texas FFA State Officer Team." */
+  "national-ffa-organization-texas-ffa-association": {
+    body: ["Texas FFA members can attend Day in the Capital, a legislative leadership experience in Austin on February 25 or 26, 2027; registration opens January 4, 2027. Area officers complete a required four-day State Leadership Conference run by the state officer team."],
+    source: { url: "https://www.texasffa.org/programs", checked: CHECKED },
+  },
+
+  /* SkillsUSA state associations, second pass (inner pages of each association's site) */
+
+  /* https://www.skillsusaca.org/students | "In order for chapters to be eligible for participation in our regional competitions, they must achieve Level One - Quality Chapter status by November 13, 2026." */
+  "skillsusa-california-skillsusa": {
+    body: ["To take part in SkillsUSA California's regional competitions, a chapter must reach Level One Quality Chapter status in the Chapter of Excellence Program by November 13, 2026."],
+    source: { url: "https://www.skillsusaca.org/students", checked: CHECKED },
+  },
+  /* https://www.skillsusafl.org/about/alumni/ | "State Leadership and Skills Conference in Jacksonville, FL, on April 26-29, 2027." (state officers page) "Applications are due by February 1, 2027!" */
+  "skillsusa-florida-skillsusa": {
+    body: ["SkillsUSA Florida's 2027 State Leadership and Skills Conference is April 26 to 29, 2027, in Jacksonville. Members can apply to be 2027–28 state officers until February 1, 2027."],
+    source: { url: "https://www.skillsusafl.org/about/alumni/", checked: CHECKED },
+  },
+  /* https://www.skillsusaillinois.org/about-us | "1964- In anticipation of the founding of the national organization, Illinois holds its 1st state conference." */
+  "skillsusa-illinois-skillsusa": {
+    body: ["Illinois held its first SkillsUSA state conference in 1964, ahead of the founding of the national organization."],
+    source: { url: "https://www.skillsusaillinois.org/about-us", checked: CHECKED },
+  },
+  /* https://www.skillsusaindiana.org/regions | "Region 1 Competitions: February 6, 2027 Snow Makeup: February 13, 2027" "Region 2 Competitions: February 6, 2027 Snow Date: February 13, 2027" "Region 3 Competitions: February 5, 2027 Leadership February 6, 2027 Skilled" */
+  "skillsusa-indiana-skillsusa": {
+    body: ["SkillsUSA Indiana runs regional competitions in six regions, most on February 6, 2027, with snow makeup dates on February 13, before the state conference."],
+    source: { url: "https://www.skillsusaindiana.org/regions", checked: CHECKED },
+  },
+  /* https://skillsusamo.org/events/ | "March 2027 FRI 19 State Officer Candidate Screening Day March 19, 2027" "April 2027 THU 1 SLSC April 1, 2027 - April 3, 2027" */
+  "skillsusa-missouri-skillsusa": {
+    body: ["SkillsUSA Missouri's 2027 State Leadership and Skills Conference is April 1 to 3, 2027; state officer candidates are screened on March 19, 2027."],
+    source: { url: "https://skillsusamo.org/events/", checked: CHECKED },
+  },
+  /* https://sites.google.com/a/montanaskillsusa.com/montana-skillsusa/home/calendar-of-events | "January 2027 - Fall Leadership (FLC) - Helena" "February 10, 2027- Early bird SkillsUSA MT State leadership & skills conference registration opens" "February 17, 2027- SkillsUSA SLSC early bird sign up ENDS" */
+  "skillsusa-montana-skillsusa": {
+    body: ["SkillsUSA Montana's year includes a Fall Leadership Conference in Helena in January 2027; early-bird registration for the State Leadership and Skills Conference runs February 10 to 17, 2027."],
+    source: { url: "https://sites.google.com/a/montanaskillsusa.com/montana-skillsusa/home/calendar-of-events", checked: CHECKED },
+  },
+  /* https://skillsusanebraska.org/about/membership/ | "Student membership dues are $16 ($8 for state; $8 for nationals)" (students page) "ship applications are due March 7 – They will be awarded at State Leadership and Skills Championships in April Alumni Association Scholarships Form – $500" */
+  "skillsusa-nebraska-skillsusa": {
+    body: ["Nebraska SkillsUSA scholarship applications are due March 7 and are awarded at the State Leadership and Skills Championships in April, including a $500 Alumni Association scholarship."],
+    cost: "Student membership is $16 a year: $8 state and $8 national dues.",
+    source: { url: "https://skillsusanebraska.org/about/membership/", checked: CHECKED },
+  },
+  /* https://www.skillsusanc.org/copy-of-state-conference | "State Leadership & Skills Conference April 15-17, 2026 Greensboro, NC About 3,000 students & 500 advisors are expected to attend our annual State Leadership and Skills Conference" (competition guidelines) "2027 Contest held at Carteret Community College Morehead City: High School - March 18; Postsecondary - March 19. Registration Deadline March 1." */
+  "skillsusa-north-carolina-skillsusa": {
+    body: ["About 3,000 students and 500 advisors attend SkillsUSA North Carolina's State Leadership and Skills Conference in Greensboro (April 15 to 17 in 2026). Some 2027 contests, such as Baking & Pastry Arts and Culinary Arts, are held earlier at Carteret Community College in Morehead City: March 18, 2027 for high school students."],
+    source: { url: "https://www.skillsusanc.org/copy-of-state-conference", checked: CHECKED },
+  },
+  /* https://www.skillsusand.org/events | "Fall Leadership Conference Monday, November 2, 2026, Bismarck, ND SkillsUSA Week February 1-5, 2027 State Leadership & Skills Conference April 18 - 20, 2027, Wahpeton, ND" (students page) "SkillsUSA members are eligible for more than $600,000 in scholarships annually at the state and national level." "Student Membership Fees: $15 ($8 for National Dues, $7 for State Dues)" */
+  "skillsusa-north-dakota-skillsusa": {
+    body: ["SkillsUSA North Dakota's 2027 State Leadership and Skills Conference is April 18 to 20, 2027, in Wahpeton, after the Fall Leadership Conference in Bismarck on November 2, 2026. Members are eligible for more than $600,000 in state and national scholarships each year."],
+    cost: "Student membership is $15: $8 national and $7 state dues.",
+    source: { url: "https://www.skillsusand.org/events", checked: CHECKED },
+  },
+  /* https://www.skillsusasc.org/dates-events | "SkillsUSA Week 2027 Mon., Feb. 1 - Fri., Feb. 5, 2027 State Leadership & Skills Conference 2027 Tues., March 23 - Thurs., March 25, 2027" */
+  "skillsusa-south-carolina-skillsusa": {
+    body: ["SkillsUSA South Carolina's 2027 State Leadership and Skills Conference is Tuesday, March 23 to Thursday, March 25, 2027, after SkillsUSA Week on February 1 to 5."],
+    source: { url: "https://www.skillsusasc.org/dates-events", checked: CHECKED },
+  },
+
+  /* Envirothon, YMCA Youth and Government, HOBY and Poetry Out Loud, second pass (inner pages of each program's site) */
+
+  /* https://www.flenvirothon.com/key-dates | "Saturday, April 10, 2027 Location: IFAS Live Oak (8202 Co Rd 417, Live Oak, FL 32060) Upcoming Important Dates January 15 Deadline to submit the Intent to" "March 7 Payment deadline for team. March 26 Oral Presentation slides due by 8pm" "The registration fee is $300/team (flat rate - there is not an individual rate)." */
+  "ncf-envirothon-florida-envirothon": {
+    body: ["The 2027 Florida Envirothon competition is on Saturday, April 10, 2027, at UF/IFAS in Live Oak."],
+    cost: "A flat $300 per team; there is no individual rate.",
+    howToApply: ["Teams send their intent to compete by January 15 and pay by March 7, 2027; oral presentation slides are due by 8 p.m. on March 26."],
+    source: { url: "https://www.flenvirothon.com/key-dates", checked: CHECKED },
+  },
+  /* https://cdiowa.org/iowa-envirothon/the-competition/ | "The state competition will be held at the Jester Park Nature Center nearGranger, Iowa, and will include a test in each of five areas: forestry and prairies, aquatic ecology" */
+  "ncf-envirothon-iowa-envirothon": {
+    body: ["The Iowa Envirothon state competition, run by Conservation Districts of Iowa, is held at the Jester Park Nature Center near Granger and includes a test in each of five areas: forestry and prairies, aquatic ecology and more."],
+    source: { url: "https://cdiowa.org/iowa-envirothon/the-competition/", checked: CHECKED },
+  },
+  /* https://moenvirothon.com/http-moenvirothon-com-wp-content-uploads-2025-03-envirothon-release-form-team-members | "2026/2027 Regional Envirothon Competitions North Region - TBA Kansas City Region - March 30, 2027 Central Region - April 7, 2027 St. Louis Region - April 8, 2027 South Region - November 4, 2026" "2027 Missouri State Envirothon April 22nd, 2027 – Location: TBD" */
+  "ncf-envirothon-missouri-envirothon": {
+    body: ["Missouri teams compete at a regional Envirothon first: South on November 4, 2026; Kansas City on March 30, Central on April 7 and St. Louis on April 8, 2027. The 2027 state Envirothon is April 22, 2027 (location to be announced)."],
+    source: { url: "https://moenvirothon.com/http-moenvirothon-com-wp-content-uploads-2025-03-envirothon-release-form-team-members", checked: CHECKED },
+  },
+  /* https://www.mtenvirothon.com/envirothon2026 | "Teams consist of five members from the same school and/or organization/association. No more than two teams may be from each school or organization. A $150.00 fee will be required to cover the costs of materials and meals during the state competition. Financial assistance may be available" */
+  "ncf-envirothon-montana-envirothon": {
+    body: ["Montana Envirothon teams are five students from the same school or organization, with at most two teams from each."],
+    cost: "$150 per team, covering materials and meals at the state competition; financial assistance may be available.",
+    source: { url: "https://www.mtenvirothon.com/envirothon2026", checked: CHECKED },
+  },
+  /* https://honors.okstate.edu/envirothon | "The 2027 State competition will be held Friday, April 30th at the OSU-Stillwater campus. Registration opens in February 2027." */
+  "ncf-envirothon-oklahoma-envirothon": {
+    body: ["The Oklahoma Envirothon is run by the Oklahoma State University Honors College. The 2027 state competition is Friday, April 30, 2027, on the OSU-Stillwater campus."],
+    howToApply: ["Registration opens in February 2027."],
+    source: { url: "https://honors.okstate.edu/envirothon", checked: CHECKED },
+  },
+  /* https://wisconsinlandwater.org/our-work/youth-education/envirothon | "2027 Wisconsin Envirothon April 9, 2027 Lions Camp | Rosholt, WI Registration Opening Soon" */
+  "ncf-envirothon-wisconsin-envirothon": {
+    body: ["The 2027 Wisconsin Envirothon is on April 9, 2027, at Lions Camp in Rosholt."],
+    source: { url: "https://wisconsinlandwater.org/our-work/youth-education/envirothon", checked: CHECKED },
+  },
+  /* https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/MA_NH_RI_VT_Northeast-High-School-Regional-Science-Bowl | "Regional Event Information Date: February 20, 2027 Maximum Number of Teams: 32 Maximum Number of Teams per School: 3 Registration Fee: $120 Hosted by: MIT Science Bowl States and/or Counties Served Massachusetts: All Counties New Hampshire: All Counties Rhode Island: All Counties Vermont: All Counties Location Massachusetts Institute of Technology 77 Massachusetts Avenue Cambridge" */
+  "u-s-department-of-energy-massachusetts-regional-science-bowl": {
+    body: ["Massachusetts schools compete in the Northeast High School Regional Science Bowl, which also serves New Hampshire, Rhode Island and Vermont. The 2027 regional is on February 20, 2027, at MIT in Cambridge, hosted by MIT Science Bowl.", "Up to 32 teams can compete, with at most 3 teams from one school."],
+    cost: "Registration is $120 per team.",
+    source: { url: "https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/MA_NH_RI_VT_Northeast-High-School-Regional-Science-Bowl", checked: CHECKED },
+  },
+  /* https://www.nysyag.org/connecticut.html | "Mar 4 to 6, 2027. Hartford/Windsor Airport Marriott, with Friday at the State Capitol in Hartfor[d]" "Candidate forms are due February 5, 2027 (tentative)." "Committee Chair applications are due February 5, 2027 (tentative)." */
+  "ymca-connecticut-ymca-youth-and-government": {
+    body: ["Connecticut Youth and Government's 2027 State Conference is March 4 to 6, 2027, at the Hartford/Windsor Airport Marriott, with the Friday at the State Capitol in Hartford."],
+    howToApply: ["Candidate forms and committee chair applications are due February 5, 2027 (tentative)."],
+    source: { url: "https://www.nysyag.org/connecticut.html", checked: CHECKED },
+  },
+  /* https://www.ilymcayg.org/parents/ | "Registration links are provided by the local Delegation Advisor. $455 Program Fee – Each delegation determines how program fees are to be collected." "last year we awarded more than 30% of our student population with scholarships totaling over $50,000. The scholarship application is included in the registration application, and the portal closes October 1, 2026." */
+  "ymca-illinois-ymca-youth-and-government": {
+    body: ["Illinois YMCA Youth and Government students register through their local delegation advisor. Last year more than 30% of students received scholarships, totaling over $50,000."],
+    cost: "A $455 program fee, collected by each delegation; scholarship applications are part of registration.",
+    source: { url: "https://www.ilymcayg.org/parents/", checked: CHECKED },
+  },
+  /* https://www.nmyag.org/2027-hs-program | "December 11: Early Conference Registration Deadline Conference Fee: $310" "2027 YOUTH & GOVERNMENT ORIENTATION Date: Saturday December 12, 2026" "tance up to 50% of conference fee" "January 14: Late Conference Registration Deadline Conference Fee: $330" */
+  "ymca-new-mexico-ymca-youth-and-government": {
+    body: ["New Mexico Youth and Government's 2027 high school program begins with an orientation on Saturday, December 12, 2026."],
+    cost: "A $310 conference fee by December 11, 2026, or $330 by January 14, 2027; need-based assistance covers up to half the fee.",
+    source: { url: "https://www.nmyag.org/2027-hs-program", checked: CHECKED },
+  },
+  /* https://www.ohioymcayg.org/about-us/volunteer/ | "Middle School State Assembly – January 31-February 1, 2027 High School State Assembly – April 15-17th, 2027" (middle school registration) "Location: Renaissance Columbus Downtown (50 N. 3rd St, Columbus, OH 43215)" */
+  "ymca-ohio-ymca-youth-and-government": {
+    body: ["Ohio YMCA Youth and Government's 2027 High School State Assembly is April 15 to 17, 2027, after the Middle School State Assembly on January 31 to February 1, 2027, at the Renaissance Columbus Downtown."],
+    source: { url: "https://www.ohioymcayg.org/about-us/volunteer/", checked: CHECKED },
+  },
+  /* https://payag.wildapricot.org/Our-Programs | "East Elections Convention 2026 will be held on Saturday, November 14th. West Elections Convention 2026 will be held on Saturday, November 21st." "Model 2026 will be held on April 15th-18th, 2027 at the PA State Capitol." */
+  "ymca-pennsylvania-ymca-youth-and-government": {
+    body: ["Pennsylvania YMCA Youth and Government's model state government is held April 15 to 18, 2027, at the Pennsylvania State Capitol, after East and West elections conventions in November 2026."],
+    source: { url: "https://payag.wildapricot.org/Our-Programs", checked: CHECKED },
+  },
+  /* https://www.nysyag.org/rhode-island.html | "State House Day, Saturday, Mar 13, 2027, with Committee Day before it at a host high school. Grades 9 to 12. $250 per school." */
+  "ymca-rhode-island-ymca-youth-and-government": {
+    body: ["Rhode Island Youth and Government's State House Day is Saturday, March 13, 2027, with Committee Day before it at a host high school, for students in grades 9 to 12."],
+    cost: "$250 per school.",
+    source: { url: "https://www.nysyag.org/rhode-island.html", checked: CHECKED },
+  },
+  /* https://www.ymcagreenville.org/programs/outreach-development/sc-youth-government | "High School Leadership Training Weekend (Columbia, SC): October 17-18, 2026 High School Model Legislature and Court Conference (Columbia, SC): November 11-14, 2026" */
+  "ymca-south-carolina-ymca-youth-and-government": {
+    body: ["South Carolina Youth in Government's 2026–27 high school year ran from a Leadership Training Weekend in Columbia on October 17 to 18, 2026, to the Model Legislature and Court Conference in Columbia on November 11 to 14, 2026."],
+    source: { url: "https://www.ymcagreenville.org/programs/outreach-development/sc-youth-government", checked: CHECKED },
+  },
+  /* https://floridaeast.hoby.org/seminar-info/ | "Dates June 26-28, 2026 Location Florida Institute of Technology" */
+  "hugh-obrian-youth-leadership-hoby-florida-east-leadership-semina": {
+    body: ["The HOBY Florida-East leadership seminar was last held June 26 to 28, 2026, at the Florida Institute of Technology. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://floridaeast.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://www.hobyilcs.org/ | "HOBY Illinois Central South: June 17th - 20th, 2027" (FAQ) "The 2026 HOBY ILCS Seminar is being held June 18 - 21, 2026 at Illinois Wesleyan University in Bloomington, IL." (send a sophomore) "Every high school sophomore (rising junior in summer 2026) is invited to join us" */
+  "hugh-obrian-youth-leadership-hoby-illinois-central-south-leaders": {
+    body: ["The 2027 HOBY Illinois Central South seminar is June 17 to 20, 2027; the 2026 seminar was held at Illinois Wesleyan University in Bloomington. Every high school sophomore in the region is invited to attend."],
+    source: { url: "https://www.hobyilcs.org/", checked: CHECKED },
+  },
+  /* https://michigan.hoby.org/seminar-info/ | "Dates June 11-13, 2027 Location Albion College" */
+  "hugh-obrian-youth-leadership-hoby-michigan-leadership-seminar": {
+    body: ["The HOBY Michigan leadership seminar for 2027 is June 11 to 13, 2027, at Albion College. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://michigan.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://texasgulfcoast.hoby.org/seminar-info/ | "HOBY Texas Gulf Coast 2026 Dates June 12-14, 2026 Location University of Houston" */
+  "hugh-obrian-youth-leadership-hoby-texas-gulf-coast-leadership-se": {
+    body: ["The HOBY Texas Gulf Coast leadership seminar was last held June 12 to 14, 2026, at the University of Houston. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://texasgulfcoast.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://utah.hoby.org/seminar-info/ | "Dates June 10-13, 2026 Location Wasatch Academy" */
+  "hugh-obrian-youth-leadership-hoby-utah-leadership-seminar": {
+    body: ["The HOBY Utah leadership seminar was last held June 10 to 13, 2026, at Wasatch Academy. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://utah.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://wisconsin.hoby.org/seminar-info/ | "Dates June 26-28, 2026 Location Edgewood University" */
+  "hugh-obrian-youth-leadership-hoby-wisconsin-leadership-seminar": {
+    body: ["The HOBY Wisconsin leadership seminar was last held June 26 to 28, 2026, at Edgewood University. Schools and community groups nominate high school sophomores to attend."],
+    source: { url: "https://wisconsin.hoby.org/seminar-info/", checked: CHECKED },
+  },
+  /* https://humanitiesiowa.org/poetry-out-loud/ | "The Iowa state contest winner will earn a $200 award and an all-expenses paid trip to Washington, D.C. to compete in the POL National Finals" "wa champion's school also receives a $500 stipend for the purchase of poetry books and the first runner-up receives a $100 award, plus $200 for their school." "December 1, 2026: School registration deadline. January 22, 2027: Deadline to hold a local contest at your school or organization. February 12, 2027: Local finalists are invited to participate in State Finals." */
+  "humanities-iowa-and-the-university-of-iowa-office-of-community-e": {
+    body: ["Iowa's state champion receives $200 and an all-expenses-paid trip to the national finals, and their school a $500 stipend; the first runner-up receives $100 and their school $200. Local finalists are invited to the state finals on February 12, 2027."],
+    howToApply: ["Schools register by December 1, 2026 and hold their local contest by January 22, 2027."],
+    source: { url: "https://humanitiesiowa.org/poetry-out-loud/", checked: CHECKED },
+  },
+  /* https://www.huntingtontheatre.org/pol/ | "Registration Opens (all pathways): Tuesday, September 8, 2026 Registration Deadline: Wednesday, November 25, 2026 School Contest Deadline: Friday, December 18, 2026" "Semi Finals: Saturday, February 6, Sunday, February 7, and Monday February 8, 2027 State Finals: Sunday, March 7, 2027" */
+  "huntington-theatre-company-for-the-mass-cultural-council-poetry": {
+    body: ["The Huntington Theatre runs Poetry Out Loud for Massachusetts. Semifinals are February 6 to 8, 2027, and the state finals are on Sunday, March 7, 2027."],
+    howToApply: ["Registration for schools, organizations and individual students closed November 25, 2026; school contests must be held by December 18, 2026."],
+    source: { url: "https://www.huntingtontheatre.org/pol/", checked: CHECKED },
+  },
+  /* https://www.ncarts.org/arts-council-z/poetry-out-loud | "contact Children's Theatre of Charlotte at pol@ctcharlotte.org. Prizes at State & National Finals State Finals $200 for POL State Champion $100 for POL State Runner-Up $500 stipend for state champion school/organization $200 stipend for poetry materials fo[r runner-up]" "Registration closes: October 30, 2026" "County competitions: November 2026 through February 2027" "Regional and state finals: at ImaginOn, Charlotte, on Saturday, February 27, 2027" */
+  "north-carolina-arts-council-and-childrens-theatre-of-charlotte-p": {
+    body: ["North Carolina's Poetry Out Loud runs with the Children's Theatre of Charlotte. County competitions run from November 2026 through February 2027, and the regional and state finals are at ImaginOn in Charlotte on Saturday, February 27, 2027.", "The state champion receives $200 and the runner-up $100, with $500 and $200 stipends for their schools."],
+    howToApply: ["Registration closed October 30, 2026."],
+    source: { url: "https://www.ncarts.org/arts-council-z/poetry-out-loud", checked: CHECKED },
+  },
+  /* https://www.mnscsc.org/services/poetry-out-loud | "Register to participate by December 10, 2026 for Poetry Out Loud Regional Dates: Feb. 1–7, 2027 State Competition: March 5, 2027" (event page) "Poetry Out Loud State Competition Friday, March 5, 2027 1:00 PM – 5:00 PM Bethany Lutheran College, Ylvisaker Fine Arts Center" */
+  "south-central-service-cooperative-for-the-minnesota-state-arts-b": {
+    body: ["Minnesota's Poetry Out Loud regionals are February 1 to 7, 2027, and the state competition is on Friday, March 5, 2027, from 1:00 to 5:00 p.m. at Bethany Lutheran College's Ylvisaker Fine Arts Center."],
+    howToApply: ["Register to take part by December 10, 2026."],
+    source: { url: "https://www.mnscsc.org/services/poetry-out-loud", checked: CHECKED },
   },
 };
