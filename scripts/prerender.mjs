@@ -802,8 +802,8 @@ async function writeLlmsFiles(root, distDir, data) {
  * matched before these rules on Netlify, so every prerendered route still wins.
  * There is no catch-all rewrite: only the app-only routes below boot the SPA.
  *
- * Lovable's built-in hosting ignores this file (and vercel.json); these rules take
- * effect once the site is served by Vercel, Netlify or Cloudflare Pages.
+ * Lovable's built-in hosting ignores this file; the rules take effect only on a
+ * host that reads _redirects (Netlify, Cloudflare Pages).
  */
 /**
  * App-only routes: account pages. They are the only paths rewritten to the SPA
@@ -839,41 +839,6 @@ async function writeRedirects(distDir, data) {
   ];
   await fs.writeFile(path.join(distDir, "_redirects"), lines.join("\n"), "utf8");
   return entries.length;
-}
-
-/**
- * Vercel ignores _redirects; it reads redirects from vercel.json in the repo root
- * before the build starts. Keep that file's "redirects" list equal to the same
- * removed-listing map so the 301s work there too. Run locally, this rewrites
- * vercel.json (commit the change); a test fails if the two drift apart. Other
- * keys in vercel.json are left as they are.
- */
-export function vercelRedirects(map, prefixes = {}) {
-  return [
-    ...Object.entries(map)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([id, target]) => ({ source: `/opportunities/${id}`, destination: target, statusCode: 301 })),
-    ...Object.entries(prefixes).map(([prefix, target]) => ({
-      source: `/opportunities/${prefix}:rest*`,
-      destination: target,
-      statusCode: 301,
-    })),
-  ];
-}
-
-async function syncVercelRedirects(root, data) {
-  const file = path.join(root, "vercel.json");
-  let config;
-  try {
-    config = JSON.parse(await fs.readFile(file, "utf8"));
-  } catch {
-    return; // no vercel.json: not deployed on Vercel
-  }
-  const rewrites = CLIENT_ONLY_ROUTES.map((source) => ({ source, destination: "/index.html" }));
-  const next = { ...config, rewrites, redirects: vercelRedirects(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {}, data.RETIRED_ID_PREFIXES ?? {}) };
-  const text = JSON.stringify(next, null, 2) + "\n";
-  const current = await fs.readFile(file, "utf8");
-  if (text !== current) await fs.writeFile(file, text, "utf8");
 }
 
 /**
@@ -1031,7 +996,6 @@ export async function prerender({ root, distDir }) {
   );
 
   const redirects = await writeRedirects(distDir, data);
-  await syncVercelRedirects(root, data);
   await writeLlmsFiles(root, distDir, data);
 
   return { written, noindexed, indexable: written - noindexed, redirects, quality: data.listingQualityCounts() };

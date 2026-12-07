@@ -6,7 +6,7 @@
  *   npm run check:live
  *
  * Every line must say PASS. On Lovable's built-in hosting the redirect and 404
- * lines fail, because that host ignores _redirects and vercel.json.
+ * lines fail, because that host ignores _redirects.
  */
 const SITE = process.argv[2] ?? "https://highschoolopportunity.org";
 

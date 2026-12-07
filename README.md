@@ -26,7 +26,7 @@ Built by Mario Meraja and Tahmidul Goffar for the 2026 Congressional App Challen
 - Tailwind CSS and shadcn/ui
 - Supabase (Postgres, Auth, Row Level Security, Edge Functions)
 - Vitest for tests
-- Deployed on Vercel
+- Hosted on Lovable
 
 ## Run it locally
 

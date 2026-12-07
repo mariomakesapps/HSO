@@ -1,5 +1,5 @@
 /**
- * Minimal static server that mirrors how Netlify, Cloudflare Pages, Vercel and
+ * Minimal static server that mirrors how Netlify, Cloudflare Pages and
  * S3/CloudFront resolve a request: exact file first, then <path>/index.html,
  * and only then the SPA fallback.
  *

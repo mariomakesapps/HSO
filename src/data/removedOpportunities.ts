@@ -119,7 +119,7 @@ export const REMOVED_OPPORTUNITY_IDS: ReadonlySet<string> = new Set(
 
 /**
  * Retired bulk imports, matched by id prefix rather than listed one by one, and the
- * page each one's URLs now go to. Written into _redirects and vercel.json as one
+ * page each one's URLs now go to. Written into _redirects as one
  * wildcard rule each.
  */
 export const RETIRED_ID_PREFIXES: Readonly<Record<string, string>> = { ...NOV29_RETIRED_PREFIXES };
