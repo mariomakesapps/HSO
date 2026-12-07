@@ -29,6 +29,8 @@ const StatesIndex = () => {
           and nationwide programs open to students anywhere are on the{" "}
           <Link to="/remote" className="text-coral hover:underline">remote and nationwide page</Link>, and New York City
           has <Link to="/nyc-programs-for-high-school-students" className="text-coral hover:underline">a page of its own</Link>.
+          Programs such as Boys State, Science Bowl and Poetry Out Loud that run in every state are compared on the{" "}
+          <Link to="/programs" className="text-coral hover:underline">national programs by state</Link> pages.
         </p>
 
         <section className="hso-glass-panel mt-10 rounded-3xl p-6 sm:p-10">

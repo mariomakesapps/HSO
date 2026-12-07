@@ -5,6 +5,7 @@ import { inState, stateHubs } from "@/lib/states";
 import { NYC_META, NYC_PATH, nycFeatured } from "@/lib/nyc";
 import { REMOTE_META, REMOTE_PATH, isRemoteOrNationwide } from "@/lib/remote";
 import { SUB_HUBS, subHubPath } from "@/lib/subHubs";
+import { programFamiliesFor, programFamilyPath } from "@/lib/programFamilies";
 
 /** "Cambridge, Massachusetts, USA" -> "Massachusetts". Empty for online or national rows. */
 function stateOf(location: string): string {
@@ -79,6 +80,8 @@ export function similarListings(opp: Opportunity, limit = 8, list = allOpportuni
  */
 export function listingHubLinks(opp: Opportunity): { href: string; label: string }[] {
   const links: { href: string; label: string }[] = [];
+  // A state chapter first: the page comparing it with the other states' programs.
+  for (const f of programFamiliesFor(opp)) links.push({ href: programFamilyPath(f), label: f.h1 });
   const slug = slugForCategory(opp.category);
   if (slug) links.push({ href: `/categories/${slug}`, label: `All ${CATEGORY_META[slug].h1.toLowerCase()}` });
   const state = stateHubs().find((h) => inState(opp, h.name));

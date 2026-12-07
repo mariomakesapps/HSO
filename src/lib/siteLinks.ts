@@ -13,6 +13,7 @@ export const HUB_LINKS: SiteLink[] = [
   { href: "/deadlines", label: "Deadlines closing soon" },
   { href: "/remote", label: "Remote & nationwide" },
   { href: "/states", label: "Programs by state" },
+  { href: "/programs", label: "National programs by state" },
   { href: "/nyc-programs-for-high-school-students", label: "NYC programs" },
   { href: "/collections", label: "Collections" },
 ];

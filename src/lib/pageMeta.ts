@@ -12,6 +12,7 @@ import { latestLastModified, listingLastModified } from "@/data/listingDates";
 import { curatedCollections, type CuratedCollection } from "@/data/curatedCollections";
 import { SUB_HUBS, subHubPath, type SubHub } from "@/lib/subHubs";
 import { academicCycle, hubFaqs, hubStats, type HubStats } from "@/lib/hubStats";
+import { PROGRAM_FAMILIES, PROGRAMS_PATH, programFamilyPath, type ProgramFamily } from "@/lib/programFamilies";
 import { DEFAULT_OG_IMAGE, SITE_URL, STATIC_PAGE_META, type PageMeta } from "@/lib/staticPageMeta";
 
 // The fixed pages' metadata lives in staticPageMeta.ts (no catalogue import); re-exported here.
@@ -709,6 +710,8 @@ export function allRoutes(): PageMeta[] {
     })),
     ...GUIDES.map((g) => ({ ...guideMeta(g), lastmod: latestLastModified(idsOf(guideMembers(g))) })),
     { ...statesIndexMeta(), lastmod: latestLastModified(idsOf(stateHubs().flatMap((h) => stateMembers(h)))) },
+    { ...programsIndexMeta(), lastmod: latestLastModified(idsOf(PROGRAM_FAMILIES.flatMap((f) => programFamilyMembers(f)))) },
+    ...PROGRAM_FAMILIES.map((f) => ({ ...programFamilyMeta(f), lastmod: latestLastModified(idsOf(programFamilyMembers(f))) })),
     ...stateHubs().map((h) => ({ ...stateMeta(h), lastmod: latestLastModified(idsOf(stateMembers(h))) })),
     { ...remoteMeta(), lastmod: latestLastModified(idsOf(remoteOpportunities())) },
     { ...deadlinesMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => o.deadline || o.opensAt))) },
@@ -839,6 +842,111 @@ export function stateMembers(h: StateHub): Opportunity[] {
   return stateListings(h.name)
     .filter((o) => isOpportunityIndexable(o))
     .sort((a, b) => (b.prestige ?? 0) - (a.prestige ?? 0) || a.title.localeCompare(b.title));
+}
+
+/** A family's indexable state programs, by name (src/lib/programFamilies.ts). */
+const familyCache = new Map<string, Opportunity[]>();
+export function programFamilyMembers(f: ProgramFamily): Opportunity[] {
+  const cached = familyCache.get(f.slug);
+  if (cached) return cached;
+  const members = allOpportunities
+    .filter((o) => f.match(o) && isOpportunityIndexable(o))
+    .sort((a, b) => a.location.localeCompare(b.location) || a.title.localeCompare(b.title));
+  familyCache.set(f.slug, members);
+  return members;
+}
+
+/** The national listing for a family, when HSO has one and it is indexable. */
+export function programFamilyNational(f: ProgramFamily): Opportunity | undefined {
+  const o = f.nationalId ? allOpportunities.find((x) => x.id === f.nationalId) : undefined;
+  return o && isOpportunityIndexable(o) ? o : undefined;
+}
+
+/** Metadata for /programs/<slug>, shared by the app and the prerender. */
+export function programFamilyMeta(f: ProgramFamily): PageMeta {
+  const members = programFamilyMembers(f);
+  const url = `${SITE_URL}${programFamilyPath(f)}`;
+  // The season these programs run in: "2026-27" -> 2027, the year of the dates on the page.
+  const season = `20${academicCycle(todayIso()).slice(-2)}`;
+  return {
+    title: f.title ?? fitTitle([`${f.name} by State: ${season} Dates and Locations | HSO`, `${f.name} by State: Dates and Locations | HSO`, `${f.name} by State | HSO`]),
+    description: fitDescription([
+      `All ${members.length} ${f.name} programs HSO lists, run by ${f.runBy}.`,
+      [
+        "Dates, host campuses, costs and deadlines from each state program's official page, with links.",
+        "Dates, costs and deadlines from each state program's official page.",
+        "Each with its official link.",
+      ],
+    ]),
+    path: programFamilyPath(f),
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: f.h1,
+        url,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: members.length,
+          itemListElement: members.map((o, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: o.title,
+            url: `${SITE_URL}${opportunityPath(o.id)}`,
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "State programs", item: `${SITE_URL}${PROGRAMS_PATH}` },
+          { "@type": "ListItem", position: 3, name: f.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** Metadata for /programs, the index of program families. */
+export function programsIndexMeta(): PageMeta {
+  const url = `${SITE_URL}${PROGRAMS_PATH}`;
+  const total = PROGRAM_FAMILIES.reduce((n, f) => n + programFamilyMembers(f).length, 0);
+  return {
+    title: "National Programs Run State by State | HSO",
+    description: fitDescription([
+      `Boys State, Girls State, Science Bowl, Science Olympiad, Poetry Out Loud, FFA and more: ${PROGRAM_FAMILIES.length} national programs that run as separate state programs, ${total} in all.`,
+      ["Each page lists every state's program with its dates and links.", "Each with its state programs."],
+    ]),
+    path: PROGRAMS_PATH,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "National programs run state by state",
+        url,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: PROGRAM_FAMILIES.length,
+          itemListElement: PROGRAM_FAMILIES.map((f, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: f.h1,
+            url: `${SITE_URL}${programFamilyPath(f)}`,
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "State programs", item: url },
+        ],
+      },
+    ],
+  };
 }
 
 export const STATES_PATH = "/states";

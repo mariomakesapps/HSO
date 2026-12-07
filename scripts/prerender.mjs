@@ -77,6 +77,9 @@ async function loadRouteData(root) {
         export { GUIDES, guideYear } from "@/lib/guides";
         export { stateHubs } from "@/lib/states";
         export { stateMembers, stateMeta, statesIndexMeta } from "@/lib/pageMeta";
+        export { programFamilyMembers, programFamilyMeta, programFamilyNational, programsIndexMeta } from "@/lib/pageMeta";
+        export { PROGRAM_FAMILIES, programFamilyPath, programFamiliesFor } from "@/lib/programFamilies";
+        export { familyRow, familySummariesUrl } from "@/lib/programFamilyRows";
         export { guideMembers, guideMeta, guidePool, guidesFor } from "@/lib/pageMeta";
         export { guideRow, longDate } from "@/lib/listingFacts";
         export { latestLastModified } from "@/data/listingDates";
@@ -662,9 +665,53 @@ function aboutBody(meta, data) {
 /** /states: every state page with its number of programs (src/pages/StatesIndex.tsx). */
 function statesIndexBody(data) {
   return shell(`        <h1>Programs for high school students by state</h1>
-        <p>Internships, summer programs, research, competitions and scholarships that take place in each state. Online and nationwide programs open to students anywhere are on the <a href="/remote">remote and nationwide page</a>, and New York City has <a href="/nyc-programs-for-high-school-students">a page of its own</a>.</p>
+        <p>Internships, summer programs, research, competitions and scholarships that take place in each state. Online and nationwide programs open to students anywhere are on the <a href="/remote">remote and nationwide page</a>, and New York City has <a href="/nyc-programs-for-high-school-students">a page of its own</a>. Programs such as Boys State, Science Bowl and Poetry Out Loud that run in every state are compared on the <a href="/programs">national programs by state</a> pages.</p>
         <h2>States</h2>
         ${linkList(data.stateHubs().map((h) => ({ href: h.path, label: `Programs for high school students in ${h.name} (${data.stateMembers(h).length} programs)` })))}`);
+}
+
+/** A family's summaries: the first paragraph of each member's verified detail. */
+function familySummaries(f, data) {
+  const out = {};
+  for (const o of data.programFamilyMembers(f)) {
+    const d = data.detailFor(o.id);
+    if (d?.body?.[0]) out[o.id] = d.body[0];
+  }
+  return out;
+}
+
+/** /programs/<slug> (src/pages/ProgramFamily.tsx). */
+function programFamilyBody(f, data, summaries) {
+  const today = data.todayIso();
+  const members = data.programFamilyMembers(f);
+  const national = data.programFamilyNational(f);
+  const rows = members
+    .map((o) => {
+      const r = data.familyRow(o, today);
+      return `<li><h3><a href="/opportunities/${escapeHtml(o.id)}">${escapeHtml(r.title)}</a></h3><p>${escapeHtml(r.facts)}</p>${
+        summaries[o.id] ? `<p>${escapeHtml(summaries[o.id])}</p>` : ""
+      }</li>`;
+    })
+    .join("\n        ");
+  return shell(`        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/programs">State programs</a> / ${escapeHtml(f.name)}</nav>
+        <main>
+        <h1>${escapeHtml(f.h1)}</h1>
+        <p>These programs are run separately by ${escapeHtml(f.runBy)}, so dates, places and costs differ from one to the next. HSO lists ${members.length} of them. Where a state program has posted its own details, the summary below is taken from its official page; each name links to the full listing.${
+          national ? ` For the program as a whole, see <a href="/opportunities/${escapeHtml(national.id)}">${escapeHtml(national.title)}</a>.` : ""
+        }</p>
+        <h2>State programs</h2>
+        <ul>
+        ${rows}
+        </ul>
+        </main>`);
+}
+
+/** /programs (src/pages/ProgramsIndex.tsx). */
+function programsIndexBody(data) {
+  return shell(`        <h1>National programs run state by state</h1>
+        <p>Some of the best-known programs for high school students are run separately in each state, each with its own dates, host and application. Each page below lists every state program HSO has for one of them.</p>
+        <h2>Programs</h2>
+        ${linkList(data.PROGRAM_FAMILIES.map((f) => ({ href: data.programFamilyPath(f), label: `${f.h1} (${data.programFamilyMembers(f).length})` })))}`);
 }
 
 function staticBody(meta, data) {
@@ -988,6 +1035,16 @@ export async function prerender({ root, distDir }) {
     }
   }
   pages.push({ meta: data.statesIndexMeta(), body: statesIndexBody(data), page: "StatesIndex" });
+  pages.push({ meta: data.programsIndexMeta(), body: programsIndexBody(data), page: "ProgramsIndex" });
+  for (const f of data.PROGRAM_FAMILIES) {
+    const familyPath = data.programFamilyPath(f);
+    const summaries = familySummaries(f, data);
+    // In-app visits have no embedded data; the page fetches this file instead.
+    const file = path.join(distDir, data.familySummariesUrl(f.slug));
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, JSON.stringify({ path: familyPath, summaries }), "utf8");
+    pages.push({ meta: data.programFamilyMeta(f), body: programFamilyBody(f, data, summaries), page: "ProgramFamily", extraHead: data.pageDataTag({ path: familyPath, summaries }) });
+  }
   for (const h of data.stateHubs()) {
     pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub", extraHead: data.hubTopTag(data.stateTop(h)) });
   }
