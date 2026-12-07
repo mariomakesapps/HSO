@@ -74,7 +74,7 @@ async function loadRouteData(root) {
         export { homeMeta } from "@/lib/staticPageMeta";
         export { GUIDES, guideYear } from "@/lib/guides";
         export { stateHubs } from "@/lib/states";
-        export { stateMembers, stateMeta } from "@/lib/pageMeta";
+        export { stateMembers, stateMeta, statesIndexMeta } from "@/lib/pageMeta";
         export { guideMembers, guideMeta, guidePool, guidesFor } from "@/lib/pageMeta";
         export { guideRow, longDate } from "@/lib/listingFacts";
         export { latestLastModified } from "@/data/listingDates";
@@ -657,6 +657,14 @@ function aboutBody(meta, data) {
         ])}`);
 }
 
+/** /states: every state page with its number of programs (src/pages/StatesIndex.tsx). */
+function statesIndexBody(data) {
+  return shell(`        <h1>Programs for high school students by state</h1>
+        <p>Internships, summer programs, research, competitions and scholarships that take place in each state. Online and nationwide programs open to students anywhere are on the <a href="/remote">remote and nationwide page</a>, and New York City has <a href="/nyc-programs-for-high-school-students">a page of its own</a>.</p>
+        <h2>States</h2>
+        ${linkList(data.stateHubs().map((h) => ({ href: h.path, label: `Programs for high school students in ${h.name} (${data.stateMembers(h).length} programs)` })))}`);
+}
+
 function staticBody(meta, data) {
   return shell(`        <h1>${escapeHtml(meta.title.replace(/\s*\|\s*HSO.*$/, ""))}</h1>
         <p>${escapeHtml(meta.description ?? "")}</p>
@@ -977,6 +985,7 @@ export async function prerender({ root, distDir }) {
       pages.push({ meta, body: rendered ?? staticBody(meta, data), page: STATIC_PAGE_SOURCES[routePath] });
     }
   }
+  pages.push({ meta: data.statesIndexMeta(), body: statesIndexBody(data), page: "StatesIndex" });
   for (const h of data.stateHubs()) {
     pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub", extraHead: data.hubTopTag(data.stateTop(h)) });
   }

@@ -708,6 +708,7 @@ export function allRoutes(): PageMeta[] {
       lastmod: m.path === "/" ? catalogueLatest : STATIC_LASTMOD[m.path],
     })),
     ...GUIDES.map((g) => ({ ...guideMeta(g), lastmod: latestLastModified(idsOf(guideMembers(g))) })),
+    { ...statesIndexMeta(), lastmod: latestLastModified(idsOf(stateHubs().flatMap((h) => stateMembers(h)))) },
     ...stateHubs().map((h) => ({ ...stateMeta(h), lastmod: latestLastModified(idsOf(stateMembers(h))) })),
     { ...remoteMeta(), lastmod: latestLastModified(idsOf(remoteOpportunities())) },
     { ...deadlinesMeta(), lastmod: latestLastModified(idsOf(allOpportunities.filter((o) => o.deadline || o.opensAt))) },
@@ -838,6 +839,48 @@ export function stateMembers(h: StateHub): Opportunity[] {
   return stateListings(h.name)
     .filter((o) => isOpportunityIndexable(o))
     .sort((a, b) => (b.prestige ?? 0) - (a.prestige ?? 0) || a.title.localeCompare(b.title));
+}
+
+export const STATES_PATH = "/states";
+
+/** Metadata for /states, the index of state pages, shared by the app and the prerender. */
+export function statesIndexMeta(): PageMeta {
+  const hubs = stateHubs();
+  const url = `${SITE_URL}${STATES_PATH}`;
+  return {
+    title: "Programs for High School Students by State | HSO",
+    description: fitDescription([
+      `Internships, summer programs, competitions and scholarships for high school students in ${hubs.length} states, each with its own list of programs and deadlines.`,
+      "New York City has a page of its own.",
+    ]),
+    path: STATES_PATH,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Programs for high school students by state",
+        url,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: hubs.length,
+          itemListElement: hubs.map((h, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `Programs for high school students in ${h.name}`,
+            url: `${SITE_URL}${h.path}`,
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Programs by state", item: url },
+        ],
+      },
+    ],
+  };
 }
 
 export function stateMeta(h: StateHub): PageMeta {
