@@ -79,4 +79,10 @@ export const DEC07_FIXES: Record<string, Partial<Opportunity>> = {
     requiresReview: true,
     review_note: "Official program page and the institute's programs page return 404 (checked 2026-12-07).",
   },
+  // https://ocfa.org/Residents/FireCadetInterest.aspx now fails (502) | the authority's current page, https://ocfa.org/residents/fire-cadet-interest/:
+  // "Fire Cadet Interest Eligibility The Fire Cadet Program is open to both males and females, age 16-21." "Fire Cadet Trainee Academy"
+  "orange-county-fire-authority-fire-cadet-program": { url: "https://ocfa.org/residents/fire-cadet-interest/" },
+  // The opportunityiowa.gov Poetry Out Loud page now redirects to Humanities Iowa, which runs the program:
+  // https://humanitiesiowa.org/poetry-out-loud/ | "The Iowa state contest winner will earn a $200 award and an all-expenses paid trip to Washington, D.C."
+  "humanities-iowa-and-the-university-of-iowa-office-of-community-e": { url: "https://humanitiesiowa.org/poetry-out-loud/" },
 };

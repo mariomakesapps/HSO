@@ -79,7 +79,7 @@ async function loadRouteData(root) {
         export { stateMembers, stateMeta, statesIndexMeta } from "@/lib/pageMeta";
         export { programFamilyMembers, programFamilyMeta, programFamilyNational, programsIndexMeta } from "@/lib/pageMeta";
         export { PROGRAM_FAMILIES, programFamilyPath, programFamiliesFor } from "@/lib/programFamilies";
-        export { familyRow, familySummariesUrl } from "@/lib/programFamilyRows";
+        export { familyRow, familyDataUrl } from "@/lib/programFamilyRows";
         export { guideMembers, guideMeta, guidePool, guidesFor } from "@/lib/pageMeta";
         export { guideRow, longDate } from "@/lib/listingFacts";
         export { latestLastModified } from "@/data/listingDates";
@@ -670,34 +670,27 @@ function statesIndexBody(data) {
         ${linkList(data.stateHubs().map((h) => ({ href: h.path, label: `Programs for high school students in ${h.name} (${data.stateMembers(h).length} programs)` })))}`);
 }
 
-/** A family's summaries: the first paragraph of each member's verified detail. */
-function familySummaries(f, data) {
-  const out = {};
-  for (const o of data.programFamilyMembers(f)) {
-    const d = data.detailFor(o.id);
-    if (d?.body?.[0]) out[o.id] = d.body[0];
-  }
-  return out;
+/** A family page's data: its rows (with each member's verified summary) and national listing. */
+function familyPageData(f, data) {
+  const today = data.todayIso();
+  const national = data.programFamilyNational(f);
+  return {
+    path: data.programFamilyPath(f),
+    rows: data.programFamilyMembers(f).map((o) => data.familyRow(o, today, data.detailFor(o.id)?.body?.[0])),
+    ...(national ? { national: { id: national.id, title: national.title } } : {}),
+  };
 }
 
-/** /programs/<slug> (src/pages/ProgramFamily.tsx). */
-function programFamilyBody(f, data, summaries) {
-  const today = data.todayIso();
-  const members = data.programFamilyMembers(f);
-  const national = data.programFamilyNational(f);
-  const rows = members
-    .map((o) => {
-      const r = data.familyRow(o, today);
-      return `<li><h3><a href="/opportunities/${escapeHtml(o.id)}">${escapeHtml(r.title)}</a></h3><p>${escapeHtml(r.facts)}</p>${
-        summaries[o.id] ? `<p>${escapeHtml(summaries[o.id])}</p>` : ""
-      }</li>`;
-    })
+/** /programs/<slug> (src/pages/ProgramFamily.tsx), drawn from the same rows the page ships with. */
+function programFamilyBody(f, page) {
+  const rows = page.rows
+    .map((r) => `<li><h3><a href="/opportunities/${escapeHtml(r.id)}">${escapeHtml(r.title)}</a></h3><p>${escapeHtml(r.facts)}</p>${r.summary ? `<p>${escapeHtml(r.summary)}</p>` : ""}</li>`)
     .join("\n        ");
   return shell(`        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/programs">State programs</a> / ${escapeHtml(f.name)}</nav>
         <main>
         <h1>${escapeHtml(f.h1)}</h1>
-        <p>These programs are run separately by ${escapeHtml(f.runBy)}, so dates, places and costs differ from one to the next. HSO lists ${members.length} of them. Where a state program has posted its own details, the summary below is taken from its official page; each name links to the full listing.${
-          national ? ` For the program as a whole, see <a href="/opportunities/${escapeHtml(national.id)}">${escapeHtml(national.title)}</a>.` : ""
+        <p>These programs are run separately by ${escapeHtml(f.runBy)}, so dates, places and costs differ from one to the next. HSO lists ${page.rows.length} of them. Where a state program has posted its own details, the summary below is taken from its official page; each name links to the full listing.${
+          page.national ? ` For the program as a whole, see <a href="/opportunities/${escapeHtml(page.national.id)}">${escapeHtml(page.national.title)}</a>.` : ""
         }</p>
         <h2>State programs</h2>
         <ul>
@@ -711,7 +704,9 @@ function programsIndexBody(data) {
   return shell(`        <h1>National programs run state by state</h1>
         <p>Some of the best-known programs for high school students are run separately in each state, each with its own dates, host and application. Each page below lists every state program HSO has for one of them.</p>
         <h2>Programs</h2>
-        ${linkList(data.PROGRAM_FAMILIES.map((f) => ({ href: data.programFamilyPath(f), label: `${f.h1} (${data.programFamilyMembers(f).length})` })))}`);
+        <ul>
+        ${data.PROGRAM_FAMILIES.map((f) => `<li><a href="${data.programFamilyPath(f)}">${escapeHtml(f.h1)}</a><p>Run separately by ${escapeHtml(f.runBy)}. HSO lists ${data.programFamilyMembers(f).length} of them, with dates, costs and official links.</p></li>`).join("\n        ")}
+        </ul>`);
 }
 
 function staticBody(meta, data) {
@@ -1037,13 +1032,12 @@ export async function prerender({ root, distDir }) {
   pages.push({ meta: data.statesIndexMeta(), body: statesIndexBody(data), page: "StatesIndex" });
   pages.push({ meta: data.programsIndexMeta(), body: programsIndexBody(data), page: "ProgramsIndex" });
   for (const f of data.PROGRAM_FAMILIES) {
-    const familyPath = data.programFamilyPath(f);
-    const summaries = familySummaries(f, data);
+    const page = familyPageData(f, data);
     // In-app visits have no embedded data; the page fetches this file instead.
-    const file = path.join(distDir, data.familySummariesUrl(f.slug));
+    const file = path.join(distDir, data.familyDataUrl(f.slug));
     await fs.mkdir(path.dirname(file), { recursive: true });
-    await fs.writeFile(file, JSON.stringify({ path: familyPath, summaries }), "utf8");
-    pages.push({ meta: data.programFamilyMeta(f), body: programFamilyBody(f, data, summaries), page: "ProgramFamily", extraHead: data.pageDataTag({ path: familyPath, summaries }) });
+    await fs.writeFile(file, JSON.stringify(page), "utf8");
+    pages.push({ meta: data.programFamilyMeta(f), body: programFamilyBody(f, page), page: "ProgramFamily", extraHead: data.pageDataTag(page) });
   }
   for (const h of data.stateHubs()) {
     pages.push({ meta: data.stateMeta(h), body: stateBody(h, data), page: "StateHub", extraHead: data.hubTopTag(data.stateTop(h)) });

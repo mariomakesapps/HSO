@@ -149,8 +149,28 @@ function titleFor(
   // drops " | HSO" (filler) and keeps the org only when it tells two apart.
   // Two listings sharing a name keep the org even past the limit: a duplicate
   // <title> is worse than a long one.
-  if (options.forceOrg) return head;
+  if (options.forceOrg) {
+    // Same-named listings still fit if the org can be named more compactly: its
+    // leading acronym ("OHSU University Center for ..." -> "OHSU") or the part
+    // before a comma ("Huntsman Cancer Institute, University of Utah").
+    const compact = compactOrg(opp.org);
+    if (compact && compact !== short) {
+      const compactHead = `${name} (${compact})`;
+      const shorter = [`${compactHead}: ${datePart}`, compactHead].find((c) => `${c} | HSO`.length <= TITLE_LIMIT);
+      if (shorter) return `${shorter} | HSO`;
+      if (compactHead.length < head.length) return compactHead;
+    }
+    return head;
+  }
   return bare;
+}
+
+/** A shorter name for an organisation, when it has one: its leading acronym, or the part before a comma. */
+function compactOrg(org: string): string | undefined {
+  const lead = org.trim().match(/^([A-Z][A-Z&]{1,7})\s/);
+  if (lead) return lead[1];
+  const beforeComma = org.split(",")[0].trim();
+  return beforeComma.length >= 4 && beforeComma.length < org.trim().length ? beforeComma : undefined;
 }
 
 

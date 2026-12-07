@@ -22,6 +22,7 @@ const LIGHT_PAGES = [
   "pages/Deadlines.tsx",
   "pages/Collections.tsx",
   "pages/SharedCollection.tsx",
+  "pages/ProgramFamily.tsx",
 ];
 const CATALOGUE = [
   "data/opportunities.ts",

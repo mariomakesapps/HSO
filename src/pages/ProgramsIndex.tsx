@@ -28,16 +28,16 @@ const ProgramsIndex = () => {
         </p>
         <section className="hso-glass-panel mt-10 rounded-3xl p-6 sm:p-10">
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Programs</h2>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {PROGRAM_FAMILIES.map((f) => (
-              <li key={f.slug}>
-                <Link
-                  to={programFamilyPath(f)}
-                  className="flex items-center justify-between rounded-full border border-border bg-background px-4 py-2 text-sm hover:border-coral hover:text-coral"
-                >
-                  <span>{f.h1}</span>
-                  <span className="text-muted-foreground">{programFamilyMembers(f).length}</span>
+              <li key={f.slug} className="rounded-2xl border border-border bg-background p-4">
+                <Link to={programFamilyPath(f)} className="font-display text-lg font-semibold text-ink hover:text-coral">
+                  {f.h1}
                 </Link>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Run separately by {f.runBy}. HSO lists {programFamilyMembers(f).length} of them, with dates, costs and
+                  official links.
+                </p>
               </li>
             ))}
           </ul>
