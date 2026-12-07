@@ -63,4 +63,20 @@ export const DEC07_FIXES: Record<string, Partial<Opportunity>> = {
     cost: "Paid",
     blurb: "Week-long residential program in how state government works, run by The American Legion Department of Wyoming at the University of Wyoming. Up to 100 high school juniors build a mock state, elect officials and debate bills. The $400 cost may be covered by a local Legion post or a private sponsor.",
   },
+  // https://artscouncil.ky.gov/program/poetry-out-loud-program/ returns 404; the Arts Council's current page:
+  // https://artscouncil.ky.gov/grants/poetry-out-loud-registration/ | "Poetry Out Loud Registration ... A program of the National Endowment for the Arts in partnership with the Kentucky Arts Council"
+  "kentucky-arts-council-poetry-out-loud-kentucky": { url: "https://artscouncil.ky.gov/grants/poetry-out-loud-registration/" },
+  // https://cse.umn.edu/bme/bme-high-school-internship-program returns the department's "404 Error Page not found"
+  // (re-checked 2026-12-07), and no replacement page for a high school internship exists on the department's site.
+  // Held back from the index until a current official page is found, rather than sending students to a dead link.
+  "university-of-minnesota-biomedical-high-school-internship": {
+    requiresReview: true,
+    review_note: "Official program page returns 404 (checked 2026-12-07); no current page found.",
+  },
+  // https://dhcareerinstitute.org/internship-programs/high-school-summer-internships-program/ and the institute's
+  // /programs/ page both return "404 - Page not Found" (re-checked 2026-12-07).
+  "dartmouth-hitchcock-career-institute-high-school-foundations-sum": {
+    requiresReview: true,
+    review_note: "Official program page and the institute's programs page return 404 (checked 2026-12-07).",
+  },
 };

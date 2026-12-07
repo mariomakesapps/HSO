@@ -2266,4 +2266,10 @@ export const CHAPTER_DETAILS: Record<string, OpportunityDetail> = {
     howToApply: ["Register to take part by December 10, 2026."],
     source: { url: "https://www.mnscsc.org/services/poetry-out-loud", checked: CHECKED },
   },
+
+  /* https://artscouncil.ky.gov/registration-is-open-for-2026-27-poetry-out-loud/ | "The Kentucky Arts Council is now accepting registration for Poetry Out Loud 2027." "Participating students must be in grades 9 through 12, and any representative of a Kentucky public or private high school may apply. Each participating school receives an artist residency, hosts their own school championship, and has the opportunity for the school champion to attend the state competition with a chaperone and bus subsidies to travel as a class." "The state finals competition will take place in February 2027." */
+  "kentucky-arts-council-poetry-out-loud-kentucky": {
+    body: ["The Kentucky Arts Council runs Poetry Out Loud for students in grades 9 to 12 at Kentucky public and private high schools. Each participating school receives an artist residency and holds its own championship, and its champion can go to the state finals in February 2027 with a chaperone, with bus subsidies for the class to travel."],
+    source: { url: "https://artscouncil.ky.gov/registration-is-open-for-2026-27-poetry-out-loud/", checked: CHECKED },
+  },
 };
