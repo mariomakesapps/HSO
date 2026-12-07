@@ -27,10 +27,21 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-const files = walk(distDir);
+const problems = [];
+// Removed programmes' old URLs are static redirect pages (an instant meta refresh
+// and a canonical to the new page), not pages: they are checked separately below.
+const allFiles = walk(distDir);
+const isRedirectPage = (f) => /<meta http-equiv="refresh"/.test(fs.readFileSync(f, "utf8"));
+const files = allFiles.filter((f) => !isRedirectPage(f));
+for (const f of allFiles.filter(isRedirectPage)) {
+  const html = fs.readFileSync(f, "utf8");
+  const target = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+  const route = "/" + path.relative(distDir, path.dirname(f)).split(path.sep).join("/");
+  if (!target) problems.push(`${route}: redirect page without a target`);
+  else if (!fs.existsSync(path.join(distDir, target, "index.html"))) problems.push(`${route}: redirects to ${target}, which has no page`);
+}
 const titles = new Map();
 const canonicals = new Map();
-const problems = [];
 
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");

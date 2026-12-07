@@ -842,6 +842,48 @@ async function writeRedirects(distDir, data) {
 }
 
 /**
+ * A static redirect page at each removed programme's old URL.
+ *
+ * Hosts that read _redirects answer these URLs with a 301. Lovable's hosting does
+ * not: an old URL got the homepage's HTML with a 200, a duplicate of the
+ * homepage to a crawler, and the redirect only happened once the app ran. It does
+ * serve real files, so each old URL gets a tiny page with an instant meta refresh
+ * and a canonical to where the programme went, which Google treats as a
+ * permanent redirect. No app script: the page only forwards.
+ */
+async function writeRedirectPages(distDir, data) {
+  let written = 0;
+  for (const [id, target] of Object.entries(data.REMOVED_OPPORTUNITY_REDIRECTS ?? {})) {
+    const dir = path.join(distDir, "opportunities", id);
+    const file = path.join(dir, "index.html");
+    // Never shadow a live listing's page.
+    if (await fs.access(file).then(() => true, () => false)) continue;
+    const href = escapeHtml(target);
+    const abs = escapeHtml(`${SITE_URL}${target}`);
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(
+      file,
+      `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This program has moved | HSO</title>
+<link rel="canonical" href="${abs}">
+<meta http-equiv="refresh" content="0; url=${href}">
+</head>
+<body>
+<p>This program is no longer listed on HSO. <a href="${href}">Continue to ${href}</a>.</p>
+</body>
+</html>
+`,
+      "utf8",
+    );
+    written++;
+  }
+  return written;
+}
+
+/**
  * Which page component renders each fixed route (see the routes in src/App.tsx).
  * Used to preload that page's code from its prerendered HTML.
  */
@@ -996,6 +1038,7 @@ export async function prerender({ root, distDir }) {
   );
 
   const redirects = await writeRedirects(distDir, data);
+  await writeRedirectPages(distDir, data);
   await writeLlmsFiles(root, distDir, data);
 
   return { written, noindexed, indexable: written - noindexed, redirects, listings: data.allOpportunities.filter((o) => data.isOpportunityIndexable(o)).length };
