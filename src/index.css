@@ -1793,3 +1793,40 @@ All colors MUST be HSL.
     backdrop-filter: none !important;
   }
 }
+
+/* Congressional App Challenge badge (src/components/AwardBadge.tsx): springs in
+   from the corner, its label wipes in, a light sweeps across once, and the red,
+   white and blue ring around the emblem turns while it is hovered. */
+@keyframes hso-badge-in {
+  0% { opacity: 0; transform: translate3d(24px, 40px, 0) scale(0.5) rotate(-8deg); }
+  55% { opacity: 1; transform: translate3d(-2px, -6px, 0) scale(1.05) rotate(1.5deg); }
+  78% { transform: translate3d(0, 2px, 0) scale(0.985) rotate(0deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hso-badge-out {
+  to { opacity: 0; transform: translate3d(10px, 16px, 0) scale(0.6); }
+}
+@keyframes hso-badge-label {
+  from { opacity: 0; transform: translateX(-10px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes hso-badge-shine {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(380%) skewX(-20deg); }
+}
+@keyframes hso-badge-spin {
+  to { transform: rotate(360deg); }
+}
+.hso-badge-in { animation: hso-badge-in 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.hso-badge-out { animation: hso-badge-out 0.28s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.hso-badge-label { animation: hso-badge-label 0.6s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hso-badge-shine {
+  background: linear-gradient(90deg, transparent, rgba(67, 97, 238, 0.14), rgba(178, 34, 52, 0.1), transparent);
+  animation: hso-badge-shine 1.1s 0.95s ease-in-out both;
+}
+.hso-badge-ring {
+  background: conic-gradient(from 0deg, #b22234, #ffffff 30%, #1f3a93 55%, #ffffff 80%, #b22234);
+  animation: hso-badge-spin 4s linear infinite paused;
+}
+.group:hover .hso-badge-ring,
+.group:focus-within .hso-badge-ring { animation-play-state: running; }
