@@ -1,7 +1,7 @@
-import React, { Suspense, lazy as reactLazy, useEffect, useRef } from "react";
+import React, { Suspense, lazy as reactLazy, useEffect, useRef, useState } from "react";
 import { isConstrainedDevice } from "@/lib/device";
 import { whenPageSettled } from "@/lib/whenPageSettled";
-import { AwardBadge } from "@/components/AwardBadge";
+import { awardBadgeDismissed } from "@/lib/awardBadgeDismissal";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import ScrollToTop from "./components/ScrollToTop";
@@ -112,6 +112,23 @@ function RouteTransition({ children }: { children: React.ReactNode }) {
   );
 }
 
+// The Congressional App Challenge corner badge: client-only, so it downloads
+// (code and styles) once the page has settled and never for a visitor who
+// closed it. A failed download just means no badge, never a reload.
+const AwardBadge = reactLazy(() =>
+  import("./components/AwardBadge.tsx").catch(() => ({ default: () => null })),
+);
+
+function AwardBadgeSlot() {
+  const [load, setLoad] = useState(false);
+  useEffect(() => (awardBadgeDismissed() ? undefined : whenPageSettled(() => setLoad(true), 1200)), []);
+  return load ? (
+    <Suspense fallback={null}>
+      <AwardBadge />
+    </Suspense>
+  ) : null;
+}
+
 const AppShell = () => {
   return (
     <>
@@ -126,7 +143,7 @@ const AppShell = () => {
           </RouteTransition>
         </Suspense>
       </div>
-      <AwardBadge />
+      <AwardBadgeSlot />
     </>
   );
 };
