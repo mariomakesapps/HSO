@@ -11,8 +11,10 @@
  * the "Last checked" date on listing pages (listingDates.ts), the contact and
  * submit forms, the Hack Club fiscal sponsorship (Donate page), and the 2026
  * Congressional App Challenge award (NY-9 ceremony slide and certificates, shown
- * by the founders on 2026-12-09). Keep it that way when editing: no claims the
- * code, data or a record of the award cannot back.
+ * by the founders on 2026-12-09). "Why HSO exists" is the founders' own account
+ * of why they built it (2026-12-09); its links point to the pages that serve that
+ * aim. Keep it that way when editing: no claims the code, data or a record of the
+ * award cannot back.
  *
  * A paragraph is a list of pieces: plain text, or an internal link.
  */
@@ -28,6 +30,23 @@ export const ABOUT_LEAD =
   "We started HSO because the best opportunities are often hidden in PDFs, departmental pages, and word-of-mouth. Students with the most resources find them. We want every motivated student to have the same map.";
 
 export const ABOUT_SECTIONS: AboutSection[] = [
+  {
+    heading: "Why HSO exists",
+    paragraphs: [
+      [
+        "Where you go to high school shapes what you hear about. At well-funded schools, a college office or a bulletin board down the hall posts research internships, summer programs and scholarships every week, and counselors and alumni point students to the ones worth applying to. At many schools with fewer resources, and in towns and neighborhoods far from universities and labs, nobody is collecting that list. Students miss programs they could have applied to, simply because no one told them.",
+      ],
+      [
+        "HSO exists to even that out. We gather those opportunities in one free place that any student can search, whatever school they attend and wherever they live, with no account needed. Every listing says what it costs, because cost is often what stops a student from applying, and many programs are free or pay students a stipend. You can look for programs ",
+        { href: "/states", label: "in your state" },
+        ", find ",
+        { href: "/remote", label: "online and nationwide programs" },
+        " open to students anywhere, or start with ",
+        { href: "/guides/best-free-summer-programs", label: "the best free summer programs" },
+        ".",
+      ],
+    ],
+  },
   {
     heading: "What HSO is and who it's for",
     paragraphs: [

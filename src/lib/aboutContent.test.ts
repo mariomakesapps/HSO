@@ -20,6 +20,7 @@ describe("About page copy", () => {
     expect(text).toMatch(/run by students/);
     expect(text).toMatch(/Mario Meraja and Tahmidul Goffar/);
     expect(text).toMatch(/first place in New York's 9th Congressional District/);
+    expect(text).toMatch(/Why HSO exists/);
   });
 
   it("ships Organization JSON-LD with name, url, logo and sameAs", () => {
