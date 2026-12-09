@@ -81,7 +81,7 @@ export function AwardBadge() {
         onFocus={warmConfetti}
         aria-label="HSO won 1st place in the 2026 Congressional App Challenge. Read the story on the About page."
         aria-describedby="hso-award-tip"
-        className="relative flex items-center gap-3 overflow-hidden rounded-full border border-slate-200/80 bg-white/95 p-1 shadow-[0_10px_30px_-10px_rgba(20,33,61,0.45)] backdrop-blur transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(20,33,61,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f3a93] focus-visible:ring-offset-2 sm:pr-4"
+        className="relative flex items-center gap-3 overflow-hidden rounded-full border border-slate-200/80 bg-white p-1 shadow-[0_10px_30px_-10px_rgba(20,33,61,0.45)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(20,33,61,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f3a93] focus-visible:ring-offset-2 sm:pr-4"
       >
         <span aria-hidden="true" className="hso-badge-shine pointer-events-none absolute inset-y-0 left-0 w-1/3" />
         <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full">
