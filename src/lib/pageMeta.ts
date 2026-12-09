@@ -575,7 +575,7 @@ function nycMetaBase(): PageMeta {
  * page's content changes; the homepage takes the catalogue's latest change.
  */
 const STATIC_LASTMOD: Record<string, string> = {
-  "/about": "2026-10-15",
+  "/about": "2026-12-09",
   "/contact": "2026-08-25",
   "/privacy": "2026-11-01",
   "/terms": "2026-11-01",

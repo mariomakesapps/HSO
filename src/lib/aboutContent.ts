@@ -9,8 +9,10 @@
  * listings redirecting to a category page (removedOpportunities.ts), the
  * link check (scripts/check-urls.mjs, repair-missing-opportunity-links.mjs),
  * the "Last checked" date on listing pages (listingDates.ts), the contact and
- * submit forms, and the Hack Club fiscal sponsorship (Donate page). Keep it
- * that way when editing: no claims the code or data cannot back.
+ * submit forms, the Hack Club fiscal sponsorship (Donate page), and the 2026
+ * Congressional App Challenge award (NY-9 ceremony slide and certificates, shown
+ * by the founders on 2026-12-09). Keep it that way when editing: no claims the
+ * code, data or a record of the award cannot back.
  *
  * A paragraph is a list of pieces: plain text, or an internal link.
  */
@@ -44,11 +46,16 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     heading: "Who runs HSO",
     paragraphs: [
       [
-        "HSO is run by students. A small student team finds programs, checks listings and keeps the site going. HSO is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, and donations go through HCB, Hack Club's platform for student-led projects. ",
+        "HSO is run by students. It was built by Mario Meraja and Tahmidul Goffar, and a small student team finds programs, checks listings and keeps the site going. HSO is fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit, and donations go through HCB, Hack Club's platform for student-led projects. ",
         { href: "/donate", label: "Read about donating and sponsorship" },
         ". If you're a student and want to help, see the ",
         { href: "/volunteer", label: "unpaid, remote HSO internships" },
         ".",
+      ],
+      [
+        "In 2026 HSO won first place in New York's 9th Congressional District in the ",
+        { href: "/opportunities/congressional-app", label: "Congressional App Challenge" },
+        ", the competition for student-built apps that members of Congress run in their districts. The award was presented by Representative Yvette D. Clarke.",
       ],
     ],
   },

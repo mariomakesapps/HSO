@@ -69,6 +69,11 @@ const ORGANIZATION: Record<string, unknown> = {
   description:
     "A free directory of internships, summer programs, scholarships, research programs and competitions for U.S. high school students.",
   sameAs: SOCIAL_LINKS.map((s) => s.href),
+  founder: [
+    { "@type": "Person", name: "Mario Meraja" },
+    { "@type": "Person", name: "Tahmidul Goffar" },
+  ],
+  award: "1st Place, 2026 Congressional App Challenge, New York's 9th Congressional District",
 };
 
 /**
@@ -103,7 +108,7 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
   "/about": {
     title: "About High School Opportunity (HSO) | HSO",
     description:
-      "HSO is a free, student-run directory of internships, summer programs, scholarships and competitions for U.S. high schoolers, and how we check listings.",
+      "HSO is a free, student-run directory of programs for U.S. high schoolers, winner of the 2026 Congressional App Challenge in NY-9. How we check listings.",
     path: "/about",
     jsonLd: [
       {
