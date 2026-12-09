@@ -1,11 +1,23 @@
 /**
- * A short red, white and blue confetti burst from a point on the screen, drawn on
- * a temporary full-screen canvas that removes itself when the pieces have fallen.
- * No dependencies: loaded on demand by src/components/AwardBadge.tsx, so it never
- * adds to a page's first download. Does nothing for visitors who ask for reduced
- * motion.
+ * Red, white and blue confetti fired from one or more points on the screen, drawn
+ * on a temporary full-screen canvas that removes itself when the pieces have
+ * fallen. No dependencies: loaded on demand (src/lib/awardCelebration.ts), so it
+ * never adds to a page's first download. Does nothing for visitors who ask for
+ * reduced motion.
  */
 const COLORS = ["#b22234", "#e63946", "#1f3a93", "#4361ee", "#14213d", "#ffffff"];
+
+export interface ConfettiSource {
+  x: number;
+  y: number;
+  /** Direction of the burst in degrees: -90 is straight up, -45 up and to the right. */
+  angle: number;
+  /** Total width of the cone in degrees. */
+  spread: number;
+  /** Launch speed range in px per 60 fps frame. */
+  speed: [number, number];
+  count: number;
+}
 
 interface Piece {
   x: number;
@@ -22,8 +34,27 @@ interface Piece {
   round: boolean;
 }
 
-export function confettiBurst(x: number, y: number, count = 120): void {
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+function piece(s: ConfettiSource, speedScale: number): Piece {
+  const angle = ((s.angle + (Math.random() - 0.5) * s.spread) * Math.PI) / 180;
+  const speed = (s.speed[0] + Math.random() * (s.speed[1] - s.speed[0])) * speedScale;
+  return {
+    x: s.x + (Math.random() - 0.5) * 16,
+    y: s.y + (Math.random() - 0.5) * 16,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    w: 6 + Math.random() * 6,
+    h: 3 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.3,
+    flip: Math.random() * Math.PI * 2,
+    vf: 0.08 + Math.random() * 0.18,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    round: Math.random() < 0.22,
+  };
+}
+
+export function confetti(sources: ConfettiSource[]): void {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || sources.length === 0) return;
 
   const canvas = document.createElement("canvas");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -48,32 +79,14 @@ export function confettiBurst(x: number, y: number, count = 120): void {
   }
   ctx.scale(dpr, dpr);
 
-  // Fired from the bottom-right corner: up and out to the left, in two waves.
-  const make = (speedScale: number): Piece => {
-    const angle = ((-100 - Math.random() * 75) * Math.PI) / 180;
-    const speed = (7 + Math.random() * 10) * speedScale;
-    return {
-      x: x + (Math.random() - 0.5) * 16,
-      y: y + (Math.random() - 0.5) * 16,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      w: 6 + Math.random() * 6,
-      h: 3 + Math.random() * 4,
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 0.3,
-      flip: Math.random() * Math.PI * 2,
-      vf: 0.08 + Math.random() * 0.18,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      round: Math.random() < 0.22,
-    };
-  };
-  const pieces: Piece[] = Array.from({ length: Math.round(count * 0.65) }, () => make(1));
+  // Two waves from every source: most pieces at once, the rest a beat later and slower.
+  const pieces: Piece[] = sources.flatMap((s) => Array.from({ length: Math.round(s.count * 0.65) }, () => piece(s, 1)));
   const secondWave = window.setTimeout(() => {
-    for (let i = 0; i < Math.round(count * 0.35); i++) pieces.push(make(0.8));
+    for (const s of sources) for (let i = 0; i < Math.round(s.count * 0.35); i++) pieces.push(piece(s, 0.8));
   }, 160);
 
-  const DURATION = 2800;
-  const FADE = 800;
+  const DURATION = 3200;
+  const FADE = 900;
   const start = performance.now();
   let last = start;
 
@@ -118,4 +131,22 @@ export function confettiBurst(x: number, y: number, count = 120): void {
     }
   };
   requestAnimationFrame(tick);
+}
+
+/**
+ * Two cannons from the bottom corners, aimed up and in, strong enough to reach the
+ * middle of the screen on a phone or a desktop. Launch speed grows with the square
+ * root of the screen's height, since the height a piece reaches grows with the
+ * square of its speed.
+ */
+export function confettiCannons(): void {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const scale = Math.sqrt(Math.max(height, 480) / 830);
+  const speed: [number, number] = [22 * scale, 32 * scale];
+  const count = width < 640 ? 70 : 110;
+  confetti([
+    { x: 0, y: height, angle: -60, spread: 40, speed, count },
+    { x: width, y: height, angle: -120, spread: 40, speed, count },
+  ]);
 }

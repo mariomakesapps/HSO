@@ -1,11 +1,35 @@
 import { SiteFooter } from "@/components/SiteFooter";
 import { SEO } from "@/components/SEO";
 import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
 import { ABOUT_LEAD, ABOUT_PHOTOS, ABOUT_PHOTOS_AFTER, ABOUT_SECTIONS, aboutPhotoSrc } from "@/lib/aboutContent";
+import { AWARD_ANCHOR, celebrateAward, prefersReducedMotion, wantsCelebration } from "@/lib/awardCelebration";
+
+/**
+ * /about#award opens at the award story ("Who runs HSO" and the photos). Coming
+ * from the Congressional App Challenge badge, the page glides down to it and
+ * fires confetti (src/lib/awardCelebration.ts); otherwise it jumps straight there.
+ */
+function useAwardArrival() {
+  const { hash, key, state } = useLocation();
+  useEffect(() => {
+    if (hash !== `#${AWARD_ANCHOR}`) return;
+    const target = document.getElementById(AWARD_ANCHOR);
+    if (!target) return;
+    const celebrate = wantsCelebration(state, key);
+    const glide = celebrate && !prefersReducedMotion();
+    const timers = [
+      window.setTimeout(() => target.scrollIntoView({ behavior: glide ? "smooth" : "auto", block: "start" }), glide ? 150 : 0),
+    ];
+    if (celebrate) timers.push(window.setTimeout(() => celebrateAward(key), glide ? 450 : 0));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [hash, key, state]);
+}
 
 const About = () => {
+  useAwardArrival();
   return (
     <div className="min-h-screen">
       {/* Same metadata and JSON-LD (AboutPage + Organization) as the prerendered page. */}
@@ -17,7 +41,7 @@ const About = () => {
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{ABOUT_LEAD}</p>
         {ABOUT_SECTIONS.map((section) => (
-          <section key={section.heading}>
+          <section key={section.heading} id={section.heading === ABOUT_PHOTOS_AFTER ? AWARD_ANCHOR : undefined}>
             <h2 className="mt-12 font-display text-2xl">{section.heading}</h2>
             {section.paragraphs.map((paragraph, i) => (
               <p key={i} className="mt-3 leading-relaxed text-muted-foreground">
