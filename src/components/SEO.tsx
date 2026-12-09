@@ -7,7 +7,8 @@ export interface SEOProps {
   title: string;
   description?: string;
   path?: string;
-  image?: string;
+  /** The link-preview image: a URL, or a page's own image from its PageMeta. */
+  image?: string | { url: string };
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
@@ -27,6 +28,7 @@ export function SEO({
   noindex = false,
 }: SEOProps) {
   const url = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const imageUrl = typeof image === "string" ? image : image.url;
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
@@ -46,12 +48,12 @@ export function SEO({
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       {description && <meta property="og:description" content={description} />}
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={imageUrl} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       {description && <meta name="twitter:description" content={description} />}
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={imageUrl} />
 
       {ldArray.map((schema, i) => (
         <script key={i} type="application/ld+json">{JSON.stringify(schema)}</script>

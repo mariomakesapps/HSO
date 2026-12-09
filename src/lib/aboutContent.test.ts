@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ABOUT_LEAD, ABOUT_SECTIONS, aboutPlainText } from "@/lib/aboutContent";
+import fs from "node:fs";
+import path from "node:path";
+import { ABOUT_LEAD, ABOUT_PHOTOS, ABOUT_PHOTOS_AFTER, ABOUT_SECTIONS, aboutPhotoSrc, aboutPlainText } from "@/lib/aboutContent";
 import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
 
 describe("About page copy", () => {
@@ -27,5 +29,17 @@ describe("About page copy", () => {
     expect((org?.sameAs as string[]).length).toBeGreaterThan(0);
     expect(org?.award).toMatch(/Congressional App Challenge/);
     expect((org?.founder as { name: string }[]).map((f) => f.name)).toEqual(["Mario Meraja", "Tahmidul Goffar"]);
+  });
+
+  it("shows the award photos after an existing section, each file present with alt text", () => {
+    expect(ABOUT_SECTIONS.some((s) => s.heading === ABOUT_PHOTOS_AFTER)).toBe(true);
+    for (const photo of ABOUT_PHOTOS) {
+      expect(photo.alt.length, photo.stem).toBeGreaterThan(40);
+      for (const w of [640, 1280] as const) {
+        expect(fs.existsSync(path.join(process.cwd(), "public", aboutPhotoSrc(photo, w))), aboutPhotoSrc(photo, w)).toBe(true);
+      }
+    }
+    const og = STATIC_PAGE_META["/about"].image!;
+    expect(fs.existsSync(path.join(process.cwd(), "public", new URL(og.url).pathname))).toBe(true);
   });
 });

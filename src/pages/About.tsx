@@ -3,7 +3,7 @@ import { SEO } from "@/components/SEO";
 import { STATIC_PAGE_META } from "@/lib/staticPageMeta";
 import { Link } from "react-router-dom";
 import { CATEGORY_META, CATEGORY_SLUGS } from "@/lib/categories";
-import { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
+import { ABOUT_LEAD, ABOUT_PHOTOS, ABOUT_PHOTOS_AFTER, ABOUT_SECTIONS, aboutPhotoSrc } from "@/lib/aboutContent";
 
 const About = () => {
   return (
@@ -32,6 +32,26 @@ const About = () => {
                 )}
               </p>
             ))}
+            {section.heading === ABOUT_PHOTOS_AFTER && (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {ABOUT_PHOTOS.map((photo, i) => (
+                  <figure key={photo.stem} className={i === 0 ? "sm:col-span-2" : undefined}>
+                    <img
+                      src={aboutPhotoSrc(photo, 1280)}
+                      srcSet={`${aboutPhotoSrc(photo, 640)} 640w, ${aboutPhotoSrc(photo, 1280)} 1280w`}
+                      sizes={i === 0 ? "(min-width: 768px) 720px, 100vw" : "(min-width: 640px) 352px, 100vw"}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full rounded-2xl border border-border object-cover ${i === 0 ? "h-auto" : "aspect-[4/3] h-auto"}`}
+                    />
+                    <figcaption className="mt-2 text-sm text-muted-foreground">{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
           </section>
         ))}
         <h2 className="mt-12 font-display text-2xl">What you'll find</h2>

@@ -30,6 +30,8 @@ export interface PageMeta {
   jsonLd?: Record<string, unknown>[];
   /** Date the page's content last really changed (sitemap <lastmod>). Set in allRoutes(). */
   lastmod?: string;
+  /** The link-preview image, when a page has its own (defaults to /og-image.jpg). */
+  image?: { url: string; width: number; height: number; alt: string };
 }
 
 /** Questions on /donate, shared by the page and its FAQPage structured data. */
@@ -110,6 +112,12 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
     description:
       "HSO is a free, student-run directory of programs for U.S. high schoolers, winner of the 2026 Congressional App Challenge in NY-9. How we check listings.",
     path: "/about",
+    image: {
+      url: `${SITE_URL}/images/about/hso-congressional-app-challenge-presenting-1200.jpg`,
+      width: 1200,
+      height: 682,
+      alt: "Mario Meraja and Tahmidul Goffar presenting High School Opportunity at the 2026 Congressional App Challenge awards",
+    },
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -117,6 +125,13 @@ export const STATIC_PAGE_META: Record<string, PageMeta> = {
         name: "About High School Opportunity (HSO)",
         url: `${SITE_URL}/about`,
         mainEntity: { "@id": ORGANIZATION_ID },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          contentUrl: `${SITE_URL}/images/about/hso-congressional-app-challenge-presenting-1280.webp`,
+          width: 1280,
+          height: 727,
+          caption: "Presenting HSO at the 2026 Congressional App Challenge awards for New York's 9th District.",
+        },
       },
       ORGANIZATION,
     ],

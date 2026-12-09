@@ -58,7 +58,7 @@ async function loadRouteData(root) {
         export { listingGlance, whoCanApply, keyDates, howToApply } from "@/lib/listingContent";
         export { opportunityFaqs } from "@/lib/pageMeta";
         export { collectionsIndexMeta } from "@/lib/collectionsIndexMeta";
-        export { ABOUT_LEAD, ABOUT_SECTIONS } from "@/lib/aboutContent";
+        export { ABOUT_LEAD, ABOUT_SECTIONS, ABOUT_PHOTOS, ABOUT_PHOTOS_AFTER, aboutPhotoSrc } from "@/lib/aboutContent";
         export { listingDataTag } from "@/lib/embeddedListing";
         export { chapterDetailTag } from "@/lib/embeddedChapterDetail";
         export { CHAPTER_DETAILS } from "@/data/chapterDetails.generated";
@@ -177,7 +177,9 @@ function headFor(meta) {
   const url = `${SITE_URL}${meta.path}`;
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description ?? "");
-  const image = `${SITE_URL}/og-image.jpg`;
+  const image = escapeHtml(meta.image?.url ?? `${SITE_URL}/og-image.jpg`);
+  const imageWidth = meta.image?.width ?? 1200;
+  const imageHeight = meta.image?.height ?? 640;
 
   // Every tag below is also managed by react-helmet-async at runtime. Helmet
   // only clears tags it recognises as its own — those carrying data-rh="true",
@@ -200,8 +202,8 @@ function headFor(meta) {
     `<meta ${RH} property="og:title" content="${title}" />`,
     `<meta ${RH} property="og:description" content="${description}" />`,
     `<meta ${RH} property="og:image" content="${image}" />`,
-    `<meta ${RH} property="og:image:width" content="1200" />`,
-    `<meta ${RH} property="og:image:height" content="640" />`,
+    `<meta ${RH} property="og:image:width" content="${imageWidth}" />`,
+    `<meta ${RH} property="og:image:height" content="${imageHeight}" />`,
     `<meta ${RH} name="twitter:card" content="summary_large_image" />`,
     `<meta ${RH} name="twitter:title" content="${title}" />`,
     `<meta ${RH} name="twitter:description" content="${description}" />`,
@@ -641,9 +643,15 @@ function guideBody(g, data) {
 function aboutBody(meta, data) {
   const piece = (x) =>
     typeof x === "string" ? escapeHtml(x) : `<a href="${escapeHtml(x.href)}">${escapeHtml(x.label)}</a>`;
+  const photos = data.ABOUT_PHOTOS.map(
+    (ph) =>
+      `<figure><img src="${data.aboutPhotoSrc(ph, 1280)}" srcset="${data.aboutPhotoSrc(ph, 640)} 640w, ${data.aboutPhotoSrc(ph, 1280)} 1280w" width="${ph.width}" height="${ph.height}" alt="${escapeHtml(ph.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(ph.caption)}</figcaption></figure>`,
+  ).join("\n        ");
   const sections = data.ABOUT_SECTIONS.map(
     (s) => `<h2>${escapeHtml(s.heading)}</h2>
-        ${s.paragraphs.map((p) => `<p>${p.map(piece).join("")}</p>`).join("\n        ")}`,
+        ${s.paragraphs.map((p) => `<p>${p.map(piece).join("")}</p>`).join("\n        ")}${
+          s.heading === data.ABOUT_PHOTOS_AFTER ? `\n        ${photos}` : ""
+        }`,
   ).join("\n        ");
   return shell(`        <h1>A discovery layer for ambitious high schoolers.</h1>
         <p>${escapeHtml(data.ABOUT_LEAD)}</p>

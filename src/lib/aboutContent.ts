@@ -87,6 +87,50 @@ export const ABOUT_SECTIONS: AboutSection[] = [
   },
 ];
 
+/**
+ * Photos from the 2026 Congressional App Challenge awards (New York's 9th
+ * District), shown under "Who runs HSO". Each is served as WebP at 640 and
+ * 1280 px wide (public/images/about/, camera metadata stripped); width and
+ * height are the 1280 px version's, so the page reserves the right space.
+ */
+export interface AboutPhoto {
+  /** File name stem in /images/about/: "<stem>-640.webp" and "<stem>-1280.webp". */
+  stem: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+export const ABOUT_PHOTOS: AboutPhoto[] = [
+  {
+    stem: "hso-congressional-app-challenge-presenting",
+    width: 1280,
+    height: 727,
+    alt: "Mario Meraja speaking into a microphone beside Tahmidul Goffar, in front of a screen announcing High School Opportunity as 1st place in the 2026 Congressional App Challenge Awards for New York's 9th District",
+    caption: "Presenting HSO at the 2026 Congressional App Challenge awards for New York's 9th District.",
+  },
+  {
+    stem: "hso-congressional-app-challenge-mario",
+    width: 1280,
+    height: 1040,
+    alt: "Mario Meraja holding his Certificate of Special Congressional Recognition in front of the 1st place slide for High School Opportunity",
+    caption: "Mario Meraja with his Certificate of Special Congressional Recognition.",
+  },
+  {
+    stem: "hso-congressional-app-challenge-tahmidul",
+    width: 1280,
+    height: 960,
+    alt: "Tahmidul Goffar holding his Certificate of Special Congressional Recognition and giving a thumbs-up beside the 1st place slide for High School Opportunity",
+    caption: "Tahmidul Goffar with his Certificate of Special Congressional Recognition.",
+  },
+];
+
+/** The section the photos follow. */
+export const ABOUT_PHOTOS_AFTER = "Who runs HSO";
+
+export const aboutPhotoSrc = (p: AboutPhoto, w: 640 | 1280) => `/images/about/${p.stem}-${w}.webp`;
+
 /** Plain text of the About copy, for word counts and tests. */
 export function aboutPlainText(): string {
   return ABOUT_SECTIONS.map((s) =>
