@@ -1,6 +1,7 @@
 import React, { Suspense, lazy as reactLazy, useEffect, useRef } from "react";
 import { isConstrainedDevice } from "@/lib/device";
 import { whenPageSettled } from "@/lib/whenPageSettled";
+import { AwardBadge } from "@/components/AwardBadge";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import ScrollToTop from "./components/ScrollToTop";
@@ -125,6 +126,7 @@ const AppShell = () => {
           </RouteTransition>
         </Suspense>
       </div>
+      <AwardBadge />
     </>
   );
 };
