@@ -25,6 +25,7 @@ import { DEC04_FIXES } from "@/data/hsoUpdateDec04.generated";
 import { DEC05_FIXES, DEC05_REMOVED } from "@/data/hsoUpdateDec05.generated";
 import { DEC06_FIXES } from "@/data/hsoUpdateDec06.generated";
 import { DEC07_FIXES } from "@/data/hsoUpdateDec07.generated";
+import { DEC10_FIXES } from "@/data/hsoUpdateDec10.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
 import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
 import {
@@ -450,6 +451,8 @@ for (const opportunity of opportunities) {
   if (dec06) Object.assign(opportunity, dec06);
   const dec07 = DEC07_FIXES[opportunity.id];
   if (dec07) Object.assign(opportunity, dec07);
+  const dec10 = DEC10_FIXES[opportunity.id];
+  if (dec10) Object.assign(opportunity, dec10);
 }
 
 // Normalise city-only locations ("Cambridge, USA" -> "Cambridge, Massachusetts, USA")
