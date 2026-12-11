@@ -2,15 +2,15 @@
 
 > Every program listed on https://highschoolopportunity.org, grouped by type. Each entry gives the HSO page, the official program page, who it is for, cost, place and the next posted dates, then a short description taken from the official page.
 
-HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,446 programs: 803 summer programs, 413 internships, 168 research programs, 741 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,515 of them are free or pay students.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,445 programs: 802 summer programs, 413 internships, 168 research programs, 741 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,515 of them are free or pay students.
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-Facts on HSO pages were current as of December 10, 2026. Always send students to the official program page linked from each listing before they apply.
+Facts on HSO pages were current as of December 11, 2026. Always send students to the official program page linked from each listing before they apply.
 
 Entry format: **Program** — organizer. Facts: type; grades; cost; place; dates. HSO page and official page links, then the description.
 
-## Summer programs (803)
+## Summer programs (802)
 
 ### AI Scholars — Carnegie Mellon University Pre-College Programs
 
@@ -2164,7 +2164,7 @@ Week-long residential program in how state government works, run by The American
 ### Keystone Girls State — American Legion Auxiliary Department of Pennsylvania
 
 Facts: summer program; grade 11; free; Pennsylvania; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/american-legion-auxiliary-department-of-pennsylvania-keystone-gi | Official page: https://www.pagirlsstate.com/
+HSO page: https://highschoolopportunity.org/opportunities/american-legion-auxiliary-department-of-pennsylvania-keystone-gi | Official page: https://www.legion-aux.org/ala-girls-state-locations
 
 Week-long residential citizenship program run by the American Legion Auxiliary Department of Pennsylvania. Delegates build a mock state government, campaign for office and debate legislation, and one session sends two delegates on to ALA Girls Nation. Local Auxiliary units select and sponsor high school juniors.
 
@@ -2752,9 +2752,9 @@ A tuition-based pre-college summer program run by the Newcomb Institute at Tulan
 ### NextGen Leadership Institute — Barnard College
 
 Facts: summer program; grades 9-12; tuition or fee; New York, New York; deadline April 15, 2027.
-HSO page: https://highschoolopportunity.org/opportunities/barnard-college-the-young-women-s-leadership-institute | Official page: https://precollege.barnard.edu/young-womens-leadership-summer-institute
+HSO page: https://highschoolopportunity.org/opportunities/barnard-college-the-young-women-s-leadership-institute | Official page: https://precollege.barnard.edu/nextgen-leadership-institute
 
-Barnard College's signature tuition-based summer pre-college program in New York City for rising high school sophomores, juniors and seniors, with courses in the humanities, social sciences, STEM and the arts. A weekly Leadership in Action series adds practical workshops that examine leadership in context, including how gender and identity can shape power and voice. Sessions run between late June and early August.
+Barnard College's NextGen Leadership Institute, formerly the Young Women's Leadership Institute, is a noncredit, tuition-based summer program in New York City for rising high school sophomores, juniors and seniors. Students take a course in Scientific Exploration, Literature & Performing Arts, or Global Humanities, and all join the Leadership in Action and Foundations for Well-Being programs. In 2027, Session I runs June 28 to July 16 and Session II runs July 19 to August 6, each with residential and commuter options.
 
 ### North Carolina Governor's School — North Carolina Department of Public Instruction
 
@@ -2965,13 +2965,6 @@ Facts: summer program; grades 9-12; free; Madison, Wisconsin; next dates not pos
 HSO page: https://highschoolopportunity.org/opportunities/university-of-wisconsin-madison-people-program | Official page: https://peopleprogram.wisc.edu/
 
 Precollege Enrichment Opportunity Program for Learning Excellence: a multi-year, cost-free UW-Madison pipeline for Wisconsin students that combines summer sessions on campus with academic-year support, and a full tuition scholarship for participants later admitted to UW-Madison.
-
-### Plate + Planet Lab — Barnard College
-
-Facts: summer program; grades 10-12; tuition or fee; New York, New York; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/barnard-college-sustainable-food-institute-sustainable-food-inst | Official page: https://precollege.barnard.edu/sustainable-food-and-city
-
-A three-week, tuition-based summer program at Barnard College in New York City where rising high school sophomores, juniors and seniors study sustainable food systems. Units cover agriculture, health, policy and justice, food systems and climate change, and soil health. Each week students visit farms across the city and New York state to learn from farmers, and they finish with a final project. Students can attend as exploratory, commuter or residential participants.
 
 ### Pomona College Academy for Youth Success (PAYS) — Pomona College
 
@@ -3591,7 +3584,7 @@ Selective week-long residential program at Miami University for academically tal
 
 ### Summer Science and Engineering Program (SSEP) — Smith College
 
-Facts: summer program; grades 9-12; tuition or fee; Northampton, Massachusetts; opens December 10, 2026, deadline May 1, 2027.
+Facts: summer program; grades 9-12; tuition or fee; Northampton, Massachusetts; deadline May 1, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/smith-college-summer-science-and-engineering-program-ssep | Official page: https://www.smith.edu/academics/precollege-programs/summer-science-engineering
 
 Two- or four-week precollege program at Smith College for high school students with strong interests in science and engineering, with courses such as genetics, engineering and global health. Tuition is $4,985 per session; college credit is not offered.
@@ -3767,7 +3760,7 @@ A two-week, tuition-based summer program from the Columbia Climate School, held 
 ### The Cornell Lab Young Birders Event — Cornell Lab of Ornithology
 
 Facts: summer program; grades 10-12; tuition or fee; Ithaca, New York; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/cornell-lab-of-ornithology-the-cornell-lab-young-birders-event | Official page: https://ebird.org/about/young-birders-event
+HSO page: https://highschoolopportunity.org/opportunities/cornell-lab-of-ornithology-the-cornell-lab-young-birders-event | Official page: https://ebird.org/about/resources/for-young-birders/young-birders-event
 
 The Cornell Lab of Ornithology hosts the Young Birders Event each June for high school birders entering grades 10-12 who are interested in careers with birds. Up to sixteen students take three days of field trips around the Finger Lakes region, meet Lab staff whose careers range from research and illustration to audio and computer science, join a sound recording and editing workshop with Macaulay Library staff and tour the Lab building and grounds.
 
@@ -5096,7 +5089,7 @@ Brandeis University in Waltham runs several precollege options for high school s
 
 ### Precollege Programs at Smith College — Smith College
 
-Facts: summer program; grades 9-12; tuition or fee; Northampton, Massachusetts; opens December 10, 2026, deadline May 1, 2027.
+Facts: summer program; grades 9-12; tuition or fee; Northampton, Massachusetts; deadline May 1, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/smith-college-precollege-programs-at-smith-college | Official page: https://www.smith.edu/academics/precollege-programs/homepage
 
 Summer precollege programs at Smith College for students entering grades 9 through 12, held in July and mostly two weeks long. Options include a Summer Science & Engineering Program with lab courses taught by Smith faculty to groups of up to 17 students, a Creative Writing Workshop, a one-week College Readiness program and a climate course called Sustainable Futures. College credit is not offered, and tuition was $4,985 per two-week session in 2026.
@@ -5743,7 +5736,7 @@ Paid internships and leadership roles for high school students at the Art Instit
 ### Art Speak Internship — The Asian Art Museum
 
 Facts: internship; grades 10-12; paid / stipend; San Francisco, California; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/asian-art-museum-art-speak | Official page: https://about.asianart.org/art-speak/
+HSO page: https://highschoolopportunity.org/opportunities/asian-art-museum-art-speak | Official page: https://education.asianart.org/internships/
 
 A paid internship at the Asian Art Museum in San Francisco for students in grades 10 through 12, with no prior museum experience required. Interns learn about Asian art, work with local artists, interview museum staff about arts careers, and design and teach art activities for visitors on Sundays. The program has a summer session and an academic-year session that meet Thursday afternoons and Sundays, and interns earn a $300 stipend.
 
@@ -8544,7 +8537,7 @@ Paid summer research internships at Air Force Research Laboratory sites across t
 
 ### Applied Research Innovation in Science & Engineering (ARISE) — New York University
 
-Facts: research; grades 11-12; paid / stipend; Brooklyn, New York; next dates not posted yet.
+Facts: research; grades 11-12; paid / stipend; Brooklyn, New York; deadline January 22, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/nyu-arise | Official page: https://k12stem.engineering.nyu.edu/programs/arise
 
 A free 10-week summer research program at NYU Tandon for rising high school juniors and seniors who are full-time New York City residents attending NYC schools. The first 4 weeks focus on safety training, college writing workshops and research skills, and during the remaining 6 weeks participants work in NYU research labs. Students receive a $2000 stipend after completing the program, along with group and one-on-one college application support.

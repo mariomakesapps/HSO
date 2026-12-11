@@ -14,6 +14,7 @@ import { DEC05_FIXES } from "@/data/hsoUpdateDec05.generated";
 import { DEC06_FIXES } from "@/data/hsoUpdateDec06.generated";
 import { DEC07_FIXES } from "@/data/hsoUpdateDec07.generated";
 import { DEC10_FIXES } from "@/data/hsoUpdateDec10.generated";
+import { DEC11_FIXES } from "@/data/hsoUpdateDec11.generated";
 import { CHAPTER_DETAILS } from "@/data/chapterDetails.generated";
 import { NOV08_ADDITIONS } from "@/data/hsoAdditionsNov08.generated";
 import { NOV19_ADDITIONS } from "@/data/hsoAdditionsNov19.generated";
@@ -49,6 +50,7 @@ const UPDATES: [string, Iterable<string>][] = [
   ["2026-12-06", Object.keys(DEC06_FIXES)],
   ["2026-12-07", Object.keys(DEC07_FIXES)],
   ["2026-12-10", Object.keys(DEC10_FIXES)],
+  ["2026-12-11", Object.keys(DEC11_FIXES)],
   // Per-chapter detail checked that day (its pages ship it in the listing head, not the bundle).
   ["2026-12-07", Object.keys(CHAPTER_DETAILS)],
 ];
