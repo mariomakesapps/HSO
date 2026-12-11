@@ -1,8 +1,8 @@
 # HSO — High School Opportunity
 
-> Free directory of 2,445 internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, each checked against its official page.
+> Free directory of 2,444 internships, summer programs, research programs, competitions, scholarships and fellowships for U.S. high school students, each checked against its official page.
 
-HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,445 programs: 802 summer programs, 413 internships, 168 research programs, 741 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,515 of them are free or pay students.
+HSO (High School Opportunity, https://highschoolopportunity.org) is a free, student-run directory of opportunities for U.S. high school students (grades 9-12). It lists 2,444 programs: 801 summer programs, 413 internships, 168 research programs, 741 competitions, 191 scholarships, 130 fellowships and year-round programs. 1,515 of them are free or pay students.
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
@@ -10,7 +10,7 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 
 ## Find programs
 
-- [Summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs): 802 summer programs for high school students — pre-college, research and STEM at U.S. universities, 367 of them free or stipended. Every deadline checked against the official page.
+- [Summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs): 801 summer programs for high school students — pre-college, research and STEM at U.S. universities, 367 of them free or stipended. Every deadline checked against the official page.
 - [Internships for high school students](https://highschoolopportunity.org/categories/internships): 415 internships open to high school students at U.S. companies, labs, hospitals and agencies — 405 of them free or paid to you. Deadlines tracked and checked.
 - [Scholarships for high school students](https://highschoolopportunity.org/categories/scholarships): 191 scholarships open to U.S. high school students — merit, need-based, identity-focused and full-ride national awards, each with the deadline checked on the official page.
 - [Research programs for high school students](https://highschoolopportunity.org/categories/research): 168 mentored research programs for high school students at U.S. universities and labs — 138 free or stipended, across STEM, biomedical, CS and the social sciences.
@@ -29,7 +29,7 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 - [Free summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/free)
 - [NYC summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/nyc)
 - [Scholarships for high school seniors](https://highschoolopportunity.org/categories/scholarships/seniors)
-- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (471 programs with a posted date).
+- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (517 programs with a posted date).
 - [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
 - [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)
 - [Programs in California](https://highschoolopportunity.org/states/california)
@@ -47,8 +47,8 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 - [Programs in Colorado](https://highschoolopportunity.org/states/colorado)
 - [Programs in Missouri](https://highschoolopportunity.org/states/missouri)
 - [Programs in Washington](https://highschoolopportunity.org/states/washington)
-- [Programs in Indiana](https://highschoolopportunity.org/states/indiana)
 - [Programs in Connecticut](https://highschoolopportunity.org/states/connecticut)
+- [Programs in Indiana](https://highschoolopportunity.org/states/indiana)
 - [Programs in Michigan](https://highschoolopportunity.org/states/michigan)
 - [Programs in Virginia](https://highschoolopportunity.org/states/virginia)
 - [Programs in Wisconsin](https://highschoolopportunity.org/states/wisconsin)
