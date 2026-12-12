@@ -6,7 +6,7 @@ HSO (High School Opportunity, https://highschoolopportunity.org) is a free, stud
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-Facts on HSO pages were current as of December 11, 2026. Always send students to the official program page linked from each listing before they apply.
+Facts on HSO pages were current as of December 12, 2026. Always send students to the official program page linked from each listing before they apply.
 
 Entry format: **Program** — organizer. Facts: type; grades; cost; place; dates. HSO page and official page links, then the description.
 
@@ -49,7 +49,7 @@ Residential summer music program in Lenox, Massachusetts, with two-week workshop
 
 ### Center for Excellence in Education Programs — CEE
 
-Facts: summer program; grade 12; free; nationwide; deadline December 11, 2026.
+Facts: summer program; grade 12; free; nationwide; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/cee-ssp | Official page: https://www.cee.org
 
 The Center for Excellence in Education is a nonprofit in McLean, Virginia, that runs the Research Science Institute, the USA Biolympiad, the Teacher Enrichment Program and STEM Lyceums. RSI is a cost-free summer program that pairs a week of STEM classes with a five-week research internship at MIT, and in 2027 it expands to Stanford for 50 scholars. High school juniors are eligible, and RSI 2027 applications close December 11, 2026.
@@ -238,7 +238,7 @@ Intensive laboratory course in the University of Chicago's summer session where 
 
 ### Research Science Institute — MIT / CEE
 
-Facts: summer program; grade 11; free; Cambridge, Massachusetts and Stanford, California; deadline December 11, 2026.
+Facts: summer program; grade 11; free; Cambridge, Massachusetts and Stanford, California; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/rsi | Official page: https://www.cee.org/programs/research-science-institute
 
 A free summer science and engineering research program run by CEE at MIT, expanding to Stanford in 2027 with places for 50 more scholars. Students take a week of intensive STEM classes, then complete a five-week research internship. High school juniors are eligible, and seniors are not. Applications for RSI 2027 close at 11:59 p.m. ET on December 11, 2026.
@@ -1296,7 +1296,7 @@ The ExxonMobil Tapia STEM Camp is a free weeklong summer camp at Jackson State U
 ### Fieldwork Innovations and Technology Using Sensors (FITS) — University of Maine Early College
 
 Facts: summer program; grades 11-12; tuition or fee; Orono, Maine (or online); next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/university-of-maine-early-college-fieldwork-innovations-and-tech | Official page: https://umaine.edu/earlycollege/?p=5477
+HSO page: https://highschoolopportunity.org/opportunities/university-of-maine-early-college-fieldwork-innovations-and-tech | Official page: https://umaine.edu/earlycollege/fits/
 
 The University of Maine Early College runs FITS, a summer course that teaches high school students how sensors work and how they are used in fields such as healthcare and environmental monitoring. The course runs from mid-July to early August and ends with a week on the Orono campus. Students earn three college credits and a micro-credential badge, and the program fee is $2,500.
 
@@ -1344,8 +1344,8 @@ Paid summer arts program for youth 15 to 17 who go behind the scenes of the art 
 
 ### Frontiers of Science Institute (FSI) — University of Northern Colorado
 
-Facts: summer program; grades 10-12; tuition or fee; Greeley, Colorado; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/university-of-northern-colorado-frontiers-of-science-institute-f | Official page: https://www.unco.edu/nhs/mathematics-science-teaching-institute/program-areas/frontiers-science-institute/
+Facts: summer program; grades 10-12; tuition or fee; Greeley, Colorado; deadline February 15, 2027.
+HSO page: https://highschoolopportunity.org/opportunities/university-of-northern-colorado-frontiers-of-science-institute-f | Official page: https://www.unco.edu/nhs/centers-institutes/mathematics-science-teaching-institute/frontiers-science-institute/
 
 The Frontiers of Science Institute is a residential summer STEM program run by the University of Northern Colorado's Mathematics and Science Teaching Institute on its Greeley campus. High school students complete mentored research projects with authentic laboratory work, then present their findings through a research poster and an oral presentation. The program also includes field trips and a camping trip, and students may enroll for transferable college credit.
 
@@ -1470,8 +1470,8 @@ A four-week residential summer program run by the state of Georgia for gifted so
 
 ### Governor's Institutes of Vermont — GIV
 
-Facts: summer program; grades 9-11; tuition or fee; Vermont; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/state-vermont-giv | Official page: https://giv.org/summer-institutes/
+Facts: summer program; grades 9-11; tuition or fee; Vermont; opens January 5, 2027.
+HSO page: https://highschoolopportunity.org/opportunities/state-vermont-giv | Official page: https://giv.org/institutes/
 
 Residential summer institutes on college campuses around Vermont, open to any Vermont student in grades 9 to 11, across subjects from engineering and mathematics to the arts and current affairs. A sliding scale means a place can cost as little as 10 dollars.
 
@@ -1589,7 +1589,7 @@ The HERO Summer Program at Vanderbilt-Ingram Cancer Center is a fully virtual, t
 
 ### Healthcare Experience in Research & Oncology (HERO) — University of Michigan Rogel Cancer Center
 
-Facts: summer program; grades 11-12; paid / stipend; online; next dates not posted yet.
+Facts: summer program; grades 11-12; paid / stipend; online; opens January 11, 2027, deadline March 8, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/university-of-michigan-rogel-cancer-center-healthcare-experien-2 | Official page: https://rogeltrainees.med.umich.edu/trainees/k-12/hero
 
 HERO is a virtual introductory program from the University of Michigan Rogel Cancer Center that introduces Michigan high school students to careers in cancer care and research. Over two weeks of online sessions, students run hands-on genetic fruit fly experiments with the eCLOSE Institute, work on a patient case study, and hear faculty lectures and career panels. An optional campus bootcamp is offered, and each student who completes the program receives a $500 stipend.
@@ -2093,7 +2093,7 @@ Two-week pre-college summer programs at Johns Hopkins University for students wh
 
 ### Juniper Institute for Young Writers — University of Massachusetts Amherst
 
-Facts: summer program; grades 9-12; tuition or fee; Amherst, Massachusetts; next dates not posted yet.
+Facts: summer program; grades 9-12; tuition or fee; Amherst, Massachusetts; deadline March 15, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/university-of-massachusetts-amherst-juniper-institute-for-young | Official page: https://www.umass.edu/juniper-young-writers/
 
 The Juniper Institute for Young Writers at UMass Amherst is a residential summer creative writing program for motivated high school age students. The on-campus program runs in two summer sessions in July and August. Juniper also offers Juniper Young Writers Online, a separate online program for young writers that meets over five days in August.
@@ -2339,7 +2339,7 @@ The Mathematical Exploration Summer Institute is a one-week day program at the U
 ### Mathematics Academy — University of Pennsylvania Summer High School Programs
 
 Facts: summer program; grades 10-12; tuition or fee; Philadelphia, Pennsylvania; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/university-of-pennsylvania-summer-high-school-programs-mathemati | Official page: https://hs.sas.upenn.edu/summer-programs/academies/2-week/mathematics
+HSO page: https://highschoolopportunity.org/opportunities/university-of-pennsylvania-summer-high-school-programs-mathemati | Official page: https://hs.sas.upenn.edu/summer-programs/academies/mathematics
 
 The Penn Mathematics Academy is a two-week residential summer program at the University of Pennsylvania for current 9th-11th grade students who have completed precalculus. It offers four deep dives into topics such as non-Euclidean geometry and topology, graph theory, game theory and combinatorics, and mathematical logic, with proof writing as the foundation. Students from School District of Philadelphia public or charter high schools may attend free with a scholarship.
 
@@ -3255,7 +3255,7 @@ College-level marine science courses for high school students at Shoals Marine L
 
 ### SITE — University of Alabama Styslinger College of Engineering
 
-Facts: summer program; grades 10-12; tuition or fee; Tuscaloosa, Alabama; next dates not posted yet.
+Facts: summer program; grades 10-12; tuition or fee; Tuscaloosa, Alabama; opens February 1, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/university-of-alabama-styslinger-college-of-engineering-site | Official page: https://site.eng.ua.edu/
 
 SITE is a six-day, five-night residential summer engineering program hosted by the University of Alabama's Styslinger College of Engineering in Tuscaloosa. It is open to rising high school sophomores, juniors and seniors, as well as incoming college freshmen. Participants live in a University of Alabama residence hall and work on a team engineering project with guidance from the college. The cost is $750.
@@ -3311,14 +3311,14 @@ Free, three-week virtual summer program from Stanford Physics and KIPAC. Student
 
 ### Stanford Pre-Collegiate Summer Institutes — Stanford Pre-Collegiate Studies
 
-Facts: summer program; grades 9-11; tuition or fee; online; next dates not posted yet.
+Facts: summer program; grades 9-11; tuition or fee; online; deadline March 4, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/stanford-pre-collegiate-studies-stanford-pre-collegiate-summer-i | Official page: https://summerinstitutes.spcs.stanford.edu/
 
 An online summer enrichment program from Stanford Pre-Collegiate Studies in which students in grades 8-11 take one single-subject course. Each session runs two weeks, Monday through Friday, with required live daily class meetings. Course subjects include bioscience, business, computer science, engineering, mathematics, philosophy and creative writing. Courses are ungraded and not for credit, and financial aid is available.
 
 ### Stanford Summer Humanities Institute — Stanford Pre-Collegiate Studies
 
-Facts: summer program; grades 10-11; tuition or fee; Stanford, California; next dates not posted yet.
+Facts: summer program; grades 10-11; tuition or fee; Stanford, California; deadline February 1, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/stanford-pre-collegiate-studies-stanford-summer-humanities-insti | Official page: https://summerhumanities.spcs.stanford.edu/
 
 The Stanford Summer Humanities Institute is a three-week residential program run by Stanford Pre-Collegiate Studies in which high school students explore central questions in the humanities through seminars led by Stanford professors. It is open to students currently in grades 10 or 11 who are at least 15 and younger than 18 during the program. Tuition is charged, and financial aid is granted based on need.
@@ -3410,7 +3410,7 @@ A free summer academy at Morgan State University for rising 11th and 12th grader
 ### Summer Academy to Inspire Learning (SAIL) — University of Oregon
 
 Facts: summer program; grades 10-12; free; Eugene, Oregon; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/university-of-oregon-summer-academy-to-inspire-learning-sail | Official page: https://sail.uoregon.edu/summer/
+HSO page: https://highschoolopportunity.org/opportunities/university-of-oregon-summer-academy-to-inspire-learning-sail | Official page: https://fyp.uoregon.edu/sail/summer
 
 The University of Oregon's Summer Academy to Inspire Learning offers free, week-long summer camps on the Eugene campus, with day-only and residential options. The camps introduce Oregon high school students from lower-income or first-generation backgrounds to college classes and campus life. Preference goes to students who live outside the Eugene and Springfield area, and SAIL also offers college mentoring during the school year.
 
@@ -3598,7 +3598,7 @@ Summer Startup is a free three-week program from the Kentucky Governor's School 
 
 ### Summer STEM Program — The Cooper Union
 
-Facts: summer program; grades 9-11; tuition or fee; Manhattan, New York; opens December 11, 2026.
+Facts: summer program; grades 9-11; tuition or fee; Manhattan, New York; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/cooper-summer-stem | Official page: https://cooper.edu/engineering/stem/summer
 
 A summer program at The Cooper Union where high school students take engineering, computer science, and design courses such as digital fabrication and app development, then present their projects on the final day. Classes run 3 or 6 weeks, Monday through Thursday from 9:00 am to 3:00 pm, at 41 Cooper Square. It is open to students who have completed 9th, 10th, or 11th grade, and financial aid is available.
@@ -6134,7 +6134,7 @@ PNNL hires high school students as business or research interns in Richland. In 
 
 ### High School Intern Program (HIP) — UCSF Science & Health Education Partnership
 
-Facts: internship; grade 12; paid / stipend; San Francisco, California; next dates not posted yet.
+Facts: internship; grade 12; paid / stipend; San Francisco, California; opens January 15, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/ucsf-science-health-education-partnership-high-school-intern-pro | Official page: https://sep.ucsf.edu/programs/high-school-students/intern-program/
 
 The High School Intern Program, run by the UCSF Science & Health Education Partnership, places San Francisco high school students in UCSF biomedical research labs for an 8-week internship of 35 hours a week. It is open only to rising seniors at SFUSD or San Francisco charter schools, and acceptance does not depend on grades. Interns who complete the full program receive $4500 and get college counseling.
@@ -6162,7 +6162,7 @@ Paid fall and spring semester internships with work-readiness training for Distr
 
 ### High School Internship Program — Manhattan District Attorney’s Office
 
-Facts: internship; grades 11-12; paid / stipend; New York, New York; deadline December 11, 2026.
+Facts: internship; grades 11-12; paid / stipend; New York, New York; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/manhattan-district-attorney-s-office-high-school-internship-prog | Official page: https://manhattanda.org/careers/internship-opportunities/high-school-internship/
 
 A paid five-week summer internship at the Manhattan District Attorney's Office for high school juniors and seniors who live in Manhattan. Interns take part in workshops and discussions, a mock trial program and professionalism training in an office setting. The program is in person, Monday through Friday from 9:30 am to 4:30 pm, and interns are paid minimum wage. Applicants submit a one-page resume and a 300-word essay on their interest in criminal justice.
@@ -6218,7 +6218,7 @@ A paid summer internship at the Field Museum in Chicago where 15 Chicagoland hig
 
 ### High School Summer Internship — Georgia Tech Research Institute (GTRI)
 
-Facts: internship; grades 10-12; paid / stipend; Atlanta, Georgia; opens December 11, 2026, deadline January 24, 2027.
+Facts: internship; grades 10-12; paid / stipend; Atlanta, Georgia; deadline January 24, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/georgia-tech-research-institute-high-school-summer-internship | Official page: https://gtri.gatech.edu/stem/high-school-summer-internship
 
 Five-week summer internship at the Georgia Tech Research Institute, 24 hours a week, for Georgia residents who are at least 16 and attend a Georgia high school or home school. Most positions require U.S. citizenship or U.S. person status, and housing is not provided.
@@ -6407,7 +6407,7 @@ The South Dakota Legislature's page program brings high school juniors and senio
 
 ### Lerner Research Institute High School Summer Research Internship (RISE) — Cleveland Clinic
 
-Facts: internship; grades 9-12; paid / stipend; Cleveland, Ohio; deadline December 11, 2026.
+Facts: internship; grades 9-12; paid / stipend; Cleveland, Ohio; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/cleveland-clinic-lerner-research-institute-high-school-summer-re | Official page: https://my.clevelandclinic.org/about/community/hire#internships-tab
 
 A paid summer research internship run by Cleveland Clinic's Lerner Research Institute in partnership with the Cleveland School of Science and Medicine. Students from that high school spend 10 weeks doing research at the institute, with a mentor, weekly programming, tours of Cleveland Clinic and networking lunches with mentors and institute leaders. Admission is competitive, with eight to ten students accepted each year.
@@ -6961,7 +6961,7 @@ Summer ZooTeen is a paid summer job program at Franklin Park Zoo, run by Zoo New
 ### Teen Civics Ambassadors — New York Public Library
 
 Facts: internship; grades 10-12; paid / stipend; New York, New York; next dates not posted yet.
-HSO page: https://highschoolopportunity.org/opportunities/nypl-teen-civics-ambassadors | Official page: https://nypl.org/remote-learning-resources/teen-civics-ambassadors
+HSO page: https://highschoolopportunity.org/opportunities/nypl-teen-civics-ambassadors | Official page: https://www.nypl.org/remote-learning-resources/teen-center-ambassadors
 
 Paid internship for NYC teens in grades 10 to 12. Ambassadors learn about voting and civics, then run events at library branches to get other teens involved.
 
@@ -9237,7 +9237,7 @@ A paid eight-week neuroscience research program at WashU Medicine for rising hig
 
 ### Stanford STaRS Summer Research Program — Stanford Medicine, Division of Plastic & Reconstructive Surgery
 
-Facts: research; grades 9-12; free; Stanford, California; next dates not posted yet.
+Facts: research; grades 9-12; free; Stanford, California; deadline January 1, 2027.
 HSO page: https://highschoolopportunity.org/opportunities/stanford-medicine-division-of-plastic-and-reconstructive-surgery | Official page: https://plasticsurgery.stanford.edu/research/stars.html
 
 A fully funded eight-week summer research internship in Stanford's Division of Plastic and Reconstructive Surgery for high school and community college students who are at least 16. About 20 interns do full-time research in a Stanford lab, learning techniques such as histology, imaging and genotyping, and present at a final research showcase. No prior lab experience is needed, and interns arrange their own housing and travel.
@@ -11458,7 +11458,7 @@ State chapter of Science Olympiad for Indiana. High school teams compete as Divi
 
 ### Indiana SkillsUSA — SkillsUSA
 
-Facts: competition; grades 9-12; entry fee; Indiana; deadline December 11, 2026.
+Facts: competition; grades 9-12; entry fee; Indiana; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/skillsusa-indiana-skillsusa | Official page: https://www.skillsusaindiana.org/
 
 The state association of SkillsUSA, for students in trade, technical and skilled service programs. Members compete at the state Leadership and Skills Conference and winners go to the national championships. Students join through a chapter at their school or career and technical center, which must pay state dues by December 11, 2026.
@@ -12802,7 +12802,7 @@ California's round of the National Endowment for the Arts recitation contest. St
 
 ### Poetry Out Loud Colorado — Colorado Creative Industries
 
-Facts: competition; grades 9-12; free to enter; Colorado; deadline December 11, 2026.
+Facts: competition; grades 9-12; free to enter; Colorado; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/colorado-creative-industries-poetry-out-loud-colorado | Official page: https://www.empowered-people.com/copoet
 
 Colorado's round of the National Endowment for the Arts recitation contest. Students in grades 9-12 memorise and perform poems from the official anthology, winning first at school, then at the state final. The state champion gets an all-expenses-paid trip to the national finals in Washington. Free to enter.
@@ -12823,7 +12823,7 @@ Delaware's round of the National Endowment for the Arts recitation contest. Stud
 
 ### Poetry Out Loud Florida — Florida Division of Arts and Culture
 
-Facts: competition; grades 9-12; free to enter; Florida; deadline December 11, 2026.
+Facts: competition; grades 9-12; free to enter; Florida; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/florida-division-of-arts-and-culture-poetry-out-loud-florida | Official page: https://dos.fl.gov/cultural/programs/poetry-out-loud/
 
 Florida's round of the National Endowment for the Arts recitation contest. Students in grades 9-12 memorise and perform poems from the official anthology, winning first at school, then at the state final. The state champion gets an all-expenses-paid trip to the national finals in Washington. Free to enter.
@@ -13089,7 +13089,7 @@ Washington's round of the National Endowment for the Arts recitation contest. St
 
 ### Poetry Out Loud West Virginia — West Virginia State Arts Office
 
-Facts: competition; grades 9-12; free to enter; West Virginia; deadline December 11, 2026.
+Facts: competition; grades 9-12; free to enter; West Virginia; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/west-virginia-state-arts-office-poetry-out-loud-west-virginia | Official page: https://wvculture.org/agencies/arts/poetry-out-loud/
 
 West Virginia's round of the National Endowment for the Arts recitation contest. Students in grades 9-12 memorise and perform poems from the official anthology, winning first at school, then at the state final. The state champion gets an all-expenses-paid trip to the national finals in Washington. Free to enter.
@@ -15100,7 +15100,7 @@ A no-essay scholarship contest from the American Fire Sprinkler Association for 
 
 ### Air Force ROTC High School Scholarship — U.S. Air Force ROTC
 
-Facts: scholarship; grade 12; award; nationwide; deadline December 11, 2026.
+Facts: scholarship; grade 12; award; nationwide; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/u-s-air-force-rotc-air-force-rotc-high-school-scholarship | Official page: https://www.afrotc.com/scholarships/high-school/requirements/
 
 A college scholarship from Air Force ROTC for high school students who agree to serve as officers in the Air Force or Space Force for at least four years on active duty after graduation. Applicants need U.S. citizenship, a 3.3 unweighted GPA and a minimum 1310 SAT, 28 ACT or 93 CLT score. They must finish junior year, pass a medical exam and complete a fitness assessment with push-ups, crunches and a 2.0 mile run.
@@ -15681,7 +15681,7 @@ The Navy League Foundation awards college scholarships to high school seniors wh
 
 ### New Hampshire Charitable Foundation Student Aid — New Hampshire Charitable Foundation
 
-Facts: scholarship; grade 12; award; online; deadline December 11, 2026.
+Facts: scholarship; grade 12; award; online; next dates not posted yet.
 HSO page: https://highschoolopportunity.org/opportunities/new-hampshire-charitable-foundation-new-hampshire-charitable-fou | Official page: https://www.nhcf.org/how-can-we-help-you/apply-for-a-scholarship/
 
 New Hampshire's largest private scholarship provider, giving close to 8 million dollars a year to nearly 2,000 students in awards of 100 to 7,500 dollars. One application matches a student to every fund they qualify for. The 11 December date covers certificate and two-year programs; the four-year round closes in spring.

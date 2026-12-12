@@ -6,7 +6,7 @@ HSO (High School Opportunity, https://highschoolopportunity.org) is a free, stud
 
 How listings are checked: every listing links to the program's official page, and its eligibility, cost, format and dates are taken from that page. Deadlines and opening dates are only shown when the official page states them with the year for the coming cycle; otherwise the listing says the next dates are not posted yet. Programs that end, pause or lose their official page are removed. Paid prestige-marketing programs without an institution behind them are not listed.
 
-Facts on HSO pages were current as of December 11, 2026. Always send students to the official program page linked from each listing before they apply.
+Facts on HSO pages were current as of December 12, 2026. Always send students to the official program page linked from each listing before they apply.
 
 ## Find programs
 
@@ -29,7 +29,7 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 - [Free summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/free)
 - [NYC summer programs for high school students](https://highschoolopportunity.org/categories/summer-programs/nyc)
 - [Scholarships for high school seniors](https://highschoolopportunity.org/categories/scholarships/seniors)
-- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (517 programs with a posted date).
+- [Deadlines closing soon](https://highschoolopportunity.org/deadlines): every program with an upcoming dated deadline, soonest first (515 programs with a posted date).
 - [Remote and nationwide programs](https://highschoolopportunity.org/remote): online programs and programs open to students in any state.
 - [Programs in New York City](https://highschoolopportunity.org/nyc-programs-for-high-school-students)
 - [Programs in California](https://highschoolopportunity.org/states/california)
@@ -117,16 +117,6 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 
 ## Deadlines coming up
 
-- [Research Science Institute](https://highschoolopportunity.org/opportunities/rsi) (MIT / CEE): summer program; grade 11; free; Cambridge, Massachusetts and Stanford, California; deadline December 11, 2026
-- [Center for Excellence in Education Programs](https://highschoolopportunity.org/opportunities/cee-ssp) (CEE): summer program; grade 12; free; nationwide; deadline December 11, 2026
-- [High School Internship Program](https://highschoolopportunity.org/opportunities/manhattan-district-attorney-s-office-high-school-internship-prog) (Manhattan District Attorney’s Office): internship; grades 11-12; paid / stipend; New York, New York; deadline December 11, 2026
-- [Air Force ROTC High School Scholarship](https://highschoolopportunity.org/opportunities/u-s-air-force-rotc-air-force-rotc-high-school-scholarship) (U.S. Air Force ROTC): scholarship; grade 12; award; nationwide; deadline December 11, 2026
-- [Lerner Research Institute High School Summer Research Internship (RISE)](https://highschoolopportunity.org/opportunities/cleveland-clinic-lerner-research-institute-high-school-summer-re) (Cleveland Clinic): internship; grades 9-12; paid / stipend; Cleveland, Ohio; deadline December 11, 2026
-- [Poetry Out Loud Colorado](https://highschoolopportunity.org/opportunities/colorado-creative-industries-poetry-out-loud-colorado) (Colorado Creative Industries): competition; grades 9-12; free to enter; Colorado; deadline December 11, 2026
-- [Poetry Out Loud Florida](https://highschoolopportunity.org/opportunities/florida-division-of-arts-and-culture-poetry-out-loud-florida) (Florida Division of Arts and Culture): competition; grades 9-12; free to enter; Florida; deadline December 11, 2026
-- [Poetry Out Loud West Virginia](https://highschoolopportunity.org/opportunities/west-virginia-state-arts-office-poetry-out-loud-west-virginia) (West Virginia State Arts Office): competition; grades 9-12; free to enter; West Virginia; deadline December 11, 2026
-- [Indiana SkillsUSA](https://highschoolopportunity.org/opportunities/skillsusa-indiana-skillsusa) (SkillsUSA): competition; grades 9-12; entry fee; Indiana; deadline December 11, 2026
-- [New Hampshire Charitable Foundation Student Aid](https://highschoolopportunity.org/opportunities/new-hampshire-charitable-foundation-new-hampshire-charitable-fou) (New Hampshire Charitable Foundation): scholarship; grade 12; award; online; deadline December 11, 2026
 - [Pioneer Research Program](https://highschoolopportunity.org/opportunities/pioneer) (Pioneer Academics): research; grades 9-12; tuition or fee; online; deadline December 13, 2026
 - [Science Ambassador Scholarship](https://highschoolopportunity.org/opportunities/science-ambassador) (Cards Against Humanity): scholarship; grade 12; award; online; deadline December 14, 2026
 - [Connecticut JSHS](https://highschoolopportunity.org/opportunities/junior-science-and-humanities-symposium-connecticut-jshs) (Junior Science and Humanities Symposium): competition; grades 9-12; free to enter; Connecticut; deadline December 14, 2026
@@ -142,6 +132,16 @@ Facts on HSO pages were current as of December 11, 2026. Always send students to
 - [Poetry Out Loud Nevada](https://highschoolopportunity.org/opportunities/nevada-arts-council-poetry-out-loud-nevada) (Nevada Arts Council): competition; grades 9-12; free to enter; Nevada; deadline December 18, 2026
 - [Delaware High School Mock Trial Competition](https://highschoolopportunity.org/opportunities/delaware-law-related-education-center-delaware-high-school-mock) (Delaware Law Related Education Center): competition; grades 9-12; entry fee; Delaware; deadline December 19, 2026
 - [Lumiere Scholars Essay Award](https://highschoolopportunity.org/opportunities/lumiere-scholars-essay-award) (Lumiere Education): competition; grades 9-12; free to enter; online; deadline December 20, 2026
+- [UT Austin CS Academy for All](https://highschoolopportunity.org/opportunities/university-of-texas-at-austin-department-of-computer-science-2) (University of Texas at Austin Department of Computer Science): summer program; grades 11-12; free; Austin, Texas; deadline December 20, 2026
+- [Women's Technology Program](https://highschoolopportunity.org/opportunities/massachusetts-institute-of-technology-women-s-technology-program) (Massachusetts Institute of Technology): internship; grade 11; free; Cambridge, Massachusetts; deadline December 21, 2026
+- [ARRL Foundation Scholarship Program](https://highschoolopportunity.org/opportunities/arrl-foundation-american-radio-relay-league-arrl-foundation-scho) (ARRL Foundation (American Radio Relay League)): scholarship; grade 12; award; online; deadline December 21, 2026
+- [Equitable Excellence Scholarship](https://highschoolopportunity.org/opportunities/csv-sch-equitable-excellence-scholarship) (Equitable Excellence Scholarship): scholarship; grade 12; award; online; deadline December 22, 2026
+- [Math Kangaroo](https://highschoolopportunity.org/opportunities/math-kangaroo) (Math Kangaroo USA): competition; grades 9-12; entry fee; nationwide; deadline December 31, 2026
+- [American Computer Science League](https://highschoolopportunity.org/opportunities/acsl) (ACSL): competition; grades 9-12; entry fee; online; deadline December 31, 2026
+- [AOPA High School Flight Training Scholarships](https://highschoolopportunity.org/opportunities/aopa-foundation-aopa-high-school-flight-training-scholarships) (AOPA Foundation): scholarship; grades 10-12; award; nationwide; deadline December 31, 2026
+- [Oklahoma's Promise](https://highschoolopportunity.org/opportunities/oklahoma-state-regents-for-higher-education-oklahomas-promise) (Oklahoma State Regents for Higher Education): scholarship; grades 9-12; award; online; deadline December 31, 2026
+- [Poetry Out Loud South Carolina](https://highschoolopportunity.org/opportunities/south-carolina-arts-commission-poetry-out-loud-south-carolina) (South Carolina Arts Commission): competition; grades 9-12; free to enter; South Carolina; deadline December 31, 2026
+- [Poetry Out Loud Wyoming](https://highschoolopportunity.org/opportunities/wyoming-arts-council-poetry-out-loud-wyoming) (Wyoming Arts Council): competition; grades 9-12; free to enter; Wyoming; deadline December 31, 2026
 
 ## About HSO
 
